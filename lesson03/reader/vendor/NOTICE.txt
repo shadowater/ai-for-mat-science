@@ -1,0 +1,8 @@
+Unmodified local copies. No CDN requests are needed at runtime.
+Lute 1.7.3 and Mermaid 11.15.0: copied from vscode-office 4.2.3 resource/markdown/dist/js.
+KaTeX 0.16.47: copied from VS Code Server node_modules/katex/dist.
+Authors, upstream sources and licenses are recorded in ../README.md and *-LICENSE.
+SHA256:
+e61544294ff21b9294b6321f2ccae5fe22b6d5cfe3f073b1a3d62223f326b8b8  lute.min.js
+70137e77bb273bb2ef972b86e8b0400cca8be53cb25bfc45911a186dc98665de  mermaid.min.js
+a29d2961d3146de5949d78ac7c1a9d93ae54955bad22a6db4fbe836e88e8bf48  katex/katex.min.js

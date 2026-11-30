@@ -1,0 +1,33 @@
+{
+  "javascript_syntax": "passed",
+  "markdown_rendering": "passed",
+  "sections": [
+    {
+      "file": "3.1_find_literature.md",
+      "sections": 10
+    },
+    {
+      "file": "3.1_wos_search_export.md",
+      "sections": 8
+    },
+    {
+      "file": "3.2_data_mining.md",
+      "sections": 4
+    },
+    {
+      "file": "3.3_molecular_structure.md",
+      "sections": 8
+    },
+    {
+      "file": "3.4_pdf_parser.md",
+      "sections": 6
+    },
+    {
+      "file": "3.5_extract&label_data.md",
+      "sections": 6
+    }
+  ],
+  "total_sections": 42,
+  "missing_source_links": [],
+  "browser_test": "blocked: Chromium sandbox_host_linux shutdown Operation not permitted"
+}
