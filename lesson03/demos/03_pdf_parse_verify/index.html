@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>3.2.2 &amp; 3.2.3 PDF解析透视与数据标注核对工作台 · AI4Mat 第三课</title>
+  <title>3.4 &amp; 3.5 PDF解析透视与数据标注核对工作台 · AI4Mat 第三课</title>
   <style>
     :root {
       --bg: #eef3f6;
@@ -171,6 +171,7 @@
     }
 
     /* Split Screen Layout: Left PDF Viewer + Right Inspector/Annotation Workbench */
+    .pdf-viewer { position: sticky; top: 14px; }
     .split-workbench {
       display: grid;
       grid-template-columns: 1.05fr 1.15fr;
@@ -397,16 +398,22 @@
       justify-content: center;
       padding: 20px;
     }
+    .modal-backdrop[hidden] {
+      display: none;
+    }
     .modal-dialog {
       background: #fff;
       border-radius: 14px;
       width: 100%;
       max-width: 980px;
+      max-height: calc(100dvh - 40px);
+      overflow-y: auto;
       padding: 18px 20px;
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
     }
     @media (max-width: 1080px) {
       .split-workbench { grid-template-columns: 1fr; }
+      .pdf-viewer { position: static; }
       .struct-pair-grid, .prop-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -420,10 +427,9 @@
       <span class="badge badge-primary" id="syncBadge">主论文 10.3390/polym17111505</span>
     </div>
     <div class="nav-links">
-      <a href="../index.html" style="font-weight:700;color:var(--primary);border:1px solid #b8dce4;background:var(--primary-light);">🎤 课堂互动主控台</a>
-      <a href="../01_literature_search/index.html">3.1 文献检索与滚雪球</a>
-      <a href="../02_molecular_smiles/index.html">3.2.1 分子结构与 SMILES</a>
-      <a href="../03_pdf_parse_verify/index.html" class="active">3.2.2 &amp; 3.2.3 PDF解析与数据核验</a>
+      <a href="../01_literature_search/index.html">3.1 文献检索与参考文献扩展</a>
+      <a href="../02_molecular_smiles/index.html">3.3 分子结构与 SMILES</a>
+      <a href="../03_pdf_parse_verify/index.html" class="active">3.4 &amp; 3.5 PDF解析与数据核验</a>
       <a href="../ketcher/index.html" target="_blank" rel="noopener">🧬 本地 Ketcher 画板 ↗</a>
     </div>
   </nav>
@@ -431,17 +437,17 @@
   <!-- Dual-Mode Switcher Banner -->
   <div class="mode-banner">
     <div>
-      <h1 style="margin:0 0 4px;font-size:22px;">3.2.2 &amp; 3.2.3 从 PDF 论文图像到 AI-Ready 数据集</h1>
+      <h1 style="margin:0 0 4px;font-size:22px;">3.4 &amp; 3.5 从 PDF 论文图像到 AI-Ready 数据集</h1>
       <p class="muted" style="margin:0;">
         左侧为本课核心论文 <code>polym17111505.pdf</code> 的高清页面与定位框（<strong>bbox</strong>），右侧支持切换<strong>【模式 1：Uni-Parser 版面与多模态解析透视】</strong>与<strong>【模式 2：Agent 提取数据的人工核验与修正】</strong>。
       </p>
     </div>
     <div class="big-mode-tabs" role="tablist">
       <button type="button" class="big-tab active" id="tabBtnParse" onclick="switchWorkbenchMode('parse')">
-        <span>🔬 模式 1：3.2.2 PDF 解析透视 (Uni-Parser)</span>
+        <span>🔬 模式 1：3.4 PDF 解析透视 (Uni-Parser)</span>
       </button>
       <button type="button" class="big-tab" id="tabBtnVerify" onclick="switchWorkbenchMode('verify')">
-        <span>✏️ 模式 2：3.2.3 数据提取与人工核对 (6 组样品)</span>
+        <span>✏️ 模式 2：3.5 数据提取与人工核对 (6 组样品)</span>
       </button>
     </div>
   </div>
@@ -451,7 +457,7 @@
     <!-- ================================================================== -->
     <!-- LEFT COLUMN: PDF Page Viewer + Interactive Bbox Overlay            -->
     <!-- ================================================================== -->
-    <section class="card" style="position:sticky;top:14px;">
+    <section class="card pdf-viewer">
       <div class="pdf-toolbar">
         <div style="display:flex;gap:5px;flex-wrap:wrap;" id="pageBtnGroup">
           <button type="button" class="page-btn active" data-page="1" onclick="selectPdfPage(1)">第 1 页 (标题/摘要)</button>
@@ -486,11 +492,11 @@
     <!-- ================================================================== -->
     <section>
       <!-- ================================================================ -->
-      <!-- MODE 1: 3.2.2 PDF 解析透视 (Uni-Parser 版面识别 + 内容识别)        -->
+      <!-- MODE 1: 3.4 PDF 解析透视 (Uni-Parser 版面识别 + 内容识别)        -->
       <!-- ================================================================ -->
       <div id="modeParsePanel" class="card">
         <h2>
-          <span>🔬 3.2.2 Agent 怎么读懂 PDF？版面识别 + 多模态内容识别</span>
+          <span>🔬 3.4 Agent 怎么读懂 PDF？版面识别 + 多模态内容识别</span>
           <span class="badge badge-purple">Uni-Parser / MinerU 原理透视</span>
         </h2>
         <p class="muted" style="margin-top:0;">
@@ -529,12 +535,12 @@
 
           <!-- Raw JSON Item Preview -->
           <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">
-            📄 原始解析 JSON 节点（保留 page 与 bbox 坐标，供 3.2.3 节溯源核验）：
+            📄 原始解析 JSON 节点（保留 page 与 bbox 坐标，供 3.5 节溯源核验）：
           </div>
           <pre id="inspRawJson" class="json-console" style="margin:0;"></pre>
         </div>
 
-        <!-- OCSR Two Technical Routes Note from Lecture 3.2.2 -->
+        <!-- OCSR Two Technical Routes Note from Lecture 3.4 -->
         <details style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;">
           <summary style="cursor:pointer;font-weight:700;color:var(--primary);">💡 讲义延伸：OCSR（光学化学结构识别）的两种技术路线与 PDF 解析注意事项</summary>
           <ul style="margin:8px 0 0;padding-left:18px;line-height:1.65;">
@@ -546,11 +552,11 @@
       </div>
 
       <!-- ================================================================ -->
-      <!-- MODE 2: 3.2.3 AI-Ready 数据提取与人工标注核对 (Human-in-the-loop) -->
+      <!-- MODE 2: 3.5 AI-Ready 数据提取与人工标注核对 (Human-in-the-loop) -->
       <!-- ================================================================ -->
       <div id="modeVerifyPanel" class="card" hidden>
         <h2>
-          <span>✏️ 3.2.3 AI-Ready 数据提取与人工核对工作台（Human-in-the-loop）</span>
+          <span>✏️ 3.5 AI-Ready 数据提取与人工核对工作台（Human-in-the-loop）</span>
           <span class="badge badge-accent">简化模型：二胺 + 二酸酐 (1:1) → 杨氏模量 E (GPa)</span>
         </h2>
         <p class="muted" style="margin-top:0;">
@@ -624,7 +630,7 @@
 
 <script>
 // ============================================================================
-// 1. 版面识别 6 大类型配色与图层配置（严格对应讲义 3.2.2）
+// 1. 版面识别 6 大类型配色与图层配置（严格对应讲义 3.4）
 // ============================================================================
 const ITEM_TYPE_CONFIG = {
   title:              { label: "标题 Title",             color: "#2563eb", bg: "#dbeafe", model: "OCR (光学字符识别)" },
@@ -1256,7 +1262,7 @@ function inspectBboxItem(item) {
 }
 
 // ============================================================================
-// 5. 模式 2：3.2.3 AI-Ready 数据提取与人工核对（6 条样品卡片，含 2 处典型待修正错误）
+// 5. 模式 2：3.5 AI-Ready 数据提取与人工核对（6 条样品卡片，含 2 处典型待修正错误）
 // ============================================================================
 function resetRawExtraction() {
   const gt = EXTRACTION_DATA_FALLBACK.ground_truth;

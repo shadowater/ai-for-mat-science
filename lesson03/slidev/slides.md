@@ -79,7 +79,7 @@ exportFilename: lesson03
 
 ---
 
-<div class="eyebrow">01 · 文献检索</div>
+<div class="eyebrow">3.1 · 文献检索</div>
 
 # 先准备检索词，再导出元信息
 
@@ -90,7 +90,7 @@ exportFilename: lesson03
 
 <!--
 可在 Web of Science、Scopus 等平台按当前界面和访问权限操作。示例提问：请提供英文关键词、常见同义词和适合所用数据库的布尔检索式。导出元信息还可包含作者、期刊、年份。
-来源：3.1_find_letter.md。
+来源：3.1_find_literature.md。
 -->
 
 ---
@@ -106,7 +106,7 @@ exportFilename: lesson03
 
 <!--
 两种方式都有可能误判。课堂用现有沙盒比较固定样例，不把演示中的结果当成普遍准确率。让学生说明筛选依据。
-来源：3.1_find_letter.md；demos/01_literature_search/。
+来源：3.1_find_literature.md；demos/01_literature_search/。
 -->
 
 ---
@@ -128,18 +128,18 @@ class: question
 
 # 用参考文献扩展检索范围
 
-<div class="large spaced">候选论文 → 全文确认 → 参考文献 → 再筛选</div>
+<div class="large spaced">相关论文 → 参考文献 → 筛选与去重</div>
 
 <div class="two rule">
-<div><h2>人工确认</h2><p>是否包含目标结构与性能数据</p></div>
-<div><h2>Agent 辅助</h2><p>通过 Crossref / OpenAlex 获取元信息</p></div>
+<div><h2>筛选依据</h2><p>研究对象与目标性能</p></div>
+<div><h2>Agent 辅助</h2><p>Crossref / OpenAlex<br>获取参考文献元信息</p></div>
 </div>
 
 <p class="muted">每轮保留 DOI，便于定位论文、去重和下载。</p>
 
 <!--
-以综述或相关实验论文为种子扩展参考文献，称为引用滚雪球。API 是程序查询数据的接口；返回字段和可用信息以实际响应为准。
-来源：3.1_find_letter.md。
+从综述或相关实验论文出发，查看并筛选其参考文献。API 是程序查询数据的接口；返回字段和可用信息以实际响应为准。
+来源：3.1_find_literature.md。
 -->
 
 ---
@@ -154,7 +154,7 @@ class: question
 2. 写下一条保留或排除的理由
 3. 对比关键词匹配与 Agent 的判断
 
-<p class="footnote">互动入口：文献检索与引用滚雪球沙盒</p>
+<p class="footnote">互动入口：文献检索与参考文献扩展沙盒</p>
 
 <!--
 打开 http://localhost:8000/demos/01_literature_search/ 。课前在 lesson03 目录执行 python -m http.server 8000。
@@ -163,7 +163,7 @@ class: question
 
 ---
 
-<div class="eyebrow">02 · 定义数据</div>
+<div class="eyebrow">3.2 · 定义数据</div>
 
 # 一条记录包含哪些字段？
 
@@ -200,7 +200,7 @@ class: question
 
 ---
 
-<div class="eyebrow">03 · 分子结构表示</div>
+<div class="eyebrow">3.3 · 分子结构表示</div>
 
 # 分子结构需要记录什么？
 
@@ -211,7 +211,7 @@ class: question
 
 <!--
 分子图片可以通过视觉模型处理。本课选择结构化表示，便于存储、核对和后续特征计算。构象与聚集态结构也可能影响材料性质，本节先讨论单体结构。
-来源：3.2.1_molecular_structure.md。
+来源：3.3_molecular_structure.md。
 -->
 
 ---
@@ -225,7 +225,7 @@ class: question
 
 <!--
 乙醇 SMILES 为 CCO，也可写为 OCC。SMILES 通常还需编码或转换为分子描述符、指纹或分子图后，供具体模型使用。不同坐标文件格式支持的化学键信息有所区别，不将所有坐标格式等同。
-来源：3.2.1_molecular_structure.md。
+来源：3.3_molecular_structure.md。
 -->
 
 ---
@@ -242,7 +242,7 @@ class: question
 
 <!--
 分别对应乙醇、丙酮和苯。配对数字表示闭环键，不表示原子数量。普通有机子集原子的部分氢可以隐式表示。详细语法放到互动实验室讲解。
-来源：3.2.1_molecular_structure.md。
+来源：3.3_molecular_structure.md。
 -->
 
 ---
@@ -275,14 +275,14 @@ class: question
 
 <!--
 OCSR 指光学化学结构识别。可使用现有讲义中的 ocsr.dp.tech 与本地 Ketcher。这里讲工作流程，不承诺每次识别都正确。
-来源：3.2.1_molecular_structure.md。
+来源：3.3_molecular_structure.md。
 -->
 
 ---
 class: question
 ---
 
-<div class="eyebrow">04 · PDF 解析</div>
+<div class="eyebrow">3.4 · PDF 解析</div>
 
 # 练习 3 · 手动查找 PABA-6FDA
 
@@ -341,7 +341,7 @@ class: question
 
 <!--
 本课用 Uni-Parser 演示多模态解析。纯文本提取不能直接保留结构图中的化学连接，表格还需要恢复行列关系。bbox 是内容块在页面中的边界框。
-来源：3.2.2_pdf_parser.md；data/polym17111505_parsed.json。
+来源：3.4_pdf_parser.md；data/polym17111505_parsed.json。
 -->
 
 ---
@@ -357,12 +357,12 @@ class: question
 
 <!--
 介绍概念即可，不需要解释模型架构。Uni-Parser 与其他工具的具体输出字段以实际结果为准。
-来源：3.2.2_pdf_parser.md。
+来源：3.4_pdf_parser.md。
 -->
 
 ---
 
-<div class="eyebrow">05 · 核对与导出</div>
+<div class="eyebrow">3.5 · 核对与导出</div>
 
 # 每条数据都保留来源
 
@@ -375,7 +375,7 @@ class: question
 
 <!--
 bbox 的坐标体系应与页面对应，如像素或归一化坐标。本课数据中保留多种坐标用于工作台定位，展示时不用展开坐标换算。
-来源：3.2.3_extract&label_data.md。
+来源：3.5_extract&label_data.md。
 -->
 
 ---
@@ -451,5 +451,5 @@ class: question
 
 <!--
 样品为 PI-Ia、PI-Ib、PI-IIa、PI-IIb；单体为 HPMDA、HBPDA 与 MeDABA、ClDABA。第8页 Table 2 报告 Tg 与 CTE 等；储能模量见第11页 DMA 曲线和正文。提醒学生区分杨氏模量与储能模量，按实际报告的指标建立字段。
-来源：3.2.3_extract&label_data.md；用户提供的 polym12020413.pdf。
+来源：3.5_extract&label_data.md；用户提供的 polym12020413.pdf。
 -->

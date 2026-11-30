@@ -55,7 +55,7 @@ def main():
         for w in works:
             if w['semantic_label']=='exclude': print(' ',w['doi'],w['screening_reason'])
         seed=next(w for w in works if w['doi']==data['seed_doi'])
-        print('种子引用滚雪球：17 篇教学子集，并非全部参考文献')
+        print('参考文献扩展：17 篇教学子集，并非全部参考文献')
         for ref in seed['references']:
             print(f"  [{ref['ref_number']}] {ref['title']} | {ref['journal']} {ref['year']} | {ref['doi']}")
         return

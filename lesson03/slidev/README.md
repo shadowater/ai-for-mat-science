@@ -18,7 +18,13 @@ npm run dev
 
 方向键翻页。修改 `slides.md` 可更新内容，`style.css` 控制排版。
 
-课堂互动沿用原课程工作台。在 `lesson03` 目录另开终端运行 `python -m http.server 8000`，访问 http://localhost:8000/demos/ 。四个练习的具体入口也写在讲者备注中。
+课堂练习使用三个专项演示页面。在 `lesson03` 目录另开终端运行 `python -m http.server 8000`，然后选择：
+
+- 文献检索：http://localhost:8000/demos/01_literature_search/
+- 分子结构与 SMILES：http://localhost:8000/demos/02_molecular_smiles/
+- PDF 解析与数据核对：http://localhost:8000/demos/03_pdf_parse_verify/
+
+四个练习的具体入口也写在讲者备注中。
 
 ## 导出
 

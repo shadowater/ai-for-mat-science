@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>3.2.1 分子结构与 SMILES 互动实验室 · AI4Mat 第三课</title>
+  <title>3.3 分子结构与 SMILES 互动实验室 · AI4Mat 第三课</title>
   <!-- 可选 SmilesDrawer CDN (联网时可渲染任意自定义复杂 SMILES；断网或 file:// 下由内置化学解析绘制引擎提供内置结构图) -->
   <script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js" async></script>
   <style>
@@ -343,13 +343,12 @@
   <nav class="topnav" aria-label="课程演示导航">
     <div class="brand">
       <span>🧪 AI4Mat 第三课 · 分子结构与 SMILES 互动实验室</span>
-      <span class="badge badge-primary">3.2.1 机器可读的化学语言</span>
+      <span class="badge badge-primary">3.3 机器可读的化学语言</span>
     </div>
     <div class="nav-links">
-      <a href="../index.html" style="font-weight:700;color:var(--primary);border:1px solid #b8dce4;background:var(--primary-light);">🎤 课堂互动主控台</a>
-      <a href="../01_literature_search/index.html">3.1 文献检索与滚雪球</a>
-      <a href="../02_molecular_smiles/index.html" class="active">3.2.1 分子结构与 SMILES</a>
-      <a href="../03_pdf_parse_verify/index.html">3.2.2 &amp; 3.2.3 PDF解析与数据核验</a>
+      <a href="../01_literature_search/index.html">3.1 文献检索与参考文献扩展</a>
+      <a href="../02_molecular_smiles/index.html" class="active">3.3 分子结构与 SMILES</a>
+      <a href="../03_pdf_parse_verify/index.html">3.4 &amp; 3.5 PDF解析与数据核验</a>
       <a href="../ketcher/index.html" target="_blank" rel="noopener">🧬 本地 Ketcher 画板 ↗</a>
     </div>
   </nav>
@@ -357,7 +356,7 @@
   <!-- Hero -->
   <header class="hero">
     <h1>
-      <span>3.2.1 分子结构用什么表示？从像素图片到 SMILES 线性语言</span>
+      <span>3.3 分子结构用什么表示？从像素图片到 SMILES 线性语言</span>
       <span class="badge badge-accent">高分子以聚酰亚胺（Polyimide）为例</span>
     </h1>
     <p class="muted" style="margin:0;">
@@ -614,9 +613,9 @@ ATOM     11  C8  lig A   1       4.550  -0.840  -0.010  1.00  0.00           C</
       <!-- Collapsible Lecture Image DIPA->DIDN->DIDA -->
       <div id="lectureRouteBox" style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;" hidden>
         <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--primary);">
-          📖 讲义 3.2.1 附图：从含咪唑环单胺 (DIPA) 经二硝基中间体 (DIDN) 还原制备二胺单体 (DIDA)
+          📖 讲义 3.3 附图：从含咪唑环单胺 (DIPA) 经二硝基中间体 (DIDN) 还原制备二胺单体 (DIDA)
         </div>
-        <img src="../../image/3.2.1_molecular_structure/1795937123063.png" alt="DIPA to DIDN to DIDA synthetic route" style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff;padding:6px;">
+        <img src="../../image/3.3_molecular_structure/1795937123063.png" alt="DIPA to DIDN to DIDA synthetic route" style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff;padding:6px;">
       </div>
 
       <!-- Monomer Cards Grid -->
@@ -873,7 +872,7 @@ function draw3DMolecule() {
 }
 
 // ============================================================================
-// 模块 B：对乙酰氨基酚 5 分块联动拆解（严格对应讲义 3.2.1 表格）
+// 模块 B：对乙酰氨基酚 5 分块联动拆解（严格对应讲义 3.3 表格）
 // ============================================================================
 const PARACETAMOL_FRAGMENTS = [
   {
@@ -1102,7 +1101,7 @@ function toggleLectureRouteImg() {
   box.hidden = !box.hidden;
 }
 
-// 本课论文 (polym17111505) + 讲义 (3.2.1) 聚酰亚胺单体库（均带预制高精度 SVG 结构图，支持离线显示）
+// 本课论文 (polym17111505) + 讲义 (3.3) 聚酰亚胺单体库（均带预制高精度 SVG 结构图，支持离线显示）
 const POLYIMIDE_MONOMERS = [
   {
     id: "6FDA",
@@ -1276,7 +1275,7 @@ const POLYIMIDE_MONOMERS = [
     role: "单醚键二胺 (E = 2.1 GPa)",
     fullName: "4,4′-Oxydianiline",
     smiles: "Nc1ccc(Oc2ccc(N)cc2)cc1",
-    desc: "最经典的二苯醚二胺（含 1 个柔性醚氧键 -O-）。注意：3.2.3 节 Agent 提取时常把中间的醚氧 O 漏掉变成联苯，核验时要特别留心！",
+    desc: "最经典的二苯醚二胺（含 1 个柔性醚氧键 -O-）。注意：3.5 节 Agent 提取时常把中间的醚氧 O 漏掉变成联苯，核验时要特别留心！",
     svg: `<svg viewBox="0 0 420 155" style="width:100%;max-width:400px;height:auto;">
       <g stroke="#172d3b" stroke-width="2.1" fill="none" stroke-linecap="round">
         <text x="22" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
@@ -1331,7 +1330,7 @@ const POLYIMIDE_MONOMERS = [
     role: "讲义附图二胺 (含二苯基咪唑)",
     fullName: "3,5-Diamino-N-(4-(4-(4,5-diphenyl-1H-imidazol-2-yl)phenoxy)phenyl)benzamide",
     smiles: "Nc1cc(N)cc(C(=O)Nc2ccc(Oc3ccc(c4[nH]c(c5ccccc5)c(c6ccccc6)n4)cc3)cc2)c1",
-    desc: "讲义 3.2.1 附图（DIPA → DIDN → DIDA）合成的二胺单体：顶部是 3,5-二氨基苯甲酰胺，下部带有二苯基咪唑杂环！",
+    desc: "讲义 3.3 附图（DIPA → DIDN → DIDA）合成的二胺单体：顶部是 3,5-二氨基苯甲酰胺，下部带有二苯基咪唑杂环！",
     svg: `<svg viewBox="0 0 460 170" style="width:100%;max-width:420px;height:auto;">
       <g stroke="#172d3b" stroke-width="1.9" fill="none" stroke-linecap="round">
         <text x="12" y="52" font-size="12" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
