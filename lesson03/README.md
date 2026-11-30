@@ -10,9 +10,11 @@
 
 ## 课堂演示与课后自学
 
+首次使用：复制仓库首页的[环境配置提示词](../README.md#让-agent-帮你配置环境)给 Agent，让它检查环境、补齐分子画板并启动本地服务。
+
 - **课堂演示**：[Slidev 演示稿与使用说明](slidev/README.md)，或使用 [PowerPoint 播放版](slidev/lesson03.pptx)。
 - **课后自学**：按下方章节阅读讲义，先完成思考题与练习，再展开答案核对。
-- **专项练习**：[文献检索](demos/01_literature_search/index.html)、[分子结构与 SMILES](demos/02_molecular_smiles/index.html)、[PDF 解析与数据核对](demos/03_pdf_parse_verify/index.html)。
+- **专项练习**：[分子结构与 SMILES](demos/02_molecular_smiles/index.html)、[PDF 解析与数据核对](demos/03_pdf_parse_verify/index.html)。
 
 ---
 
@@ -48,7 +50,6 @@ flowchart LR
 ### 3.1 文献检索
 - **讲义**：[3.1 文献检索](3.1_find_literature.md)
 - **操作指南与样例**：[Web of Science 文献检索与元信息导出](3.1_wos_search_export.md) · [Excel 导出样例](data/wos_export/savedrecs.xls)
-- **交互演示**：[文献检索与参考文献扩展交互沙盒](demos/01_literature_search/index.html)
 - **参考脚本与数据**：[`scripts/search_literature_demo.py`](scripts/search_literature_demo.py) · [`data/literature_snowball_sample.json`](data/literature_snowball_sample.json)
 
 ### 3.2 数据挖掘：如何做 AI-Ready 的数据
@@ -71,11 +72,10 @@ flowchart LR
 
 ## 交互式前端工作台总览（`demos/`）
 
-本课配套了 **3 个交互实验沙盒 + 本地部署的开源分子画板 Ketcher**（启动说明见 [`demos/README.md`](demos/README.md)）：
+本课配套了 **2 个交互实验沙盒 + 本地部署的开源分子画板 Ketcher**（启动说明见 [`demos/README.md`](demos/README.md)）：
 
 | 交互页面 | 适用环节 | 页面功能 |
 | :--- | :---: | :--- |
-| **[01 文献检索与参考文献扩展沙盒](demos/01_literature_search/index.html)** | 3.1 | 对比关键词匹配与 Agent 语义初筛的差异，点击核心论文展开 Crossref / OpenAlex 引用网络，导出待下载 DOI 清单 |
 | **[02 分子结构与 SMILES 实验室](demos/02_molecular_smiles/index.html)** | 3.3 | 查看 3D PDB 球棍模型，点击对乙酰氨基酚的 5 个化学式分块高亮 SMILES 与 2D 分子图，完成 SMILES 练习并用 Ketcher 编辑聚酰亚胺单体 |
 | **[03 PDF 解析与数据核对工作台](demos/03_pdf_parse_verify/index.html)** | 3.4 & 3.5 | **模式 1**：在论文原页上开关和点击不同颜色的 `bbox` 框查看 Uni-Parser JSON；<br>**模式 2**：点击提取出的聚酰亚胺卡片高亮左侧 PDF 原文出处，用 Ketcher 修正错误 SMILES 与模量数值，导出核验后的 CSV/JSON |
 
