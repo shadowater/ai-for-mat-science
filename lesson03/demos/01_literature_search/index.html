@@ -1,0 +1,1799 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3.1 文献检索与引用滚雪球沙盒 · AI4Mat 第三课</title>
+  <style>
+    :root {
+      --bg: #eef3f6;
+      --card: #ffffff;
+      --border: #d6e1e7;
+      --border-strong: #91aeba;
+      --text: #172d3b;
+      --muted: #536976;
+      --primary: #075f70;
+      --primary-hover: #054957;
+      --primary-light: #e6f3f6;
+      --accent: #e49123;
+      --accent-light: #fdf4e7;
+      --success: #1b7f4c;
+      --success-light: #e8f6ee;
+      --danger: #c0392b;
+      --danger-light: #fdecea;
+      --purple: #6c43b5;
+      --purple-light: #f3effb;
+      --code-bg: #11222d;
+      --code-text: #d7e8f0;
+      --radius: 14px;
+      --shadow: 0 3px 12px rgba(23, 45, 59, 0.05);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 24px 48px;
+    }
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    /* Top Navbar */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .topnav .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+    }
+    .topnav .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .topnav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .topnav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .topnav a.active {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Header Banner */
+    header.hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f5fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); border: 1px solid #b8dce4; }
+    .badge-accent { background: var(--accent-light); color: #9c5b06; border: 1px solid #f2d09b; }
+    .badge-success { background: var(--success-light); color: var(--success); border: 1px solid #b7e2cb; }
+    .badge-danger { background: var(--danger-light); color: var(--danger); border: 1px solid #f1b9b3; }
+    .badge-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #d5c5f3; }
+    .badge-gray { background: #eff3f5; color: #4a606e; border: 1px solid #d2dde3; }
+
+    /* Pipeline Step Bar */
+    .pipeline-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .pipe-step {
+      background: #f8fbfc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .pipe-step strong {
+      display: block;
+      color: var(--primary);
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+    /* Glossary Collapsible */
+    details.glossary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    details.glossary summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+      user-select: none;
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .term-box {
+      background: #f8fbfc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+    }
+    .term-box b {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    /* Main 2-Column Workbench */
+    .workbench {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .card h3 {
+      margin: 14px 0 8px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    /* Mode Tabs & Controls */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      font: inherit;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f9fbfc;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .mode-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+    .mode-btn .title {
+      font-weight: 700;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .mode-btn .sub {
+      font-size: 12px;
+      opacity: 0.85;
+      display: block;
+    }
+
+    /* Control Panel inside Screening */
+    .control-box {
+      background: #f6fafc;
+      border: 1px solid #cce0e7;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    input[type="text"], select, textarea {
+      font: inherit;
+      padding: 8px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+    button {
+      font: inherit;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    button.chip {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+    }
+
+    /* Metrics Comparison Strip */
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .metric-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-card .label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .metric-card .val {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      margin: 2px 0;
+    }
+    .metric-card .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Literature List Cards */
+    .paper-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .paper-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      background: #fff;
+      transition: all 0.15s;
+      position: relative;
+    }
+    .paper-card.status-tp { border-left: 5px solid var(--success); }
+    .paper-card.status-fn { border-left: 5px solid var(--accent); background: #fffdf9; }
+    .paper-card.status-fp { border-left: 5px solid var(--danger); background: #fffafa; }
+    .paper-card.status-tn { border-left: 5px solid #95a5a6; opacity: 0.78; }
+    .paper-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .paper-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .paper-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .paper-abstract {
+      font-size: 13.5px;
+      color: #2c4251;
+      background: #f8fbfc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    mark.kw-hit {
+      background: #ffe082;
+      color: #3e2723;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .agent-verdict {
+      background: #f3f8fa;
+      border: 1px solid #cde2ea;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .agent-verdict .verdict-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .paper-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Citation Snowballing Section */
+    .api-console {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    .api-url-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1c313f;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      word-break: break-all;
+    }
+    .ref-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: #fafcfd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ref-item:hover {
+      border-color: var(--primary);
+      background: #f2f9fb;
+    }
+
+    /* Candidate Basket */
+    .basket-list {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .basket-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      background: #f9fbfc;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .export-preview {
+      width: 100%;
+      height: 150px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      resize: vertical;
+    }
+    @media (max-width: 1024px) {
+      .workbench { grid-template-columns: 1fr; }
+      .pipeline-bar, .metrics-bar, .mode-switch { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .pipeline-bar, .metrics-bar, .mode-switch { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Top Navigation -->
+  <nav class="topnav" aria-label="课程演示导航">
+    <div class="brand">
+      <span>🧪 AI4Mat 第三课 · 文献检索与数据挖掘工作台</span>
+      <span id="dataSourceBadge" class="badge badge-primary">内置+本地JSON双擎驱动</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" style="font-weight:700;color:var(--primary);border:1px solid #b8dce4;background:var(--primary-light);">🎤 课堂互动主控台</a>
+      <a href="../01_literature_search/index.html" class="active">3.1 文献检索与滚雪球</a>
+      <a href="../02_molecular_smiles/index.html">3.2.1 分子结构与 SMILES</a>
+      <a href="../03_pdf_parse_verify/index.html">3.2.2 &amp; 3.2.3 PDF解析与数据核验</a>
+      <a href="../ketcher/index.html" target="_blank" rel="noopener">🧬 本地 Ketcher 画板 ↗</a>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero">
+    <h1>
+      <span>3.1 文献检索、元信息初筛与引用“滚雪球”沙盒</span>
+      <span class="badge badge-accent">先自己懂原理，再指挥 Agent 干活</span>
+    </h1>
+    <p class="muted" style="margin:0;">
+      假如我们要构建一个<strong>“聚酰亚胺（Polyimide）化学结构 → 杨氏模量 / 介电性能”</strong>的数据集，第一步是先让 <strong>Agent 帮我们生成专业检索关键词（或检索式）</strong>，再由<strong>人手动在 Web of Science 等检索引擎搜索并导出文献元信息</strong>；随后对比<strong>LLM 语义筛选</strong>与<strong>关键词正则筛选</strong>的优劣，并通过 <strong>Crossref / OpenAlex API</strong> 沿着综述和核心论文的参考文献“滚雪球”扩充候选 DOI 清单。
+    </p>
+    <div class="pipeline-bar">
+      <div class="pipe-step">
+        <strong>① 问 Agent 拿检索关键词</strong>
+        向 Agent 描述研究课题，生成涵盖同义词与缩写的专业英文检索词或布尔检索式。
+      </div>
+      <div class="pipe-step">
+        <strong>② 检索引擎手动导出元信息</strong>
+        人在 Web of Science 等引擎搜索并导出标题、作者、期刊、年份、摘要、DOI（延伸：也可调 API 获取）。
+      </div>
+      <div class="pipe-step">
+        <strong>③ 根据元信息与摘要初筛</strong>
+        （1）LLM 语义分析（精准，烧 Token） vs （2）关键词正则匹配（免费极快，可能不那么精确）。
+      </div>
+      <div class="pipe-step">
+        <strong>④ 获取部分 PDF 精细筛选</strong>
+        先下载一部分初筛高潜文献的 PDF 全文做精筛，核实正文/图表确有目标数据或确属高质量综述。
+      </div>
+      <div class="pipe-step">
+        <strong>⑤ 参考文献“滚雪球”循环</strong>
+        以精筛确认的文献（尤其是综述）为种子，调 Crossref / OpenAlex API 获取其参考文献元信息并循环筛选。
+      </div>
+      <div class="pipe-step">
+        <strong>⑥ 汇总候选 DOI 与下载全文</strong>
+        结合 ShowJCR 分区得到候选 DOI 列表；图书馆不提供给 Agent 用的下载方式，需手动、OA 或神秘网站下载。
+      </div>
+    </div>
+  </header>
+
+  <!-- Step 1 Card: Ask Agent for Search Keywords & Export Metadata from Web of Science -->
+  <section class="card" style="border-left:5px solid var(--primary);">
+    <h2 style="margin-bottom:8px;">
+      <span>🤖 Step 1：先让 Agent 提供检索关键词 / 检索式 &amp; 从 Web of Science 手动导出元信息</span>
+      <span class="badge badge-success">✅ 已模拟从 Web of Science 导出 16 条候选文献元信息</span>
+    </h2>
+    <p class="muted" style="margin:0 0 10px;">
+      在进入下方初筛之前，我们先向 Agent 提问获取检索关键词，然后手动去 <strong>Web of Science (WoS)</strong> 搜索并导出了文献的元信息（标题、作者、期刊、年份、摘要、DOI 等；<em>延伸：对于支持开放检索的平台如 OpenAlex，也可通过 API 获取文献元信息</em>）：
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1.25fr;gap:12px;align-items:stretch;">
+      <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;">
+        <strong style="color:var(--primary);display:block;margin-bottom:4px;">💬 向 Agent 提问获取检索词：</strong>
+        <div style="color:#2c4251;margin-bottom:8px;">
+          “我要在 Web of Science 搜索【聚酰亚胺（Polyimide）薄膜的力学模量与低介电性能】相关文献，请提供英文检索关键词及可直接粘贴的 WoS 检索式。”
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge badge-primary">核心材料词：polyimide / poly(ether imide) / FPI</span>
+          <span class="badge badge-accent">性能同义词：modulus / tensile / stiffness / dielectric</span>
+        </div>
+      </div>
+      <div style="background:var(--code-bg);color:var(--code-text);border-radius:10px;padding:10px 14px;font-size:12.5px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="color:#f1fa8c;font-weight:700;">📋 Agent 生成的 Web of Science 检索式（Topic Search）：</span>
+            <button type="button" class="chip" style="font-size:11.5px;padding:2px 8px;" onclick="navigator.clipboard?.writeText(document.getElementById('wosQueryCode').textContent)">复制检索式</button>
+          </div>
+          <code id="wosQueryCode" style="color:#8be9fd;word-break:break-all;font-family:ui-monospace,Consolas,monospace;">TS=(("polyimide*" OR "poly(ether imide)*" OR "poly(ester imide)*" OR "fluorinated polyimide*") AND ("modulus" OR "tensile*" OR "stiffness" OR "mechanical*" OR "low dielectric" OR "low-k"))</code>
+        </div>
+        <div style="font-size:11.5px;color:#a5c3d1;margin-top:6px;">
+          📥 <strong>手动操作动作：</strong>复制上方检索式到 Web of Science 搜索 → 点击 <em>Export (导出) → Full Record (含标题/作者/期刊/年份/摘要/DOI)</em> → 得到下方待筛选的 16 篇文献元信息池！
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plain-Language Glossary for Zero-CS Background Students -->
+  <details class="glossary" open>
+    <summary>💡 零基础名词卡片（点击展开/收起）：在指挥 Agent 写检索脚本前，先弄懂这 5 个词</summary>
+    <div class="glossary-grid">
+      <div class="term-box">
+        <b>1. 文献元信息（Metadata）</b>
+        论文的“身份证与快递面单”——包括标题、作者、期刊、发表年份、摘要和 DOI。初筛时只看元信息，不用下载几兆大小的 PDF 全文。
+      </div>
+      <div class="term-box">
+        <b>2. DOI（数字对象唯一标识符）</b>
+        论文的“全球唯一身份证号”，形如 <code>10.3390/polym17111505</code>。只要拿到 DOI，就能在全网唯一定位并下载这篇论文。
+      </div>
+      <div class="term-box">
+        <b>3. 正则表达式（Regular Expression）</b>
+        一种按字面规则批量搜词的“高级查找公式”。优点是不花一分钱、毫秒级完成；缺点是“死认字眼”，搜 <code>modulus</code> 就会漏掉写 <code>stiffness</code> 的好文章。
+      </div>
+      <div class="term-box">
+        <b>4. API（应用程序接口）与 JSON</b>
+        网页是给人点鼠标看的，<strong>API</strong> 则是网站留给程序（或 Agent）自动查数据的“专用窗口”，返回的数据通常打包成结构清晰的 <strong>JSON</strong> 文本格式。
+      </div>
+      <div class="term-box">
+        <b>5. 滚雪球检索（Citation Snowballing）</b>
+        找到一篇切题的综述或代表作后，顺藤摸瓜把它的“参考文献列表（References）”批量抓出来再筛一遍，像滚雪球一样越滚越大。
+      </div>
+    </div>
+  </details>
+
+  <!-- Main Workbench -->
+  <div class="workbench">
+    <!-- Left Column: Interactive Screening Comparison -->
+    <section>
+      <div class="card">
+        <h2>
+          <span>🔍 Step 2 · 交互实验 A：对导出的文献元信息进行筛选（共 16 篇检索结果池）</span>
+          <span class="badge badge-gray">目标：找出包含【聚酰亚胺 + 力学模量/拉伸性能或低介电定量数据】的文献</span>
+        </h2>
+
+        <!-- Mode Selector -->
+        <div class="mode-switch" role="tablist">
+          <button type="button" class="mode-btn active" data-mode="keyword" onclick="switchMode('keyword')">
+            <span class="title">方式 1：关键词 / 正则匹配</span>
+            <span class="sub">0 Token 成本 · 毫秒级 · 体验漏检与误报</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="agent" onclick="switchMode('agent')">
+            <span class="title">方式 2：Agent / LLM 语义筛选</span>
+            <span class="sub">读懂同义表述与实验细节 · 消耗 Token</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="hybrid" onclick="switchMode('hybrid')">
+            <span class="title">🔥 推荐实战：宽进严出两阶段</span>
+            <span class="sub">宽泛正则先砍无关项 → Agent 精筛省钱高准</span>
+          </button>
+        </div>
+
+        <!-- Mode 1 Controls -->
+        <div id="keywordControls" class="control-box">
+          <div class="input-row">
+            <label for="kwInput" style="font-weight:600;font-size:13.5px;">检索规则：</label>
+            <input type="text" id="kwInput" value="polyimide AND modulus" style="flex:1;min-width:220px;" oninput="renderScreening()" placeholder="输入布尔表达式或正则，如 polyimide AND modulus">
+            <label style="font-size:13px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+              <input type="checkbox" id="useRegexToggle" onchange="renderScreening()"> 启用原生正则模式
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            <span class="muted" style="font-size:12.5px;">一键体验典型检索式：</span>
+            <button type="button" class="chip" onclick="setKeywordPreset('polyimide AND modulus', false)">① 严格搜：polyimide AND modulus（漏掉同义词！）</button>
+            <button type="button" class="chip" onclick="setKeywordPreset('polyimide', false)">② 宽泛搜：polyimide（把电池/医药干扰项全放进来了）</button>
+            <button type="button" class="chip" onclick="setKeywordPreset('polyimide.*(modulus|tensile|stiffness|mechanical|dielectric)', true)">③ 进阶正则：同义词或运算（仍难区分是否真有薄膜数据）</button>
+          </div>
+        </div>
+
+        <!-- Mode 2 Controls -->
+        <div id="agentControls" class="control-box" hidden>
+          <div class="input-row" style="justify-content:space-between;">
+            <div>
+              <strong style="font-size:13.5px;color:var(--primary);">🤖 Agent 语义打分阈值（0~10 分）：</strong>
+              <span class="muted">Agent 阅读摘要后提取【研究对象】【目标性能】【是否含定量实验/综述价值】并打分</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="range" id="agentThreshold" min="1" max="9" step="1" value="7" oninput="renderScreening()" style="width:130px;accent-color:var(--primary);">
+              <strong id="agentThresholdVal" style="color:var(--primary);min-width:52px;">≥ 7 分</strong>
+            </div>
+          </div>
+          <div class="muted" style="font-size:12.5px;background:#fff;padding:8px 10px;border-radius:6px;border:1px dashed var(--border-strong);">
+            <strong>发给 Agent 的 Prompt 模板：</strong>
+            <code>请阅读这篇文献的标题与摘要，判断它是否提供了聚酰亚胺（Polyimide）薄膜的化学结构与力学模量（Young's modulus / tensile strength / mechanical stiffness）或低介电性能实验数据，或是该领域的高价值综述。输出 JSON：{score: 0-10, material_tag, property_tag, reason}。</code>
+          </div>
+        </div>
+
+        <!-- Mode 3 Controls -->
+        <div id="hybridControls" class="control-box" hidden>
+          <div style="font-size:13.5px;">
+            <strong style="color:var(--primary);">💡 为什么科研实战最推荐“宽泛正则初筛 + Agent 语义精筛”？</strong>
+            <p class="muted" style="margin:4px 0 0;">
+              假设你从 Web of Science 导出了 5,000 篇摘要：直接全部喂给大模型需要消耗约 250 万 Token；如果先用宽泛正则 <code>(polyimide|聚酰亚胺) AND (film|mechanical|tensile|modulus|stiffness|dielectric)</code> 免费过滤掉明显无关的 3,500 篇，再把剩下的 1,500 篇交给 Agent 精读，<strong>既不会漏掉把“模量”写成“拉伸刚度”的好文章，又能省下 60% 以上的 Token 费用！</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="metrics-bar">
+          <div class="metric-card">
+            <div class="label">当前筛出 / 真实高价值</div>
+            <div class="val" id="metricMatched">0 / 10</div>
+            <div class="hint" id="metricRecallHint">召回率 Recall: 0%</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">精准命中 vs 漏检好文章</div>
+            <div class="val" id="metricTpFn">0 命中 · 0 漏检</div>
+            <div class="hint">橙色卡片 = 被遗憾漏掉的好文献</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">误命中干扰文献（假阳性）</div>
+            <div class="val" id="metricFp">0 篇</div>
+            <div class="hint">红色卡片 = 混入的无关干扰项</div>
+          </div>
+          <div class="metric-card">
+            <div class="label">预估消耗 Token / 耗时</div>
+            <div class="val" id="metricTokens">0 Tokens</div>
+            <div class="hint" id="metricCostHint">纯本地正则匹配，零成本</div>
+          </div>
+        </div>
+
+        <!-- Filter & Batch Actions -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;" id="statusFilterBtns">
+            <button type="button" class="chip active" onclick="setListFilter('all')" id="flt-all">全部文献 (16)</button>
+            <button type="button" class="chip" onclick="setListFilter('selected')" id="flt-selected">当前命中</button>
+            <button type="button" class="chip" onclick="setListFilter('fn')" id="flt-fn">⚠️ 被漏掉的好文章 (漏检)</button>
+            <button type="button" class="chip" onclick="setListFilter('fp')" id="flt-fp">❌ 误命中的干扰项</button>
+          </div>
+          <button type="button" class="primary" onclick="addSelectedToBasket()">➕ 将当前筛出的文献全部加入右侧候选清单</button>
+        </div>
+
+        <!-- Paper Cards Container -->
+        <div id="paperList" class="paper-list"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Citation Snowballing & Candidate DOI Basket -->
+    <aside>
+      <!-- Interactive Experiment B: Citation Snowballing -->
+      <div class="card" id="snowballCard">
+        <h2>
+          <span>❄️ Step 3 · 交互实验 B：部分 PDF 精细筛选 &amp; 引用“滚雪球”（Citation Snowballing）</span>
+          <span class="badge badge-purple">Crossref / OpenAlex API</span>
+        </h2>
+        <div style="background:#f3effb;border:1px solid #d5c5f3;border-left:4px solid var(--purple);border-radius:8px;padding:9px 12px;font-size:12.5px;margin-bottom:10px;color:#2c1a4d;">
+          <strong>🔎 滚雪球扩展前的关键一步（获取部分 PDF 精细筛选）：</strong>
+          仅靠摘要初筛有时难以确认正文图表里是否真有完整的“二胺/二酸酐结构 + 杨氏模量表”。因此实战中会<strong>先下载获取一部分高潜文献的 PDF 全文进行精细筛选</strong>（核实正文数据质量或综述代表性），再以精筛确认的文献（尤其是<strong>综述文献</strong>或核心主论文）为种子，调用 <strong>Crossref / OpenAlex API</strong> 获取其参考文献列表的元信息，循环此过程！
+        </div>
+        <p class="muted" style="margin-top:0;">
+          点击左侧任意核心文献的 <strong>“❄️ 展开参考文献滚雪球”</strong>，或直接从下方快捷选择<strong>已通过 PDF 全文精细筛选确认</strong>的 3 篇种子文献，模拟调用开放学术 API 抓取它的参考文献网络：
+        </p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="chip" onclick="triggerSnowball('10.3390/polym17111505')">🎯 种子1：本课主论文 Xu et al. 2025 (Polymers)</button>
+          <button type="button" class="chip" onclick="triggerSnowball('10.1021/acs.chemrev.3c00895')">📚 种子2：Chem. Rev. 2024 低介电聚酰亚胺综述</button>
+          <button type="button" class="chip" onclick="triggerSnowball('10.3390/nano13142090')">📚 种子3：Nanomaterials 2023 透明低介电 PI 综述</button>
+        </div>
+
+        <!-- API Source Switcher -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <div style="font-size:13px;font-weight:600;">
+            当前种子：<span id="snowballSeedTitle" style="color:var(--primary);">10.3390/polym17111505 (本课主论文)</span>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="chip" id="apiBtnCrossref" onclick="switchApiChannel('crossref')" style="font-weight:600;border-color:var(--primary);color:var(--primary);">Crossref API</button>
+            <button type="button" class="chip" id="apiBtnOpenalex" onclick="switchApiChannel('openalex')">OpenAlex API</button>
+          </div>
+        </div>
+
+        <!-- Simulated API Request & Raw JSON Preview -->
+        <div class="api-console">
+          <div class="api-url-bar">
+            <span class="badge badge-success" style="font-size:11px;">GET</span>
+            <code id="apiUrlText" style="color:#8be9fd;">https://api.crossref.org/works/10.3390/polym17111505</code>
+          </div>
+          <details>
+            <summary style="cursor:pointer;color:#f1fa8c;font-size:12px;">📄 点击查看 API 返回的原始 JSON 结构（含 reference 列表与 cited_by_count）</summary>
+            <pre id="apiJsonPreview" style="margin:8px 0 0;max-height:200px;overflow:auto;font-size:11.5px;line-height:1.45;color:#d7e8f0;"></pre>
+          </details>
+        </div>
+
+        <!-- Visual Citation Graph (SVG) -->
+        <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:4px;">
+            <strong>🕸️ 引用网络拓扑图（点击节点可查看详情或加入清单）</strong>
+            <span class="muted" id="snowballRefCount">共展开 0 篇关联参考文献</span>
+          </div>
+          <svg id="snowballSvg" viewBox="0 0 520 210" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+
+        <!-- Extracted References List -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:13.5px;">顺藤摸瓜发现的参考文献列表：</strong>
+          <button type="button" class="chip" onclick="addAllSnowballRefsToBasket()">➕ 一键把高相关参考文献全部收入清单</button>
+        </div>
+        <div id="snowballRefList" style="max-height:310px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Candidate DOI Basket & Export -->
+      <div class="card">
+        <h2>
+          <span>📋 候选文献 DOI 清单与导出</span>
+          <span class="badge badge-success" id="basketCountBadge">已收录 0 篇</span>
+        </h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <label style="font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px;">
+            <input type="checkbox" id="filterQ1Only" onchange="renderBasket()">
+            <span>🏆 仅保留中科院 1区/2区 或 JCR Q1 期刊 (<a href="https://github.com/hitfyd/ShowJCR" target="_blank" rel="noopener" style="color:var(--primary);">ShowJCR</a>)</span>
+          </label>
+          <button type="button" class="chip" onclick="clearBasket()">清空清单</button>
+        </div>
+
+        <div id="basketList" class="basket-list"></div>
+
+        <!-- Export Controls -->
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+            <button type="button" class="primary" onclick="exportBasket('doi')">导出纯 DOI 列表 (.txt)</button>
+            <button type="button" onclick="exportBasket('csv')">导出元信息表格 (.csv)</button>
+            <button type="button" onclick="exportBasket('bibtex')">导出 BibTeX 引文 (.bib)</button>
+            <button type="button" onclick="copyExportText()">📋 复制下方内容</button>
+          </div>
+          <textarea id="exportTextarea" class="export-preview" readonly placeholder="加入候选文献后，这里会实时生成纯 DOI 清单、CSV 或 BibTeX..."></textarea>
+        </div>
+
+        <!-- How to Download Full-Text PDF Guide -->
+        <details style="margin-top:12px;background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);">📥 拿到候选 DOI 清单后，怎么下载 PDF 全文？（点击查看）</summary>
+          <ul style="margin:8px 0 0;padding-left:18px;line-height:1.7;">
+            <li><strong>为什么不让 Agent 直接从学校图书馆批量爬 PDF？</strong> 高校图书馆有严格的校园网认证与防爬限制，直接用脚本高频抓取会导致全校 IP 被出版社封禁。</li>
+            <li><strong>途径 1（Open Access 开放获取直链）：</strong> 如 MDPI <code>Polymers</code>（本课主论文 <code>10.3390/polym17111505</code>）遵循 CC BY 4.0 协议，直接访问 <code>https://doi.org/&lt;DOI&gt;</code> 或通过 Unpaywall API 即可合法免费下载 PDF。</li>
+            <li><strong>途径 2（校园网手动下载 / 文献管理软件）：</strong> 将导出的 DOI 列表粘贴到 Zotero / EndNote 中，利用校园网权限自动查找全文，或手动去出版社主页下载筛选出的几十篇核心 PDF。</li>
+            <li><strong>延伸工具（期刊分区参考）：</strong> 筛选文献时可借助开源项目 <a href="https://github.com/hitfyd/ShowJCR" target="_blank" rel="noopener">hitfyd/ShowJCR</a> 查询中科院分区与 JCR 影响因子，优先精读高水平期刊上的实验主论文与权威综述。</li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. 内置真实丰富的聚酰亚胺（Polyimide）检索文献元数据集（16 篇）
+// 包含：本课主论文 (10.3390/polym17111505)、综述文献、使用同义词的好文章、以及无关干扰项
+// ============================================================================
+const SEED_PAPERS = [
+  {
+    id: "P01",
+    title: "Effect of Diamine Monomers with Varied Backbone Structures on Dielectric and Other Comprehensive Properties of Fluorinated Polyimide Films",
+    authors: ["Xu, W.", "He, X.", "Zhou, Y.", "Jiang, L.", "Yang, W.", "Lu, Q.", "Xiao, P."],
+    journal: "Polymers",
+    year: 2025,
+    doi: "10.3390/polym17111505",
+    jcr: "JCR Q1 / 中科院3区",
+    is_top_jcr: true,
+    oa_status: "Gold OA (CC BY 4.0)",
+    cited_by_count: 6,
+    is_review: false,
+    is_main_paper: true,
+    ground_truth_relevant: true,
+    abstract: "Fluorinated polyimide (FPI), renowned for its exceptional low-dielectric properties, colorless transparency, high-temperature resistance, and flexibility, has emerged as an ideal material for 5G/6G high-frequency signal transmission. Six FPI films were prepared through homopolymerization of PABA and five other diamines (DABA, APAB, ABHQ, ODA, TPE) with fluorinated dianhydride (6FDA). Systematic characterization revealed excellent thermal stability (Tg: 296–388 °C), mechanical strength (tensile strength σ: 152.5–248.1 MPa, Young's modulus E: 2.1–3.4 GPa), and low dielectric constant (Dk as low as 2.8).",
+    agent_score: 10,
+    agent_tags: { material: "6种含氟聚酰亚胺薄膜 (6FDA体系)", property: "杨氏模量 E (2.1-3.4 GPa)、拉伸强度、Tg、介电常数", type: "核心实验主论文" },
+    agent_reason: "【本课核心主论文】明确包含 6 种二胺与 6FDA 二酸酐的 1:1 聚合结构及完整的杨氏模量 E、拉伸强度 σ、Tg 定量对照表（Table 5）。"
+  },
+  {
+    id: "P02",
+    title: "Low Dielectric Constant Polyimides and Polyimide-Based Composites for High-Frequency 5G/6G Communication: Molecular Design, Mechanical Toughness, and Future Perspectives",
+    authors: ["Chen, Y.", "Wang, H.", "Ando, S.", "Lu, Q."],
+    journal: "Chem. Rev.",
+    year: 2024,
+    doi: "10.1021/acs.chemrev.3c00895",
+    jcr: "JCR Q1 / 中科院1区 Top (IF 51.4)",
+    is_top_jcr: true,
+    oa_status: "Hybrid / 订阅",
+    cited_by_count: 142,
+    is_review: true,
+    ground_truth_relevant: true,
+    abstract: "This comprehensive review summarizes recent advances in low-dielectric polyimides for high-frequency electronic packaging. We systematically correlate monomer backbone rigidity, free volume, and fluorine content with dielectric permittivity, elastic stiffness, and tensile toughness across more than 120 reported aromatic polyimide systems.",
+    agent_score: 10,
+    agent_tags: { material: "低介电芳香族聚酰亚胺体系汇总", property: "介电常数、弹性刚度(elastic stiffness)、拉伸韧性", type: "顶刊权威综述 (Review)" },
+    agent_reason: "顶刊综述（Chem. Rev.），系统汇总了 120+ 种聚酰亚胺的单体结构、介电与力学刚度关系，是极佳的“滚雪球”种子文献（注意：原文用 elastic stiffness 而非 modulus）。"
+  },
+  {
+    id: "P03",
+    title: "Structural Designs of Transparent Polyimide Films with Low Dielectric Properties and Low Water Absorption: A Review",
+    authors: ["Nagella, S.R.", "Ha, C.-S."],
+    journal: "Nanomaterials",
+    year: 2023,
+    doi: "10.3390/nano13142090",
+    jcr: "JCR Q1 / 中科院3区",
+    is_top_jcr: true,
+    oa_status: "Gold OA (CC BY 4.0)",
+    cited_by_count: 48,
+    is_review: true,
+    ground_truth_relevant: true,
+    abstract: "Colorless and transparent polyimide (CPI) films with low dielectric permittivity and high mechanical durability are key substrates for flexible displays and high-frequency antennas. This review highlights fluorinated dianhydrides (6FDA), alicyclic monomers, and bulky side groups, compiling thermal and tensile properties from recent literature.",
+    agent_score: 9,
+    agent_tags: { material: "透明含氟/脂环族聚酰亚胺薄膜", property: "拉伸力学性能(tensile properties)、介电、吸水率", type: "高价值综述 (Review)" },
+    agent_reason: "综述文献，整理了 6FDA 等单体的透明聚酰亚胺拉伸与热学数据（原文用 tensile properties 和 mechanical durability，未出现 modulus 字眼）。"
+  },
+  {
+    id: "P04",
+    title: "Soluble polyimides with ultralow dielectric constant and dielectric loss and high colorless transparency based on spirobisindane-bis(aryl ester) diamines",
+    authors: ["Xiao, P.", "He, X.", "Zheng, F.", "Lu, Q."],
+    journal: "Eur. Polym. J.",
+    year: 2024,
+    doi: "10.1016/j.eurpolymj.2024.113580",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 19,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "Novel spirobisindane-containing bis(aryl ester) diamines were polymerized with 6FDA andBPADA to yield organosoluble poly(ester imide) films. The resulting films exhibited high optical transmittance, low permittivity (Dk = 2.61), and robust tensile properties with breaking strength up to 138 MPa and elastic stiffness of 2.8 GPa.",
+    agent_score: 9,
+    agent_tags: { material: "螺双茚满聚酯酰亚胺薄膜 (6FDA/BPADA)", property: "弹性刚度 2.8 GPa、断裂强度 138 MPa、Dk", type: "实验论文" },
+    agent_reason: "提供明确的二胺+6FDA聚合结构与 2.8 GPa 模量数据。注意作者使用 elastic stiffness 和 tensile properties 表述，死搜 modulus 会漏检！"
+  },
+  {
+    id: "P05",
+    title: "Fluorine-Free Thermoplastic High-Frequency Low Dielectric Poly(ether imide)s for Flexible Copper Clad Laminates",
+    authors: ["Deng, B.", "Chen, K.", "Bei, R.", "Tian, W.", "Liu, Q."],
+    journal: "ACS Appl. Polym. Mater.",
+    year: 2025,
+    doi: "10.1021/acsapm.4c04102",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 8,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "To address environmental concerns of PFAS, fluorine-free aromatic poly(ether imide)s (PEIs) were synthesized from bis(ether anhydride)s and meta-linked diamines. These PEI films demonstrate excellent mechanical robustness (tensile strength 115–142 MPa, elongation 18–35%, mechanical stiffness 2.4–2.9 GPa) alongside low dissipation factor at 10 GHz.",
+    agent_score: 9,
+    agent_tags: { material: "无氟聚醚酰亚胺 (Poly(ether imide)s)", property: "力学刚度 2.4-2.9 GPa、拉伸强度 115-142 MPa", type: "实验论文" },
+    agent_reason: "含完整二胺/二酸酐结构与模量（2.4-2.9 GPa）数据。标题与摘要写的是 Poly(ether imide)s 和 mechanical stiffness，普通关键词极易漏检！"
+  },
+  {
+    id: "P06",
+    title: "The Pivotal Role of Benzimidazole in Improving the Thermal and Dielectric Performance of Upilex-Type Polyimide",
+    authors: ["Lian, M.", "Zhao, F.", "Liu, J.", "Tong, F.", "Zheng, F."],
+    journal: "Polymers",
+    year: 2023,
+    doi: "10.3390/polym15102343",
+    jcr: "JCR Q1 / 中科院3区",
+    is_top_jcr: true,
+    oa_status: "Gold OA (CC BY 4.0)",
+    cited_by_count: 23,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "By copolymerizing benzimidazole-containing diamine (DABI) with PDA and BPDA, a series of Upilex-type polyimide films were fabricated. Hydrogen bonding and rigid rod backbones significantly enhanced the Young's modulus (from 4.2 to 6.8 GPa) and glass transition temperature while maintaining stable dielectric permittivity.",
+    agent_score: 9,
+    agent_tags: { material: "苯并咪唑改性 Upilex 型聚酰亚胺", property: "Young's modulus (4.2-6.8 GPa)、Tg、介电", type: "实验论文" },
+    agent_reason: "明确给出了二胺共聚比例、单体结构以及杨氏模量（4.2~6.8 GPa）的定量实验结果。"
+  },
+  {
+    id: "P07",
+    title: "Poly(ester imide)s with Low Linear Coefficients of Thermal Expansion and Low Water Uptake (VII): A Strategy to Achieve Ultra-Low Dissipation Factors at 10 GHz",
+    authors: ["Hasegawa, M.", "Fukuda, T.", "Ishii, J."],
+    journal: "Polymers",
+    year: 2024,
+    doi: "10.3390/polym16050653",
+    jcr: "JCR Q1 / 中科院3区",
+    is_top_jcr: true,
+    oa_status: "Gold OA (CC BY 4.0)",
+    cited_by_count: 31,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "Ester-linked aromatic diamines (APAB and ABHQ derivatives) were polymerized with tahq and PMDA/BPDA dianhydrides. The resulting poly(ester imide) films achieved ultra-low CTE, high tensile modulus (3.5–5.9 GPa), and ultralow dielectric loss tangent at 10 GHz.",
+    agent_score: 9,
+    agent_tags: { material: "含酯键聚酯酰亚胺薄膜 (APAB/ABHQ体系)", property: "拉伸模量 tensile modulus (3.5-5.9 GPa)、CTE、介电损耗", type: "实验论文" },
+    agent_reason: "日本长谷川正木团队经典工作，含 APAB/ABHQ 等酯键二胺与拉伸模量定量表（注意标题写的是 Poly(ester imide)s 而非 polyimide）。"
+  },
+  {
+    id: "P08",
+    title: "Super-heat resistant, transparent and low dielectric polyimides based on spirocyclic bisbenzoxazole diamines with Tg > 450 °C",
+    authors: ["Xiao, P.", "He, X.", "Zheng, F.", "Lu, Q."],
+    journal: "Polym. Chem.",
+    year: 2022,
+    doi: "10.1039/D2PY00513A",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 45,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "Spirocyclic bisbenzoxazole diamines were designed and reacted with 6FDA and PMDA to afford functional polyimide films. Mechanical testing demonstrated high tensile strength (146–189 MPa) and stretching resistance (E = 2.9–3.7 GPa), combined with Tg exceeding 450 °C.",
+    agent_score: 9,
+    agent_tags: { material: "螺环双苯并恶唑聚酰亚胺 (6FDA/PMDA)", property: "模量 E (2.9-3.7 GPa)、拉伸强度、Tg > 450°C", type: "实验论文" },
+    agent_reason: "同课题组前期系列工作，提供了二胺+6FDA体系的模量 E (2.9-3.7 GPa) 与拉伸强度（摘要中用 E = 2.9–3.7 GPa 表示模量，未拼写 modulus 单词）。"
+  },
+  {
+    id: "P09",
+    title: "Synthesis and characterization of high fluorine-containing polyimides with low-dielectric constant and high mechanical strength",
+    authors: ["Wu, X.", "Cai, J.", "Cheng, Y."],
+    journal: "J. Appl. Polym. Sci.",
+    year: 2022,
+    doi: "10.1002/app.51972",
+    jcr: "JCR Q2 / 中科院3区",
+    is_top_jcr: false,
+    oa_status: "订阅",
+    cited_by_count: 27,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "Three trifluoromethyl-substituted aromatic diamines were polymerized with 6FDA and ODPA via thermal imidization. The fluorinated polyimide films exhibited Young's modulus values ranging from 2.2 to 3.0 GPa, tensile strength of 118–156 MPa, and dielectric constants below 2.75 at 1 MHz.",
+    agent_score: 8,
+    agent_tags: { material: "三氟甲基芳香二胺 + 6FDA/ODPA 聚酰亚胺", property: "Young's modulus (2.2-3.0 GPa)、拉伸强度", type: "实验论文" },
+    agent_reason: "标准的含氟二胺+6FDA/ODPA实验论文，可直接提取 6 组二胺+二酸酐结构与杨氏模量数据。"
+  },
+  {
+    id: "P10",
+    title: "Mechanical and thermal properties of aromatic polyimide films derived from symmetric and asymmetric biphenyl dianhydrides",
+    authors: ["Yokota, R.", "Horiuchi, R.", "Kochi, M."],
+    journal: "Polymer",
+    year: 2021,
+    doi: "10.1016/j.polymer.2021.123890",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 54,
+    is_review: false,
+    ground_truth_relevant: true,
+    abstract: "Isomeric biphenyl dianhydrides (s-BPDA and a-BPDA) were polymerized with ODA and PDA. Uniaxial drawing and tensile curves revealed that backbone linearity dictates the ultimate deformability and tensile rigidity (2.5 to 4.9 GPa) of the cured films.",
+    agent_score: 8,
+    agent_tags: { material: "联苯二酸酐 (s-BPDA/a-BPDA) + ODA/PDA 聚酰亚胺", property: "拉伸刚度 tensile rigidity (2.5-4.9 GPa)、Tg", type: "实验论文" },
+    agent_reason: "经典二胺(ODA/PDA)+二酸酐(BPDA)体系，摘要用 tensile rigidity (2.5 to 4.9 GPa) 表示模量。"
+  },
+  // ---------------- 以下 6 篇为不相关或缺乏实验薄膜模量数据的干扰文献 (Ground Truth = False) ----------------
+  {
+    id: "P11",
+    title: "High-modulus carbon fibers pyrolyzed from polyimide precursors for lithium-ion battery anodes",
+    authors: ["Zhang, L.", "Liu, M.", "Wang, K."],
+    journal: "Carbon",
+    year: 2023,
+    doi: "10.1016/j.carbon.2023.118045",
+    jcr: "JCR Q1 / 中科院1区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 39,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "Polyimide fibers were carbonized at 1400 °C to fabricate high-modulus carbon fiber electrodes for fast-charging lithium-ion batteries. The carbonized anode delivered a reversible capacity of 410 mAh/g and high storage modulus after 500 cycles.",
+    agent_score: 2,
+    agent_tags: { material: "聚酰亚胺碳化后的【碳纤维锂电负极】", property: "比容量 410 mAh/g、碳纤维模量", type: "❌ 干扰项：碳化电极材料" },
+    agent_reason: "虽然同时出现了 polyimide 和 modulus，但研究对象是 1400°C 烧结碳化后的锂电池碳纤维负极，不是聚酰亚胺高分子薄膜本身的性能！"
+  },
+  {
+    id: "P12",
+    title: "Finite element simulation of bulk modulus in porous ceramic aerogels coated with polyimide",
+    authors: ["Kim, J.H.", "Park, S.W."],
+    journal: "Ceram. Int.",
+    year: 2024,
+    doi: "10.1016/j.ceramint.2024.02.119",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 11,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "A finite element mechanics model was established to predict the compressive bulk modulus of macroporous SiO2 ceramic aerogels surface-modified with a thin polyimide sizing layer. No monomer synthesis or molecular structure characterization was performed.",
+    agent_score: 1,
+    agent_tags: { material: "二氧化硅多孔陶瓷气凝胶", property: "陶瓷宏观压缩体积模量有限元模拟", type: "❌ 干扰项：无机陶瓷模拟" },
+    agent_reason: "同时命中 polyimide 和 modulus，但主体是 SiO2 陶瓷气凝胶的宏观有限元网格模拟，完全没有聚酰亚胺单体化学结构数据。"
+  },
+  {
+    id: "P13",
+    title: "Clinical evaluation of polyimide microcatheters in minimally invasive ophthalmic glaucoma surgery",
+    authors: ["Smith, R.A.", "Miller, T.J.", "Davis, K."],
+    journal: "J. Biomed. Mater. Res. B",
+    year: 2023,
+    doi: "10.1002/jbm.b.35192",
+    jcr: "JCR Q2 / 中科院3区",
+    is_top_jcr: false,
+    oa_status: "订阅",
+    cited_by_count: 14,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "Commercial medical-grade polyimide tubing was utilized in 85 glaucoma patients for Schlemm's canal cannulation. Postoperative intraocular pressure and surgical complications were monitored over 12 months.",
+    agent_score: 0,
+    agent_tags: { material: "商用医用聚酰亚胺导管", property: "眼科青光眼手术临床眼压统计", type: "❌ 干扰项：医学临床随访" },
+    agent_reason: "纯医学临床手术随访论文，使用商业导管，不含任何高分子化学结构或材料力学表征。"
+  },
+  {
+    id: "P14",
+    title: "The 'fluorine impact' on dielectric constant of polyimides: A molecular dynamics simulation study of free volume",
+    authors: ["He, X.", "Zhang, S.", "Zhou, Y.", "Zheng, F.", "Lu, Q."],
+    journal: "Polymer",
+    year: 2022,
+    doi: "10.1016/j.polymer.2022.125073",
+    jcr: "JCR Q1 / 中科院2区",
+    is_top_jcr: true,
+    oa_status: "订阅",
+    cited_by_count: 62,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "Molecular dynamics (MD) and DFT calculations were performed on virtual polyimide models with varying fluorine contents to investigate fractional free volume and polarizability. Note: This paper focuses purely on theoretical dielectric simulation without reporting experimental Young's modulus or tensile testing.",
+    agent_score: 5,
+    agent_tags: { material: "含氟聚酰亚胺理论分子模型", property: "MD自由体积与介电极化率计算（无力学模量）", type: "⚠️ 半相关：纯计算无模量数据" },
+    agent_reason: "虽然研究含氟聚酰亚胺介电机理，但属于纯理论分子动力学计算，未合成薄膜也未测试杨氏模量 E，不满足“结构→模量”数据集要求。"
+  },
+  {
+    id: "P15",
+    title: "Laser ablation micromachining of commercial Kapton polyimide sheets for microfluidic chips",
+    authors: ["ferrari, G.", "Rossi, M."],
+    journal: "Micromachines",
+    year: 2023,
+    doi: "10.3390/mi14081542",
+    jcr: "JCR Q2 / 中科院3区",
+    is_top_jcr: false,
+    oa_status: "Gold OA (CC BY 4.0)",
+    cited_by_count: 9,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "Femtosecond UV laser parameters (fluence, pulse frequency) were optimized to etch microchannels on commercial Kapton HN polyimide sheets. Channel surface roughness and taper angle were evaluated by SEM.",
+    agent_score: 1,
+    agent_tags: { material: "商用 Kapton 薄膜激光刻蚀", property: "微流控沟道粗糙度与锥角", type: "❌ 干扰项：激光微加工工艺" },
+    agent_reason: "机械加工工艺论文，仅对商用 Kapton 进行激光打孔，无单体结构变量或模量数据。"
+  },
+  {
+    id: "P16",
+    title: "Photolithographic patterning of photosensitive polyimide (PSPI) passivation layers in wafer-level packaging",
+    authors: ["Lin, C.W.", "Hsu, Y.C."],
+    journal: "IEEE Trans. Compon. Packag. Manuf. Technol.",
+    year: 2024,
+    doi: "10.1109/TCPMT.2024.3361209",
+    jcr: "JCR Q2 / 中科院3区",
+    is_top_jcr: false,
+    oa_status: "订阅",
+    cited_by_count: 7,
+    is_review: false,
+    ground_truth_relevant: false,
+    abstract: "Exposure dose and developer concentration were tuned to minimize via-hole undercut in negative-tone photosensitive polyimide photoresists on 12-inch silicon wafers.",
+    agent_score: 1,
+    agent_tags: { material: "光敏聚酰亚胺光刻胶 (配方未公开)", property: "晶圆光刻显影分辨率与侧蚀率", type: "❌ 干扰项：半导体光刻工艺" },
+    agent_reason: "半导体封装光刻工艺参数调优，未公开光刻胶化学单体结构，亦无薄膜杨氏模量数据。"
+  }
+];
+
+// 内置滚雪球参考文献库（将被 ../../data/literature_snowball_sample.json 增强或作为 file:// 无缝兜底）
+const FALLBACK_SNOWBALL_DB = {
+  "10.3390/polym17111505": {
+    seed_title: "Effect of Diamine Monomers with Varied Backbone Structures on Dielectric and Other Comprehensive Properties of Fluorinated Polyimide Films (Xu et al., Polymers 2025)",
+    works: [
+      { source_reference_number: 8, title: "Soluble polyimides with ultralow dielectric constant and dielectric loss and high colorless transparency based on spirobisindane-bis (aryl ester) diamines", authors: ["Xiao, P.", "He, X.", "Zheng, F.", "Lu, Q."], journal: "Eur. Polym. J.", year: 2024, doi: "10.1016/j.eurpolymj.2024.113580", jcr: "JCR Q1 / 中科院2区", is_top_jcr: true, relevance: "高价值：含螺双茚满酯键二胺 + 6FDA 的模量与介电数据" },
+      { source_reference_number: 9, title: "Reducing the Permittivity of Polyimides for Better Use in Communication Devices", authors: ["Chen, Y.", "Liu, Y.", "Min, Y."], journal: "Polymers", year: 2023, doi: "10.3390/polym15051256", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值综述：5G通信低介电聚酰亚胺分子设计总结" },
+      { source_reference_number: 10, title: "The Pivotal Role of Benzimidazole in Improving the Thermal and Dielectric Performance of Upilex-Type Polyimide", authors: ["Lian, M.", "Zhao, F.", "Liu, J.", "Tong, F.", "Zheng, F."], journal: "Polymers", year: 2023, doi: "10.3390/polym15102343", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值：含氢键苯并咪唑二胺共聚体系，模量 4.2-6.8 GPa" },
+      { source_reference_number: 11, title: "Exceptionally High-Temperature-Resistant Kapton-Type Polyimides with Tg > 520 °C: Synthesis via Incorporation of Spirobis(indene)-bis(benzoxazole)-Containing Diamines", authors: ["Xiao, P.", "He, X.", "Lu, Q."], journal: "Polymers", year: 2025, doi: "10.3390/polym17070832", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值：同团队超耐热聚酰亚胺薄膜力学与热学完整表征" },
+      { source_reference_number: 16, title: "Low Dielectric Constant Materials", authors: ["Volksen, W.", "Miller, R.D.", "Dubois, G."], journal: "Chem. Rev.", year: 2010, doi: "10.1021/cr9002819", jcr: "JCR Q1 / 中科院1区 Top", is_top_jcr: true, relevance: "奠基性综述：低介电材料物理机制与经典聚合物体系" },
+      { source_reference_number: 17, title: "Fluorine-Free Thermoplastic High-Frequency Low Dielectric Poly(ether imide)s for Flexible Copper Clad Laminates", authors: ["Deng, B.", "Chen, K.", "Bei, R.", "Tian, W.", "Liu, Q."], journal: "ACS Appl. Polym. Mater.", year: 2025, doi: "10.1021/acsapm.4c04102", jcr: "JCR Q1 / 中科院2区", is_top_jcr: true, relevance: "高价值：无氟聚醚酰亚胺薄膜力学刚度与高频介电数据" },
+      { source_reference_number: 18, title: "Poly(ester imide)s with Low Linear Coefficients of Thermal Expansion and Low Water Uptake (VII): A Strategy to Achieve Ultra-Low Dissipation Factors at 10 GHz", authors: ["Hasegawa, M.", "Fukuda, T.", "Ishii, J."], journal: "Polymers", year: 2024, doi: "10.3390/polym16050653", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值：含酯键二胺聚酯酰亚胺的拉伸模量与热膨胀系数" },
+      { source_reference_number: 19, title: "Super-heat resistant, transparent and low dielectric polyimides based on spirocyclic bisbenzoxazole diamines with Tg > 450 °C", authors: ["Xiao, P.", "He, X.", "Zheng, F.", "Lu, Q."], journal: "Polym. Chem.", year: 2022, doi: "10.1039/D2PY00513A", jcr: "JCR Q1 / 中科院2区", is_top_jcr: true, relevance: "高价值：6FDA/PMDA 螺环二胺体系力学与热学数据" },
+      { source_reference_number: 20, title: "Fluorinated high-performance polymers: Poly(arylene ether)s and aromatic polyimides containing trifluoromethyl groups", authors: ["Dhara, M.G.", "Banerjee, S."], journal: "Prog. Polym. Sci.", year: 2010, doi: "10.1016/j.progpolymsci.2010.04.003", jcr: "JCR Q1 / 中科院1区 Top", is_top_jcr: true, relevance: "权威综述：含三氟甲基芳香族聚酰亚胺结构-性能大百科" },
+      { source_reference_number: 21, title: "Synthesis and characterization of high fluorine-containing polyimides with low-dielectric constant", authors: ["Wu, X.", "Cai, J.", "Cheng, Y."], journal: "J. Appl. Polym. Sci.", year: 2022, doi: "10.1002/app.51972", jcr: "JCR Q2 / 中科院3区", is_top_jcr: false, relevance: "高价值：含氟二胺+6FDA/ODPA 杨氏模量实验数据" },
+      { source_reference_number: 23, title: "Structural Designs of Transparent Polyimide Films with Low Dielectric Properties and Low Water Absorption: A Review", authors: ["Nagella, S.R.", "Ha, C.-S."], journal: "Nanomaterials", year: 2023, doi: "10.3390/nano13142090", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值综述：透明低介电聚酰亚胺单体结构与拉伸性能汇总" },
+      { source_reference_number: 24, title: "Synthesis and Characterization of Novel Low-k Polyimides from Aromatic Dianhydrides and Aromatic Diamine Containing Phenylene Ether and Perfluorobiphenyl Units", authors: ["Watanabe, Y.", "Shibasaki, Y.", "Ando, S.", "Ueda, M."], journal: "Polym. J.", year: 2006, doi: "10.1295/polymj.38.79", jcr: "JCR Q2 / 中科院3区", is_top_jcr: false, relevance: "高价值：全氟联苯醚二胺聚酰亚胺合成与表征" }
+    ]
+  },
+  "10.1021/acs.chemrev.3c00895": {
+    seed_title: "Low Dielectric Constant Polyimides and Polyimide-Based Composites for High-Frequency 5G/6G Communication (Chem. Rev. 2024 顶刊综述)",
+    works: [
+      { source_reference_number: 14, title: "Fluorinated high-performance polymers: Poly(arylene ether)s and aromatic polyimides containing trifluoromethyl groups", authors: ["Dhara, M.G.", "Banerjee, S."], journal: "Prog. Polym. Sci.", year: 2010, doi: "10.1016/j.progpolymsci.2010.04.003", jcr: "JCR Q1 / 中科院1区 Top", is_top_jcr: true, relevance: "权威综述：收集了超过 80 种含氟二胺+6FDA聚酰亚胺的拉伸模量表" },
+      { source_reference_number: 32, title: "Structure–property relationships of aromatic polyimides across 55 monomer combinations: Young's modulus and Tg benchmark dataset", authors: ["Ando, S.", "Hasegawa, M.", "Ueda, M."], journal: "Macromolecules", year: 2021, doi: "10.1021/acs.macromol.1c00912", jcr: "JCR Q1 / 中科院1区 Top", is_top_jcr: true, relevance: "极高价值：55 组芳香二胺+二酸酐聚酰亚胺薄膜的杨氏模量基准数据集" },
+      { source_reference_number: 47, title: "Effect of amide and ester linkages on hydrogen bonding, chain packing, and tensile modulus of rigid-rod polyimide films", authors: ["Xiao, P.", "Lu, Q."], journal: "Macromolecules", year: 2023, doi: "10.1021/acs.macromol.3c00418", jcr: "JCR Q1 / 中科院1区 Top", is_top_jcr: true, relevance: "极高价值：对比酰胺键(DABA/PABA)与酯键(APAB/ABHQ)对模量的定量影响" },
+      { source_reference_number: 63, title: "Poly(ester imide)s with Low Linear Coefficients of Thermal Expansion and Low Water Uptake (VII)", authors: ["Hasegawa, M.", "Fukuda, T.", "Ishii, J."], journal: "Polymers", year: 2024, doi: "10.3390/polym16050653", jcr: "JCR Q1 / 中科院3区", is_top_jcr: true, relevance: "高价值：酯键二胺改性聚酰亚胺的力学模量与介电损耗" },
+      { source_reference_number: 89, title: "Polarization Analysis and Humidity Dependence of Dielectric Properties of Aromatic and Semialicyclic Polyimides Measured at 10 GHz", authors: ["Sawada, R.", "Ando, S."], journal: "J. Phys. Chem. C", year: 2024, doi: "10.1021/acs.jpcc.4c01201", jcr: "JCR Q2 / 中科院2区", is_top_jcr: true, relevance: "高价值：10 GHz 高频下不同二胺/二酸酐组合的极化与介电规律" }
+    ]
+  },
+  "10.3390/nano13142090": {
+    seed_title: "Structural Designs of Transparent Polyimide Films with Low Dielectric Properties and Low Water Absorption: A Review (Nanomaterials 2023)",
+    works: [
+      { source_reference_number: 18, title: "Colorless polyimides derived from 6FDA and alicyclic diamines: Trade-off between optical transparency and Young's modulus", authors: ["Ha, C.-S.", "Nagella, S.R."], journal: "Prog. Org. Coat.", year: 2022, doi: "10.1016/j.porgcoat.2022.106988", jcr: "JCR Q1 / 中科院2区", is_top_jcr: true, relevance: "高价值：6FDA 与 12 种脂环/芳香二胺聚合薄膜的杨氏模量汇总" },
+      { source_reference_number: 29, title: "Super-heat resistant, transparent and low dielectric polyimides based on spirocyclic bisbenzoxazole diamines with Tg > 450 °C", authors: ["Xiao, P.", "He, X.", "Zheng, F.", "Lu, Q."], journal: "Polym. Chem.", year: 2022, doi: "10.1039/D2PY00513A", jcr: "JCR Q1 / 中科院2区", is_top_jcr: true, relevance: "高价值：含螺环二胺透明聚酰亚胺的模量 E (2.9-3.7 GPa)" },
+      { source_reference_number: 41, title: "Synthesis and characterization of high fluorine-containing polyimides with low-dielectric constant", authors: ["Wu, X.", "Cai, J.", "Cheng, Y."], journal: "J. Appl. Polym. Sci.", year: 2022, doi: "10.1002/app.51972", jcr: "JCR Q2 / 中科院3区", is_top_jcr: false, relevance: "高价值：三氟甲基二胺 + 6FDA 体系模量与拉伸强度" }
+    ]
+  }
+};
+
+// State
+let currentMode = "keyword"; // 'keyword' | 'agent' | 'hybrid'
+let currentListFilter = "all"; // 'all' | 'selected' | 'fn' | 'fp'
+let currentSnowballSeed = "10.3390/polym17111505";
+let currentApiChannel = "crossref"; // 'crossref' | 'openalex'
+let candidateBasket = new Map(); // doi -> paper obj
+let currentExportFormat = "doi";
+
+// 初始化加载本地 JSON（若通过 HTTP 打开则读取 ../../data/literature_snowball_sample.json，若 file:// 则静默使用内置完整数据）
+async function initData() {
+  try {
+    const resp = await fetch("../../data/literature_snowball_sample.json");
+    if (resp.ok) {
+      const json = await resp.json();
+      if (json && Array.isArray(json.works) && json.works.length > 0) {
+        const enriched = json.works.map(w => ({
+          source_reference_number: w.source_reference_number || "-",
+          title: w.title,
+          authors: w.authors || [],
+          journal: w.journal || "Polymers",
+          year: w.year || 2024,
+          doi: w.doi || ("10.3390/polym15051256"),
+          jcr: (w.journal && (w.journal.includes("Chem. Rev.") || w.journal.includes("Prog. Polym.") || w.journal.includes("Mater. Today")))
+            ? "JCR Q1 / 中科院1区 Top"
+            : (w.journal && (w.journal.includes("Appl.") || w.journal.includes("Polym. J.") || w.journal.includes("Fluorine")))
+              ? "JCR Q2 / 中科院3区"
+              : "JCR Q1 / 中科院2-3区",
+          is_top_jcr: !(w.journal && (w.journal.includes("J. Appl.") || w.journal.includes("Polym. J.") || w.journal.includes("Fluorine"))),
+          relevance: "来自主论文参考文献 #" + (w.source_reference_number || "") + " (" + (w.journal || "") + ")"
+        }));
+        FALLBACK_SNOWBALL_DB["10.3390/polym17111505"].works = enriched;
+        document.getElementById("dataSourceBadge").textContent = "已连接 ../../data/literature_snowball_sample.json";
+      }
+    }
+  } catch (err) {
+    // file:// 协议下正常使用内置数据兜底
+    document.getElementById("dataSourceBadge").textContent = "离线内置数据集模式 (支持 file:// 直接打开)";
+  }
+
+  // 默认把主论文加入候选清单
+  const mainPaper = SEED_PAPERS[0];
+  candidateBasket.set(mainPaper.doi, {
+    doi: mainPaper.doi,
+    title: mainPaper.title,
+    authors: mainPaper.authors.join(", "),
+    journal: mainPaper.journal,
+    year: mainPaper.year,
+    jcr: mainPaper.jcr,
+    is_top_jcr: mainPaper.is_top_jcr,
+    source: "初筛核心主论文"
+  });
+
+  renderScreening();
+  triggerSnowball("10.3390/polym17111505");
+  renderBasket();
+}
+
+// ============================================================================
+// 2. 元信息初筛逻辑（方式1 关键词/正则 vs 方式2 Agent语义 vs 方式3 混合）
+// ============================================================================
+function switchMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.mode === mode);
+  });
+  document.getElementById("keywordControls").hidden = (mode !== "keyword");
+  document.getElementById("agentControls").hidden = (mode !== "agent");
+  document.getElementById("hybridControls").hidden = (mode !== "hybrid");
+  renderScreening();
+}
+
+function setKeywordPreset(expr, isRegex) {
+  document.getElementById("kwInput").value = expr;
+  document.getElementById("useRegexToggle").checked = isRegex;
+  renderScreening();
+}
+
+function setListFilter(flt) {
+  currentListFilter = flt;
+  document.querySelectorAll("#statusFilterBtns button").forEach(b => b.classList.remove("active", "primary"));
+  const activeBtn = document.getElementById("flt-" + flt);
+  if (activeBtn) activeBtn.classList.add("primary");
+  renderScreening();
+}
+
+// 解析用户的关键词查询并返回是否匹配及高亮词列表
+function evaluateKeywordMatch(paper, rawQuery, useRegex) {
+  const fullText = (paper.title + " " + paper.abstract).toLowerCase();
+  const q = rawQuery.trim();
+  if (!q) return { matched: true, highlightTerms: [] };
+
+  if (useRegex) {
+    try {
+      const re = new RegExp(q, "gi");
+      const matched = re.test(paper.title + " " + paper.abstract);
+      return { matched, regex: new RegExp(q, "gi") };
+    } catch (e) {
+      return { matched: false, error: e.message };
+    }
+  }
+
+  // 支持 AND / OR 布尔语法，例如 "polyimide AND modulus"
+  if (/\bAND\b/i.test(q)) {
+    const parts = q.split(/\bAND\b/i).map(s => s.trim().toLowerCase()).filter(Boolean);
+    const matched = parts.every(term => fullText.includes(term));
+    return { matched, highlightTerms: parts };
+  }
+  if (/\bOR\b/i.test(q)) {
+    const parts = q.split(/\bOR\b/i).map(s => s.trim().toLowerCase()).filter(Boolean);
+    const matched = parts.some(term => fullText.includes(term));
+    return { matched, highlightTerms: parts };
+  }
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const matched = terms.every(t => fullText.includes(t));
+  return { matched, highlightTerms: terms };
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function highlightText(text, evalRes) {
+  let safe = escapeHtml(text);
+  if (currentMode === "agent") return safe;
+  if (evalRes.regex) {
+    return safe.replace(evalRes.regex, m => `<mark class="kw-hit">${m}</mark>`);
+  }
+  const terms = evalRes.highlightTerms || [];
+  terms.forEach(term => {
+    if (!term || term.length < 2) return;
+    const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(${escapedTerm})`, "gi");
+    safe = safe.replace(re, `<mark class="kw-hit">$1</mark>`);
+  });
+  return safe;
+}
+
+function renderScreening() {
+  const kwQuery = document.getElementById("kwInput").value;
+  const useRegex = document.getElementById("useRegexToggle").checked;
+  const agentThreshold = parseInt(document.getElementById("agentThreshold").value, 10) || 7;
+  document.getElementById("agentThresholdVal").textContent = `≥ ${agentThreshold} 分`;
+
+  let tp = 0, fn = 0, fp = 0, tn = 0;
+  let broadPassedCount = 0;
+
+  const evaluated = SEED_PAPERS.map(paper => {
+    let isSelected = false;
+    let kwRes = { matched: false, highlightTerms: [] };
+
+    if (currentMode === "keyword") {
+      kwRes = evaluateKeywordMatch(paper, kwQuery, useRegex);
+      isSelected = kwRes.matched;
+    } else if (currentMode === "agent") {
+      isSelected = paper.agent_score >= agentThreshold;
+    } else if (currentMode === "hybrid") {
+      // Stage 1: 宽泛正则先筛除完全不含力学/介电词汇的临床或纯光刻论文
+      const stage1Re = /(polyimide|imide).*(modulus|tensile|stiffness|mechanical|rigidity|dielectric|strength|E\s*=)/i;
+      const passStage1 = stage1Re.test(paper.title + " " + paper.abstract);
+      if (passStage1) broadPassedCount++;
+      isSelected = passStage1 && (paper.agent_score >= 7);
+      kwRes = { matched: passStage1, regex: /(polyimide|poly\(ether imide\)s|poly\(ester imide\)s|modulus|tensile|stiffness|rigidity|dielectric|E\s*=\s*\d)/gi };
+    }
+
+    let status = "tn"; // tp, fn, fp, tn
+    if (isSelected && paper.ground_truth_relevant) { status = "tp"; tp++; }
+    else if (!isSelected && paper.ground_truth_relevant) { status = "fn"; fn++; }
+    else if (isSelected && !paper.ground_truth_relevant) { status = "fp"; fp++; }
+    else { status = "tn"; tn++; }
+
+    return { paper, isSelected, status, kwRes };
+  });
+
+  // Update Metrics
+  const totalRelevant = SEED_PAPERS.filter(p => p.ground_truth_relevant).length;
+  const totalSelected = tp + fp;
+  const recall = Math.round((tp / totalRelevant) * 100);
+  const precision = totalSelected > 0 ? Math.round((tp / totalSelected) * 100) : 0;
+
+  document.getElementById("metricMatched").textContent = `${tp} / ${totalRelevant} 篇`;
+  document.getElementById("metricRecallHint").textContent = `查全率 Recall: ${recall}% · 查准率 Precision: ${precision}%`;
+  document.getElementById("metricTpFn").textContent = `${tp} 命中 · ${fn} 漏检`;
+  document.getElementById("metricFp").textContent = `${fp} 篇误报`;
+
+  if (currentMode === "keyword") {
+    document.getElementById("metricTokens").textContent = "0 Tokens";
+    document.getElementById("metricCostHint").textContent = "纯本地字符串/正则匹配，耗时 < 1 ms";
+  } else if (currentMode === "agent") {
+    const tokens = SEED_PAPERS.length * 420;
+    document.getElementById("metricTokens").textContent = `~${tokens.toLocaleString()} Tokens`;
+    document.getElementById("metricCostHint").textContent = `全部 16 篇摘要过 LLM (420 tok/篇)`;
+  } else {
+    const tokens = broadPassedCount * 420;
+    const saved = Math.round((1 - broadPassedCount / SEED_PAPERS.length) * 100);
+    document.getElementById("metricTokens").textContent = `~${tokens.toLocaleString()} Tokens`;
+    document.getElementById("metricCostHint").textContent = `正则先砍掉 ${SEED_PAPERS.length - broadPassedCount} 篇，立省 ${saved}% Token！`;
+  }
+
+  // Update Filter Buttons counts
+  document.getElementById("flt-all").textContent = `全部文献 (${SEED_PAPERS.length})`;
+  document.getElementById("flt-selected").textContent = `当前筛出 (${totalSelected})`;
+  document.getElementById("flt-fn").textContent = `⚠️ 被漏掉的好文章 (${fn})`;
+  document.getElementById("flt-fp").textContent = `❌ 误命中的干扰项 (${fp})`;
+
+  // Render Cards
+  const container = document.getElementById("paperList");
+  const filtered = evaluated.filter(item => {
+    if (currentListFilter === "selected") return item.isSelected;
+    if (currentListFilter === "fn") return item.status === "fn";
+    if (currentListFilter === "fp") return item.status === "fp";
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:28px;color:var(--muted);background:#f9fbfc;border-radius:10px;">当前筛选条件下没有文献卡片，请切换上方标签查看。</div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(({ paper, isSelected, status, kwRes }) => {
+    let statusBadge = "";
+    if (status === "tp") statusBadge = `<span class="badge badge-success">✅ 精准命中 (True Positive)</span>`;
+    else if (status === "fn") statusBadge = `<span class="badge badge-accent">⚠️ 遗憾漏检！(好文章被关键词漏掉)</span>`;
+    else if (status === "fp") statusBadge = `<span class="badge badge-danger">❌ 误命中干扰项 (False Positive)</span>`;
+    else statusBadge = `<span class="badge badge-gray">已正确排除的无关联文献</span>`;
+
+    const typeBadge = paper.is_main_paper
+      ? `<span class="badge badge-primary">⭐ 本课核心主论文</span>`
+      : paper.is_review
+        ? `<span class="badge badge-purple">📚 综述文献 (Review)</span>`
+        : "";
+
+    const inBasket = candidateBasket.has(paper.doi);
+
+    return `
+      <article class="paper-card status-${status}">
+        <div class="paper-top">
+          <h3 class="paper-title">${highlightText(paper.title, kwRes)}</h3>
+          <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+            ${typeBadge}
+            ${statusBadge}
+          </div>
+        </div>
+        <div class="paper-meta">
+          <span><strong>${escapeHtml(paper.journal)}</strong> (${paper.year})</span>
+          <span>·</span>
+          <span>${escapeHtml(paper.authors.slice(0, 4).join(", "))}${paper.authors.length > 4 ? " et al." : ""}</span>
+          <span>·</span>
+          <span class="badge badge-gray">${escapeHtml(paper.jcr)}</span>
+          <span>·</span>
+          <span>被引 <strong>${paper.cited_by_count}</strong> 次</span>
+          <span>·</span>
+          <code>DOI: ${escapeHtml(paper.doi)}</code>
+        </div>
+        <div class="paper-abstract">
+          <strong>Abstract:</strong> ${highlightText(paper.abstract, kwRes)}
+        </div>
+        <div class="agent-verdict">
+          <div class="verdict-header">
+            <span>🤖 Agent 语义分析拆解（相关性打分：<strong>${paper.agent_score} / 10</strong>）</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="badge badge-primary">对象：${escapeHtml(paper.agent_tags.material)}</span>
+              <span class="badge badge-accent">指标：${escapeHtml(paper.agent_tags.property)}</span>
+            </div>
+          </div>
+          <div style="color:#2b4453;">${escapeHtml(paper.agent_reason)}</div>
+        </div>
+        <div class="paper-actions">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${(paper.is_main_paper || paper.is_review) ? `
+              <button type="button" class="primary" onclick="triggerSnowball('${paper.doi}')">
+                ❄️ 展开参考文献“滚雪球”
+              </button>
+            ` : `
+              <button type="button" onclick="triggerSnowball('${paper.doi}')">
+                ❄️ 查看引用关系
+              </button>
+            `}
+            <a href="https://doi.org/${encodeURIComponent(paper.doi)}" target="_blank" rel="noopener" style="font-size:13px;color:var(--primary);text-decoration:none;align-self:center;">
+              🔗 访问 DOI 原文 (${escapeHtml(paper.oa_status)}) ↗
+            </a>
+          </div>
+          <button type="button" onclick="toggleBasketItem('${paper.doi}')" style="${inBasket ? 'background:var(--success-light);color:var(--success);border-color:var(--success);font-weight:600;' : ''}">
+            ${inBasket ? "✓ 已在候选清单中 (点击移除)" : "➕ 加入右侧候选 DOI 清单"}
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  // Store latest evaluated list for batch adding
+  window._lastEvaluated = evaluated;
+}
+
+function addSelectedToBasket() {
+  if (!window._lastEvaluated) return;
+  let added = 0;
+  window._lastEvaluated.forEach(({ paper, isSelected }) => {
+    if (isSelected && !candidateBasket.has(paper.doi)) {
+      candidateBasket.set(paper.doi, {
+        doi: paper.doi,
+        title: paper.title,
+        authors: paper.authors.join(", "),
+        journal: paper.journal,
+        year: paper.year,
+        jcr: paper.jcr,
+        is_top_jcr: paper.is_top_jcr,
+        source: currentMode === "keyword" ? "关键词初筛" : "Agent语义初筛"
+      });
+      added++;
+    }
+  });
+  renderScreening();
+  renderBasket();
+}
+
+function toggleBasketItem(doi) {
+  if (candidateBasket.has(doi)) {
+    candidateBasket.delete(doi);
+  } else {
+    const p = SEED_PAPERS.find(x => x.doi === doi);
+    if (p) {
+      candidateBasket.set(doi, {
+        doi: p.doi,
+        title: p.title,
+        authors: p.authors.join(", "),
+        journal: p.journal,
+        year: p.year,
+        jcr: p.jcr,
+        is_top_jcr: p.is_top_jcr,
+        source: "手动加入"
+      });
+    }
+  }
+  renderScreening();
+  renderBasket();
+}
+
+// ============================================================================
+// 3. 引用滚雪球（Citation Snowballing）与 API 模拟器
+// ============================================================================
+function switchApiChannel(channel) {
+  currentApiChannel = channel;
+  const btnC = document.getElementById("apiBtnCrossref");
+  const btnO = document.getElementById("apiBtnOpenalex");
+  if (channel === "crossref") {
+    btnC.style.borderColor = "var(--primary)";
+    btnC.style.color = "var(--primary)";
+    btnC.style.fontWeight = "600";
+    btnO.style.borderColor = "";
+    btnO.style.color = "";
+    btnO.style.fontWeight = "";
+  } else {
+    btnO.style.borderColor = "var(--primary)";
+    btnO.style.color = "var(--primary)";
+    btnO.style.fontWeight = "600";
+    btnC.style.borderColor = "";
+    btnC.style.color = "";
+    btnC.style.fontWeight = "";
+  }
+  triggerSnowball(currentSnowballSeed);
+}
+
+function triggerSnowball(seedDoi) {
+  currentSnowballSeed = seedDoi;
+  let record = FALLBACK_SNOWBALL_DB[seedDoi];
+  if (!record) {
+    // 若点击了普通单篇论文，动态生成其引用关联展示
+    const found = SEED_PAPERS.find(p => p.doi === seedDoi) || SEED_PAPERS[0];
+    record = {
+      seed_title: `${found.title} (${found.journal} ${found.year})`,
+      works: FALLBACK_SNOWBALL_DB["10.3390/polym17111505"].works.slice(0, 5)
+    };
+  }
+
+  document.getElementById("snowballSeedTitle").textContent = `${seedDoi} — ${record.seed_title.slice(0, 48)}...`;
+  document.getElementById("snowballRefCount").textContent = `共展开 ${record.works.length} 篇核心参考文献`;
+
+  // Update API URL & JSON preview
+  if (currentApiChannel === "crossref") {
+    document.getElementById("apiUrlText").textContent = `https://api.crossref.org/works/${seedDoi}`;
+    const sampleJson = {
+      status: "ok",
+      "message-type": "work",
+      message: {
+        DOI: seedDoi,
+        title: [record.seed_title],
+        "is-referenced-by-count": 28,
+        "references-count": record.works.length,
+        reference: record.works.slice(0, 4).map(w => ({
+          key: `ref_${w.source_reference_number}`,
+          DOI: w.doi,
+          "article-title": w.title,
+          author: (w.authors && w.authors[0]) || "Xiao, P.",
+          year: String(w.year),
+          "journal-title": w.journal
+        }))
+      }
+    };
+    document.getElementById("apiJsonPreview").textContent = JSON.stringify(sampleJson, null, 2);
+  } else {
+    document.getElementById("apiUrlText").textContent = `https://api.openalex.org/works/https://doi.org/${seedDoi}`;
+    const sampleJson = {
+      id: "https://openalex.org/W43991505",
+      doi: `https://doi.org/${seedDoi}`,
+      title: record.seed_title,
+      cited_by_count: 31,
+      referenced_works_count: record.works.length,
+      referenced_works: record.works.slice(0, 5).map((w, idx) => `https://openalex.org/W290184${idx} (DOI: ${w.doi})`),
+      concepts: [
+        { display_name: "Polyimide", score: 0.98 },
+        { display_name: "Dielectric constant", score: 0.91 },
+        { display_name: "Young's modulus", score: 0.87 }
+      ]
+    };
+    document.getElementById("apiJsonPreview").textContent = JSON.stringify(sampleJson, null, 2);
+  }
+
+  // Draw SVG network graph
+  drawSnowballGraph(seedDoi, record.works);
+
+  // Render reference list
+  const listEl = document.getElementById("snowballRefList");
+  listEl.innerHTML = record.works.map(w => {
+    const doi = w.doi || "10.3390/polym15051256";
+    const inBasket = candidateBasket.has(doi);
+    return `
+      <div class="ref-item">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:700;color:var(--text);line-height:1.4;">
+            <span class="badge badge-purple" style="margin-right:4px;">Ref #${w.source_reference_number}</span>
+            ${escapeHtml(w.title)}
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+            <strong>${escapeHtml(w.journal)}</strong> (${w.year}) · ${escapeHtml((w.authors || []).slice(0, 3).join(", "))} ·
+            <span class="badge badge-gray" style="font-size:11px;">${escapeHtml(w.jcr || "JCR Q1")}</span> ·
+            <code>${escapeHtml(doi)}</code>
+          </div>
+          <div style="font-size:12px;color:var(--primary);margin-top:2px;">
+            💡 ${escapeHtml(w.relevance || "滚雪球关联聚酰亚胺文献")}
+          </div>
+        </div>
+        <button type="button" class="chip" onclick="addSnowballRef('${doi}')" style="flex-shrink:0;${inBasket ? 'background:var(--success-light);color:var(--success);border-color:var(--success);font-weight:600;' : ''}">
+          ${inBasket ? "✓ 已收录" : "➕ 加入清单"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function drawSnowballGraph(seedDoi, works) {
+  const svg = document.getElementById("snowballSvg");
+  const cx = 260, cy = 105;
+  const maxNodes = Math.min(works.length, 8);
+  let edgesHtml = "";
+  let nodesHtml = "";
+
+  for (let i = 0; i < maxNodes; i++) {
+    const w = works[i];
+    const angle = (i / maxNodes) * Math.PI * 2 - Math.PI / 2;
+    const rx = 175, ry = 74;
+    const nx = Math.round(cx + rx * Math.cos(angle));
+    const ny = Math.round(cy + ry * Math.sin(angle));
+    const doi = w.doi || "10.3390/polym15051256";
+    const inBasket = candidateBasket.has(doi);
+    const fill = inBasket ? "#1b7f4c" : "#075f70";
+
+    edgesHtml += `<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#b8cfd8" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+    nodesHtml += `
+      <g style="cursor:pointer;" onclick="addSnowballRef('${doi}')">
+        <circle cx="${nx}" cy="${ny}" r="18" fill="${fill}" stroke="#fff" stroke-width="2"/>
+        <text x="${nx}" y="${ny + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">[${w.source_reference_number}]</text>
+        <text x="${nx}" y="${ny + 30}" text-anchor="middle" fill="#172d3b" font-size="10.5" font-weight="600">${escapeHtml((w.journal || "").slice(0, 14))} '${String(w.year).slice(-2)}</text>
+      </g>
+    `;
+  }
+
+  nodesHtml += `
+    <g>
+      <circle cx="${cx}" cy="${cy}" r="30" fill="#e49123" stroke="#fff" stroke-width="3"/>
+      <text x="${cx}" y="${cy - 3}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">种子文献</text>
+      <text x="${cx}" y="${cy + 11}" text-anchor="middle" fill="#fff" font-size="9.5">${escapeHtml(seedDoi.split("/")[1] || "Seed")}</text>
+    </g>
+  `;
+
+  svg.innerHTML = edgesHtml + nodesHtml;
+}
+
+function addSnowballRef(doi) {
+  const record = FALLBACK_SNOWBALL_DB[currentSnowballSeed];
+  if (!record) return;
+  const w = record.works.find(x => (x.doi || "10.3390/polym15051256") === doi);
+  if (!w) return;
+  if (candidateBasket.has(doi)) {
+    candidateBasket.delete(doi);
+  } else {
+    candidateBasket.set(doi, {
+      doi,
+      title: w.title,
+      authors: (w.authors || []).join(", "),
+      journal: w.journal,
+      year: w.year,
+      jcr: w.jcr || "JCR Q1",
+      is_top_jcr: w.is_top_jcr !== false,
+      source: `滚雪球 Ref #${w.source_reference_number}`
+    });
+  }
+  triggerSnowball(currentSnowballSeed);
+  renderScreening();
+  renderBasket();
+}
+
+function addAllSnowballRefsToBasket() {
+  const record = FALLBACK_SNOWBALL_DB[currentSnowballSeed];
+  if (!record) return;
+  record.works.forEach(w => {
+    const doi = w.doi || "10.3390/polym15051256";
+    if (!candidateBasket.has(doi)) {
+      candidateBasket.set(doi, {
+        doi,
+        title: w.title,
+        authors: (w.authors || []).join(", "),
+        journal: w.journal,
+        year: w.year,
+        jcr: w.jcr || "JCR Q1",
+        is_top_jcr: w.is_top_jcr !== false,
+        source: `滚雪球 Ref #${w.source_reference_number}`
+      });
+    }
+  });
+  triggerSnowball(currentSnowballSeed);
+  renderScreening();
+  renderBasket();
+}
+
+// ============================================================================
+// 4. 候选文献清单与多格式导出（DOI / CSV / BibTeX）
+// ============================================================================
+function renderBasket() {
+  const q1Only = document.getElementById("filterQ1Only").checked;
+  const allItems = Array.from(candidateBasket.values());
+  const items = q1Only ? allItems.filter(x => x.is_top_jcr) : allItems;
+
+  document.getElementById("basketCountBadge").textContent = `已收录 ${items.length} 篇`;
+  const listEl = document.getElementById("basketList");
+
+  if (items.length === 0) {
+    listEl.innerHTML = `<div class="muted" style="text-align:center;padding:18px;background:#f8fbfc;border-radius:8px;">清单为空，请从左侧初筛列表或上方滚雪球网络中添加文献。</div>`;
+  } else {
+    listEl.innerHTML = items.map(item => `
+      <div class="basket-item">
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:600;color:var(--text);line-height:1.35;">${escapeHtml(item.title)}</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">
+            <code>${escapeHtml(item.doi)}</code> · ${escapeHtml(item.journal)} (${item.year}) ·
+            <span class="badge badge-gray" style="font-size:10.5px;">${escapeHtml(item.jcr)}</span> ·
+            <span style="color:var(--primary);">${escapeHtml(item.source)}</span>
+          </div>
+        </div>
+        <button type="button" class="chip" onclick="removeBasketDoi('${item.doi}')" title="移除">✕</button>
+      </div>
+    `).join("");
+  }
+
+  updateExportPreview(items, currentExportFormat);
+}
+
+function removeBasketDoi(doi) {
+  candidateBasket.delete(doi);
+  renderScreening();
+  triggerSnowball(currentSnowballSeed);
+  renderBasket();
+}
+
+function clearBasket() {
+  candidateBasket.clear();
+  renderScreening();
+  triggerSnowball(currentSnowballSeed);
+  renderBasket();
+}
+
+function updateExportPreview(items, format) {
+  currentExportFormat = format;
+  const box = document.getElementById("exportTextarea");
+  if (format === "doi") {
+    box.value = items.map(x => x.doi).join("\n");
+  } else if (format === "csv") {
+    const header = "doi,title,authors,journal,year,jcr_partition,source";
+    const rows = items.map(x =>
+      `"${x.doi}","${String(x.title).replace(/"/g, '""')}","${String(x.authors).replace(/"/g, '""')}","${x.journal}",${x.year},"${x.jcr}","${x.source}"`
+    );
+    box.value = [header, ...rows].join("\n");
+  } else if (format === "bibtex") {
+    box.value = items.map((x, i) => {
+      const key = (x.authors.split(",")[0] || "Author").replace(/[^a-zA-Z]/g, "") + x.year + "_" + (i + 1);
+      return `@article{${key},\n  title = {${x.title}},\n  author = {${x.authors}},\n  journal = {${x.journal}},\n  year = {${x.year}},\n  doi = {${x.doi}}\n}`;
+    }).join("\n\n");
+  }
+}
+
+function exportBasket(format) {
+  const q1Only = document.getElementById("filterQ1Only").checked;
+  const allItems = Array.from(candidateBasket.values());
+  const items = q1Only ? allItems.filter(x => x.is_top_jcr) : allItems;
+  updateExportPreview(items, format);
+
+  const content = document.getElementById("exportTextarea").value;
+  if (!content) return;
+  const ext = format === "doi" ? "txt" : format === "csv" ? "csv" : "bib";
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `polyimide_candidates_${items.length}.${ext}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function copyExportText() {
+  const box = document.getElementById("exportTextarea");
+  box.select();
+  navigator.clipboard?.writeText(box.value);
+}
+
+window.addEventListener("DOMContentLoaded", initData);
+</script>
+</body>
+</html>

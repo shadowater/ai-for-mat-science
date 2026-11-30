@@ -1,0 +1,69 @@
+{
+  "uniparser_attempt": {
+    "endpoint": "https://uniparser.dp.tech/trigger-file-async",
+    "exit_code": 7,
+    "error": "curl: (7) failed to open socket: Operation not permitted\n"
+  },
+  "limitations": [
+    "Native UniParser schema not verified; teaching adapter used.",
+    "SMILES manually transcribed, not OCSR.",
+    "Literature API enrichment blocked by network; null means unknown."
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    },
+    {
+      "page": 3,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    },
+    {
+      "page": 5,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    },
+    {
+      "page": 6,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    },
+    {
+      "page": 7,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    },
+    {
+      "page": 14,
+      "width": 1489,
+      "height": 2105,
+      "dpi": 180
+    }
+  ],
+  "item_types": [
+    "caption",
+    "chemical_structure",
+    "figure",
+    "paragraph",
+    "table",
+    "title"
+  ],
+  "samples": 6,
+  "intentional_error_records": 2,
+  "literature_records": 23,
+  "literature_dois": 22,
+  "offline_validation": {
+    "seed_first": true,
+    "seed_reference_subset": 17,
+    "chemical_structures_page6": 7,
+    "table5_rows": 6,
+    "scripts_run_successfully": true
+  }
+}

@@ -14,3 +14,9 @@
 /lesson02/MNIST/outputs/
 **/__pycache__/
 *.pyc
+
+# Lesson 03 前端构建依赖与 Ketcher 本地部署目录（不提交）
+**/node_modules/
+/lesson03/demos/**/ketcher/
+/lesson03/demos/**/dist/
+/lesson03/ketcher/

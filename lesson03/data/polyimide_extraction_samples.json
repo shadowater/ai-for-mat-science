@@ -1,0 +1,789 @@
+{
+  "ground_truth": [
+    {
+      "sample_id": "DABA-6FDA",
+      "diamine_Init": "DABA",
+      "diamine_abbr": "DABA",
+      "diamine_name": "4,4′-diaminobenzanilide",
+      "diamine_smiles": "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 382,
+      "CTE_ppm_K": 14.7,
+      "tensile_strength_MPa": 219.4,
+      "youngs_modulus_GPa": 3.1,
+      "elongation_percent": 16.7,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.738814,
+            0.776111,
+            0.764946
+          ],
+          "bbox_pdf": [
+            354,
+            622,
+            462,
+            644
+          ],
+          "bbox_pixels": [
+            885.0,
+            1555.0,
+            1155.0,
+            1610.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.227624,
+            0.94074,
+            0.239458
+          ],
+          "bbox_pdf": [
+            35.47,
+            191.634521484375,
+            560,
+            201.5971221923828
+          ],
+          "bbox_pixels": [
+            88.67,
+            479.09,
+            1400.0,
+            503.99
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "PABA-6FDA",
+      "diamine_Init": "PABA",
+      "diamine_abbr": "PABA",
+      "diamine_name": "4-amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide",
+      "diamine_smiles": "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 388,
+      "CTE_ppm_K": 11.2,
+      "tensile_strength_MPa": 248.1,
+      "youngs_modulus_GPa": 3.4,
+      "elongation_percent": 18.6,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.766133,
+            0.776111,
+            0.797016
+          ],
+          "bbox_pdf": [
+            354,
+            645,
+            462,
+            671
+          ],
+          "bbox_pixels": [
+            885.0,
+            1612.5,
+            1155.0,
+            1677.5
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.241824,
+            0.94074,
+            0.253658
+          ],
+          "bbox_pdf": [
+            35.47,
+            203.58953857421875,
+            560,
+            213.55213928222656
+          ],
+          "bbox_pixels": [
+            88.67,
+            508.97,
+            1400.0,
+            533.88
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "APAB-6FDA",
+      "diamine_Init": "APAB",
+      "diamine_abbr": "APAB",
+      "diamine_name": "p-aminophenyl p-aminobenzoate",
+      "diamine_smiles": "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 337,
+      "CTE_ppm_K": 37.5,
+      "tensile_strength_MPa": 149.8,
+      "youngs_modulus_GPa": 2.6,
+      "elongation_percent": 11.3,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.795828,
+            0.776111,
+            0.82196
+          ],
+          "bbox_pdf": [
+            354,
+            670,
+            462,
+            692
+          ],
+          "bbox_pixels": [
+            885.0,
+            1675.0,
+            1155.0,
+            1730.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.256025,
+            0.94074,
+            0.267858
+          ],
+          "bbox_pdf": [
+            35.47,
+            215.5445556640625,
+            560,
+            225.5071563720703
+          ],
+          "bbox_pixels": [
+            88.67,
+            538.86,
+            1400.0,
+            563.77
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "ABHQ-6FDA",
+      "diamine_Init": "ABHQ",
+      "diamine_abbr": "ABHQ",
+      "diamine_name": "[4-(4-aminobenzoyl)oxyphenyl] 4-aminobenzoate",
+      "diamine_smiles": "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 344,
+      "CTE_ppm_K": 32.3,
+      "tensile_strength_MPa": 167.2,
+      "youngs_modulus_GPa": 2.5,
+      "elongation_percent": 9.5,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.820772,
+            0.776111,
+            0.855219
+          ],
+          "bbox_pdf": [
+            354,
+            691,
+            462,
+            720
+          ],
+          "bbox_pixels": [
+            885.0,
+            1727.5,
+            1155.0,
+            1800.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.270225,
+            0.94074,
+            0.282058
+          ],
+          "bbox_pdf": [
+            35.47,
+            227.49957275390625,
+            560,
+            237.46217346191406
+          ],
+          "bbox_pixels": [
+            88.67,
+            568.75,
+            1400.0,
+            593.66
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "ODA-6FDA",
+      "diamine_Init": "ODA",
+      "diamine_abbr": "ODA",
+      "diamine_name": "4,4′-oxydianiline",
+      "diamine_smiles": "Nc1ccc(Oc2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 320,
+      "CTE_ppm_K": 49.5,
+      "tensile_strength_MPa": 152.5,
+      "youngs_modulus_GPa": 2.1,
+      "elongation_percent": 12.5,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.855219,
+            0.776111,
+            0.878975
+          ],
+          "bbox_pdf": [
+            354,
+            720,
+            462,
+            740
+          ],
+          "bbox_pixels": [
+            885.0,
+            1800.0,
+            1155.0,
+            1850.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.284426,
+            0.94074,
+            0.29626
+          ],
+          "bbox_pdf": [
+            35.47,
+            239.45556640625,
+            560,
+            249.4181671142578
+          ],
+          "bbox_pixels": [
+            88.67,
+            598.64,
+            1400.0,
+            623.55
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "TPE-6FDA",
+      "diamine_Init": "TPE",
+      "diamine_abbr": "TPE",
+      "diamine_name": "1,4-bis(4-aminophenoxy)benzene",
+      "diamine_smiles": "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 296,
+      "CTE_ppm_K": 52.5,
+      "tensile_strength_MPa": 161.6,
+      "youngs_modulus_GPa": 2.3,
+      "elongation_percent": 14.3,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.878975,
+            0.776111,
+            0.900355
+          ],
+          "bbox_pdf": [
+            354,
+            740,
+            462,
+            758
+          ],
+          "bbox_pixels": [
+            885.0,
+            1850.0,
+            1155.0,
+            1895.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.298626,
+            0.94074,
+            0.31046
+          ],
+          "bbox_pdf": [
+            35.47,
+            251.41058349609375,
+            560,
+            261.3731994628906
+          ],
+          "bbox_pixels": [
+            88.67,
+            628.53,
+            1400.0,
+            653.43
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    }
+  ],
+  "llm_raw_extraction": [
+    {
+      "sample_id": "DABA-6FDA",
+      "diamine_Init": "DABA",
+      "diamine_abbr": "DABA",
+      "diamine_name": "4,4′-diaminobenzanilide",
+      "diamine_smiles": "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 382,
+      "CTE_ppm_K": 14.7,
+      "tensile_strength_MPa": 219.4,
+      "youngs_modulus_GPa": 3.1,
+      "elongation_percent": 16.7,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.738814,
+            0.776111,
+            0.764946
+          ],
+          "bbox_pdf": [
+            354,
+            622,
+            462,
+            644
+          ],
+          "bbox_pixels": [
+            885.0,
+            1555.0,
+            1155.0,
+            1610.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.227624,
+            0.94074,
+            0.239458
+          ],
+          "bbox_pdf": [
+            35.47,
+            191.634521484375,
+            560,
+            201.5971221923828
+          ],
+          "bbox_pixels": [
+            88.67,
+            479.09,
+            1400.0,
+            503.99
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "PABA-6FDA",
+      "diamine_Init": "PABA",
+      "diamine_abbr": "PABA",
+      "diamine_name": "4-amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide",
+      "diamine_smiles": "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 388,
+      "CTE_ppm_K": 11.2,
+      "tensile_strength_MPa": 248.1,
+      "youngs_modulus_GPa": 388,
+      "elongation_percent": 18.6,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.766133,
+            0.776111,
+            0.797016
+          ],
+          "bbox_pdf": [
+            354,
+            645,
+            462,
+            671
+          ],
+          "bbox_pixels": [
+            885.0,
+            1612.5,
+            1155.0,
+            1677.5
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.241824,
+            0.94074,
+            0.253658
+          ],
+          "bbox_pdf": [
+            35.47,
+            203.58953857421875,
+            560,
+            213.55213928222656
+          ],
+          "bbox_pixels": [
+            88.67,
+            508.97,
+            1400.0,
+            533.88
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR",
+      "error_hint": "误取 Tg 的 388；检查 Table 5 的 E 列与 GPa 单位。"
+    },
+    {
+      "sample_id": "APAB-6FDA",
+      "diamine_Init": "APAB",
+      "diamine_abbr": "APAB",
+      "diamine_name": "p-aminophenyl p-aminobenzoate",
+      "diamine_smiles": "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 337,
+      "CTE_ppm_K": 37.5,
+      "tensile_strength_MPa": 149.8,
+      "youngs_modulus_GPa": 2.6,
+      "elongation_percent": 11.3,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.795828,
+            0.776111,
+            0.82196
+          ],
+          "bbox_pdf": [
+            354,
+            670,
+            462,
+            692
+          ],
+          "bbox_pixels": [
+            885.0,
+            1675.0,
+            1155.0,
+            1730.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.256025,
+            0.94074,
+            0.267858
+          ],
+          "bbox_pdf": [
+            35.47,
+            215.5445556640625,
+            560,
+            225.5071563720703
+          ],
+          "bbox_pixels": [
+            88.67,
+            538.86,
+            1400.0,
+            563.77
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "ABHQ-6FDA",
+      "diamine_Init": "ABHQ",
+      "diamine_abbr": "ABHQ",
+      "diamine_name": "[4-(4-aminobenzoyl)oxyphenyl] 4-aminobenzoate",
+      "diamine_smiles": "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 344,
+      "CTE_ppm_K": 32.3,
+      "tensile_strength_MPa": 167.2,
+      "youngs_modulus_GPa": 2.5,
+      "elongation_percent": 9.5,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.820772,
+            0.776111,
+            0.855219
+          ],
+          "bbox_pdf": [
+            354,
+            691,
+            462,
+            720
+          ],
+          "bbox_pixels": [
+            885.0,
+            1727.5,
+            1155.0,
+            1800.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.270225,
+            0.94074,
+            0.282058
+          ],
+          "bbox_pdf": [
+            35.47,
+            227.49957275390625,
+            560,
+            237.46217346191406
+          ],
+          "bbox_pixels": [
+            88.67,
+            568.75,
+            1400.0,
+            593.66
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    },
+    {
+      "sample_id": "ODA-6FDA",
+      "diamine_Init": "ODA",
+      "diamine_abbr": "ODA",
+      "diamine_name": "4,4′-oxydianiline",
+      "diamine_smiles": "Nc1ccc(-c2ccc(N)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 320,
+      "CTE_ppm_K": 49.5,
+      "tensile_strength_MPa": 152.5,
+      "youngs_modulus_GPa": 2.1,
+      "elongation_percent": 12.5,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.855219,
+            0.776111,
+            0.878975
+          ],
+          "bbox_pdf": [
+            354,
+            720,
+            462,
+            740
+          ],
+          "bbox_pixels": [
+            885.0,
+            1800.0,
+            1155.0,
+            1850.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.284426,
+            0.94074,
+            0.29626
+          ],
+          "bbox_pdf": [
+            35.47,
+            239.45556640625,
+            560,
+            249.4181671142578
+          ],
+          "bbox_pixels": [
+            88.67,
+            598.64,
+            1400.0,
+            623.55
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR",
+      "error_hint": "检查 Scheme 2：两个苯环之间应有醚氧。"
+    },
+    {
+      "sample_id": "TPE-6FDA",
+      "diamine_Init": "TPE",
+      "diamine_abbr": "TPE",
+      "diamine_name": "1,4-bis(4-aminophenoxy)benzene",
+      "diamine_smiles": "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+      "dianhydride_abbr": "6FDA",
+      "dianhydride_smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      "molar_ratio": "1:1",
+      "Tg_C": 296,
+      "CTE_ppm_K": 52.5,
+      "tensile_strength_MPa": 161.6,
+      "youngs_modulus_GPa": 2.3,
+      "elongation_percent": 14.3,
+      "source_evidence": [
+        {
+          "page": 6,
+          "bbox": [
+            0.594682,
+            0.878975,
+            0.776111,
+            0.900355
+          ],
+          "bbox_pdf": [
+            354,
+            740,
+            462,
+            758
+          ],
+          "bbox_pixels": [
+            885.0,
+            1850.0,
+            1155.0,
+            1895.0
+          ],
+          "image": "pdf_pages/page_06.png",
+          "bbox_method": "manual region checked against rendered PDF",
+          "role": "Scheme 2 diamine"
+        },
+        {
+          "page": 14,
+          "bbox": [
+            0.059586,
+            0.298626,
+            0.94074,
+            0.31046
+          ],
+          "bbox_pdf": [
+            35.47,
+            251.41058349609375,
+            560,
+            261.3731994628906
+          ],
+          "bbox_pixels": [
+            88.67,
+            628.53,
+            1400.0,
+            653.43
+          ],
+          "image": "pdf_pages/page_14.png",
+          "role": "Table 5 row"
+        }
+      ],
+      "smiles_provenance": "manual transcription; not OCSR"
+    }
+  ],
+  "notes": "Mechanical values are means; uncertainties remain in parsed Table 5. SMILES manually transcribed, not OCSR."
+}

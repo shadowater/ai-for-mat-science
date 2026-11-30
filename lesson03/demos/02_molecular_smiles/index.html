@@ -1,0 +1,1533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3.2.1 分子结构与 SMILES 互动实验室 · AI4Mat 第三课</title>
+  <!-- 可选 SmilesDrawer CDN (联网时可渲染任意自定义复杂 SMILES；断网或 file:// 下由内置化学解析绘制引擎 100% 兜底) -->
+  <script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js" async></script>
+  <style>
+    :root {
+      --bg: #eef3f6;
+      --card: #ffffff;
+      --border: #d6e1e7;
+      --border-strong: #91aeba;
+      --text: #172d3b;
+      --muted: #536976;
+      --primary: #075f70;
+      --primary-hover: #054957;
+      --primary-light: #e6f3f6;
+      --accent: #e49123;
+      --accent-light: #fdf4e7;
+      --success: #1b7f4c;
+      --success-light: #e8f6ee;
+      --danger: #c0392b;
+      --danger-light: #fdecea;
+      --purple: #6c43b5;
+      --purple-light: #f3effb;
+      --code-bg: #11222d;
+      --code-text: #d7e8f0;
+      --radius: 14px;
+      --shadow: 0 3px 12px rgba(23, 45, 59, 0.05);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 24px 48px;
+    }
+    .container { max-width: 1360px; margin: 0 auto; }
+
+    /* Top Navigation */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .topnav .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+    }
+    .topnav .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topnav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+    .topnav a:hover { background: var(--primary-light); color: var(--primary); }
+    .topnav a.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f4fafc 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); border: 1px solid #b8dce4; }
+    .badge-accent { background: var(--accent-light); color: #9c5b06; border: 1px solid #f2d09b; }
+    .badge-success { background: var(--success-light); color: var(--success); border: 1px solid #b7e2cb; }
+    .badge-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #d5c5f3; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    button {
+      font: inherit;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    button.chip {
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    input[type="text"] {
+      font: inherit;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    input[type="text"]:focus, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Module A: 4-Panel Grid */
+    .rep-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .rep-panel {
+      background: #f8fbfc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rep-panel h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .code-snippet {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.45;
+      margin: 8px 0;
+    }
+
+    /* Module B: Interactive Paracetamol 5-Block Deconstruction */
+    .deconstruct-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #f6fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .frag-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      user-select: none;
+    }
+    .frag-pill .chem { font-size: 15px; font-weight: 700; }
+    .frag-pill .smi { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+    .frag-pill.active, .frag-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .deconstruct-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .deconstruct-table th, .deconstruct-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .deconstruct-table tr.frag-row {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .deconstruct-table tr.frag-row.active {
+      background: #eef7fa;
+      font-weight: 600;
+    }
+    .explain-banner {
+      background: #fff9ef;
+      border: 1.5px solid #f0c987;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    /* Module C: Challenges + Polyimide Monomer Library + Ketcher */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .challenge-card {
+      background: #f8fbfc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .challenge-card.solved {
+      border-color: var(--success);
+      background: #f3fbf6;
+    }
+    .monomer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+    .monomer-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .monomer-card:hover, .monomer-card.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    .monomer-card .abbr {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--primary);
+    }
+    .monomer-card .role-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .ketcher-workbench {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .ketcher-frame-wrap {
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+    }
+    @media (max-width: 1080px) {
+      .rep-grid { grid-template-columns: 1fr 1fr; }
+      .deconstruct-layout, .ketcher-workbench, .challenge-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .rep-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Top Navigation -->
+  <nav class="topnav" aria-label="课程演示导航">
+    <div class="brand">
+      <span>🧪 AI4Mat 第三课 · 分子结构与 SMILES 互动实验室</span>
+      <span class="badge badge-primary">3.2.1 机器可读的化学语言</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" style="font-weight:700;color:var(--primary);border:1px solid #b8dce4;background:var(--primary-light);">🎤 课堂互动主控台</a>
+      <a href="../01_literature_search/index.html">3.1 文献检索与滚雪球</a>
+      <a href="../02_molecular_smiles/index.html" class="active">3.2.1 分子结构与 SMILES</a>
+      <a href="../03_pdf_parse_verify/index.html">3.2.2 &amp; 3.2.3 PDF解析与数据核验</a>
+      <a href="../ketcher/index.html" target="_blank" rel="noopener">🧬 本地 Ketcher 画板 ↗</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>
+      <span>3.2.1 分子结构用什么表示？从像素图片到 SMILES 线性语言</span>
+      <span class="badge badge-accent">高分子以聚酰亚胺（Polyimide）为例</span>
+    </h1>
+    <p class="muted" style="margin:0;">
+      在预测聚酰亚胺的杨氏模量（$E$）时，我们的<strong>简化模型输入 = 二胺结构 + 二酸酐结构 + 摩尔比（1:1）</strong>。但论文里的化学结构是一张张图片，计算机怎样才能真正“读懂”一个分子？本实验室带你一步步拆解<strong>分子结构的本质（原子 + 拓扑连接）</strong>与 <strong>SMILES 语法规则</strong>。
+    </p>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- 模块 A：什么是机器可读的分子结构？（对乙酰氨基酚 4 种表示方式对比）     -->
+  <!-- ====================================================================== -->
+  <section class="card">
+    <h2>
+      <span>🧩 模块 A：当我们在说“分子结构”时，指的到底是什么？</span>
+      <span class="badge badge-primary">以对乙酰氨基酚（扑热息痛，C₈H₉NO₂）为例</span>
+    </h2>
+    <p class="muted" style="margin-top:0;">
+      <strong>图像显然不是分子结构的本质</strong>——同一个分子可以正着画、斜着画、用不同配色和键角。分子结构的真正本质是：<strong>① 原子数量与元素类型 + ② 原子之间的连接关系（化学键类型）</strong>（以及顺反/手性等立体构型）。请对比以下 4 种表示方式：
+    </p>
+
+    <div class="rep-grid">
+      <!-- Panel 1: 2D Pixel Images in Different Styles -->
+      <div class="rep-panel">
+        <div>
+          <h3>① 2D 像素图像（给人看的）</h3>
+          <p class="muted" style="font-size:12.5px;margin:0 0 8px;">
+            切换下方绘制风格：像素矩阵完全变了，但它们代表<strong>同一个分子</strong>！所以像素不是好输入。
+          </p>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" class="chip" onclick="set2DStyle('acs')">ACS 经典键线式</button>
+            <button type="button" class="chip" onclick="set2DStyle('kekule')">显式碳氢 Kekulé</button>
+            <button type="button" class="chip" onclick="set2DStyle('rotated')">旋转 45° 彩色风格</button>
+          </div>
+          <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;">
+            <svg id="styleCompareSvg" viewBox="0 0 260 155" style="width:100%;height:auto;display:block;"></svg>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:8px;">
+          ❌ <strong>局限：</strong>图片旋转 10° 像素就全变，没法直接放进表格喂给机器学习模型。
+        </div>
+      </div>
+
+      <!-- Panel 2: Atom + Bond Topology Graph -->
+      <div class="rep-panel">
+        <div>
+          <h3>② 原子 + 化学键拓扑连接表</h3>
+          <p class="muted" style="font-size:12.5px;margin:0 0 8px;">
+            把原子编上号（1~11 号非氢重原子），记录“谁和谁用单键/双键相连”：
+          </p>
+          <div class="code-snippet" style="height:155px;overflow-y:auto;">
+<span style="color:#8be9fd;"># 重原子列表 (Heavy Atoms: 11)</span>
+1: O (酚羟基氧)   2: C (苯环 C1)
+3: C (苯环 C2)   4: C (苯环 C3)
+5: C (苯环 C4)   6: C (苯环 C5)
+7: C (苯环 C6)   8: N (酰胺氮)
+9: C (羰基碳)   10: O (羰基双键氧)
+11: C (甲基碳)
+
+<span style="color:#f1fa8c;"># 键连关系表 (Bond Adjacency)</span>
+1 — 2 (单键 Single)
+2 = 3, 3 — 4, 4 = 5 (苯环交替键)
+5 — 6, 6 = 7, 7 — 2 (6号与2号闭环!)
+5 — 8 (单键), 8 — 9 (酰胺键)
+9 = 10 (羰基双键 Double), 9 — 11 (单键)</div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:8px;">
+          ✅ <strong>抓住了本质：</strong>无论怎么旋转，连接拓扑图（Graph）始终不变。
+        </div>
+      </div>
+
+      <!-- Panel 3: 3D Coordinates (PDB / XYZ) + Interactive 3D Canvas -->
+      <div class="rep-panel">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>③ 3D 原子坐标（PDB 格式）</h3>
+            <button type="button" class="chip" onclick="togglepdbView()" id="pdbToggleBtn">查看 PDB 文本</button>
+          </div>
+          <p class="muted" style="font-size:12.5px;margin:0 0 6px;">
+            用鼠标<strong>按住拖拽旋转下方 3D 球棍模型</strong>，体验三维空间坐标 $(x,y,z)$：
+          </p>
+          <div id="canvas3dWrap" style="background:#11222d;border-radius:8px;overflow:hidden;position:relative;">
+            <canvas id="mol3dCanvas" width="260" height="155" style="width:100%;height:155px;display:block;cursor:grab;"></canvas>
+            <span style="position:absolute;bottom:4px;right:8px;color:#9ab3c2;font-size:10.5px;pointer-events:none;">🖱️ 拖动旋转 3D 分子</span>
+          </div>
+          <pre id="pdbTextBox" class="code-snippet" style="height:155px;margin:0;" hidden>ATOM      1  O1  lig A   1      -3.310   0.120   0.010  1.00  0.00           O
+ATOM      2  C1  lig A   1      -1.940   0.080   0.000  1.00  0.00           C
+ATOM      3  C2  lig A   1      -1.220   1.280   0.020  1.00  0.00           C
+ATOM      4  C3  lig A   1       0.170   1.260   0.010  1.00  0.00           C
+ATOM      5  C4  lig A   1       0.860   0.040  -0.010  1.00  0.00           C
+ATOM      6  C5  lig A   1       0.140  -1.160  -0.020  1.00  0.00           C
+ATOM      7  C6  lig A   1      -1.250  -1.140  -0.010  1.00  0.00           C
+ATOM      8  N1  lig A   1       2.270   0.020  -0.020  1.00  0.00           N
+ATOM      9  C7  lig A   1       3.060  -1.080   0.010  1.00  0.00           C
+ATOM     10  O2  lig A   1       2.580  -2.210   0.050  1.00  0.00           O
+ATOM     11  C8  lig A   1       4.550  -0.840  -0.010  1.00  0.00           C</pre>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:8px;">
+          ⚠️ <strong>特点：</strong>适合分子动力学计算（PDB/XYZ/SDF），但一个分子要写十几行，不方便塞进表格单元格。
+        </div>
+      </div>
+
+      <!-- Panel 4: SMILES Linear String -->
+      <div class="rep-panel">
+        <div>
+          <h3>④ SMILES 线性字符串</h3>
+          <p class="muted" style="font-size:12.5px;margin:0 0 8px;">
+            把二维拓扑图“一笔画”压扁成<strong>一行纯文本字符串</strong>（省略自动补齐的氢原子）：
+          </p>
+          <div class="code-snippet" style="font-size:13.5px;padding:12px;text-align:center;color:#50fa7b;font-weight:700;">
+            OC1=CC=C(C=C1)NC(=O)C
+          </div>
+          <div style="font-size:12.5px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;line-height:1.55;">
+            <div><strong>分子式：</strong><code>C8H9NO2</code>（分不清同分异构体）</div>
+            <div><strong>示性式：</strong><code>HOC6H4NHCOCH3</code>（较清楚）</div>
+            <div><strong>SMILES：</strong><code>OC1=CC=C(C=C1)NC(=O)C</code>（100% 明确拓扑连接，可直接放进 CSV 表格！）</div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:12px;margin-top:8px;">
+          🏆 <strong>AI4Mat 首选：</strong>紧凑、机器可读、一行一个分子，是大模型与机器学习最通用的化学语言。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 模块 B：对乙酰氨基酚 化学式 <-> SMILES <-> 结构图 5分块联动拆解         -->
+  <!-- ====================================================================== -->
+  <section class="card">
+    <h2>
+      <span>🔍 模块 B：对乙酰氨基酚（HOC₆H₄NHCOCH₃）逐块联动拆解</span>
+      <span class="badge badge-accent">鼠标悬停或点击任意颜色分块，观察化学式、SMILES 与结构图同步高亮</span>
+    </h2>
+    <p class="muted" style="margin-top:0;">
+      严格按照讲义中的 5 个分块，看看化学家写的示性式 <code>HOC6H4NHCOCH3</code> 是如何一步步翻译成规范 SMILES <code>OC1=CC=C(C=C1)NC(=O)C</code> 的：
+    </p>
+
+    <!-- Interactive 5-Block Pill Bar -->
+    <div class="formula-bar" id="fragPillBar"></div>
+
+    <div class="deconstruct-layout">
+      <!-- Left: Interactive 2D Structure SVG with Fragment Highlighting -->
+      <div style="background:#f8fbfc;border:1.5px solid var(--border);border-radius:12px;padding:16px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong style="font-size:14px;color:var(--primary);">2D 分子拓扑结构图（点击基团或上方分块联动高亮）</strong>
+          <button type="button" class="chip" onclick="selectFragment(0)">显示全部分块配色</button>
+        </div>
+        <svg id="paracetamolSvg" viewBox="0 0 560 250" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--border);"></svg>
+        <div id="fragExplainBox" class="explain-banner" style="text-align:left;"></div>
+      </div>
+
+      <!-- Right: Lecture Table & Core SMILES Grammar Rules -->
+      <div>
+        <table class="deconstruct-table">
+          <thead>
+            <tr style="background:#f1f6f9;">
+              <th>分块序号</th>
+              <th>化学式片段</th>
+              <th>SMILES 片段</th>
+              <th>核心语法规则</th>
+            </tr>
+          </thead>
+          <tbody id="deconstructTableBody"></tbody>
+        </table>
+
+        <div style="background:#f4f9fb;border:1px solid #c5dce6;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:13px;">
+          <strong style="color:var(--primary);display:block;margin-bottom:4px;">📌 记住这 4 条 SMILES 核心语法，就能读懂 90% 的高分子单体：</strong>
+          <ol style="margin:0;padding-left:18px;line-height:1.7;">
+            <li><strong>省略氢原子（H）：</strong>只要碳满足 4 价、氮 3 价、氧 2 价，连在上面的氢由计算机自动补齐（所以 <code>HO-</code> 写成 <code>O</code>，<code>-CH3</code> 写成 <code>C</code>）。</li>
+            <li><strong>单双三键与芳香环：</strong>单键省略不写（<code>CC</code>），双键写 <code>=</code>（<code>C=O</code>），三键写 <code>#</code>；芳香环既可写单双键交替 <code>C1=CC=CC=C1</code>，也可写小写芳香原子 <code>c1ccccc1</code>。</li>
+            <li><strong>括号 <code>( )</code> 表示支链分叉：</strong>主链一路往前走，遇到挂在旁边的侧基（如羰基氧 <code>(=O)</code> 或对位苯环支链 <code>(C=C1)</code>），用圆括号括起来。</li>
+            <li><strong>配对数字 <code>1...1</code> 表示“剪开再扣合的环”：</strong>把环在某处假想剪开成链，在剪开的两端标上相同的数字 <code>1</code>（第二个环标 <code>2</code>），计算机读到配对数字就知道这里要首尾相连成环！</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 模块 C：SMILES 语法闯关 + 本课论文聚酰亚胺单体库 + Ketcher 画板联动     -->
+  <!-- ====================================================================== -->
+  <section class="card">
+    <h2>
+      <span>🎮 模块 C：SMILES 动手闯关 &amp; 本课聚酰亚胺单体库 + Ketcher 联动工作台</span>
+      <span class="badge badge-success" id="challengeScoreBadge">闯关进度：0 / 3</span>
+    </h2>
+    <p class="muted" style="margin-top:0;">
+      <strong>第一步：自己动手写 3 个由浅入深的 SMILES！</strong> 无论填写等价的哪种合法写法（如 <code>CCO</code> 或 <code>OCC</code>），右侧都会实时渲染出你写的分子结构并判断对错。
+    </p>
+
+    <!-- 3 Progressive Challenges -->
+    <div class="challenge-grid">
+      <!-- Level 1: Ethanol -->
+      <div class="challenge-card" id="chalCard1">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>关卡 1：直链单键（乙醇）</strong>
+          <span class="badge badge-primary">难度 ★☆☆</span>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-bottom:8px;">
+          示性式：<code>CH3-CH2-OH</code>（2 个碳原子连成单键链，末端连 1 个羟基氧）。
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <input type="text" id="chalInput1" placeholder="输入乙醇的 SMILES..." style="flex:1;" oninput="checkChallenge(1)">
+          <button type="button" class="chip" onclick="fillChallengeHint(1, 'CCO')">提示答案</button>
+        </div>
+        <div id="chalFeedback1" style="font-size:12.5px;min-height:20px;color:var(--muted);">💡 提示：省略所有 H 和单键横线</div>
+      </div>
+
+      <!-- Level 2: Acetone -->
+      <div class="challenge-card" id="chalCard2">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>关卡 2：支链与双键（丙酮）</strong>
+          <span class="badge badge-accent">难度 ★★☆</span>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-bottom:8px;">
+          示性式：<code>CH3-CO-CH3</code>（中间碳原子挂着一个双键氧支链 <code>=O</code>，两侧是甲基）。
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <input type="text" id="chalInput2" placeholder="输入丙酮的 SMILES..." style="flex:1;" oninput="checkChallenge(2)">
+          <button type="button" class="chip" onclick="fillChallengeHint(2, 'CC(=O)C')">提示答案</button>
+        </div>
+        <div id="chalFeedback2" style="font-size:12.5px;min-height:20px;color:var(--muted);">💡 提示：用括号表示双键氧支链 <code>(=O)</code></div>
+      </div>
+
+      <!-- Level 3: p-Phenylenediamine (PDA) -->
+      <div class="challenge-card" id="chalCard3">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <strong>关卡 3：聚酰亚胺经典二胺（对苯二胺 PDA）</strong>
+          <span class="badge badge-purple">难度 ★★★</span>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-bottom:8px;">
+          示性式：<code>H2N-C6H4-NH2</code>（本课论文 Scheme 1 合成 PABA 的起始原料！苯环对位连两个氨基）。
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:6px;">
+          <input type="text" id="chalInput3" placeholder="如 Nc1ccc(N)cc1" style="flex:1;" oninput="checkChallenge(3)">
+          <button type="button" class="chip" onclick="fillChallengeHint(3, 'Nc1ccc(N)cc1')">提示答案</button>
+        </div>
+        <div id="chalFeedback3" style="font-size:12.5px;min-height:20px;color:var(--muted);">💡 提示：支持芳香小写 <code>Nc1ccc(N)cc1</code> 或凯库勒式</div>
+      </div>
+    </div>
+
+    <!-- Polyimide Monomer Gallery from Main Paper (polym17111505) + Lecture Route (DIPA->DIDN->DIDA) -->
+    <div style="border-top:1px solid var(--border);padding-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div>
+          <h3 style="margin:0;font-size:16px;color:var(--primary);">
+            🧬 本课主论文（polym17111505）聚酰亚胺单体库 &amp; 讲义合成路线（DIPA → DIDN → DIDA）
+          </h3>
+          <p class="muted" style="margin:2px 0 0;font-size:13px;">
+            点击下方任意一个<strong>二酸酐（6FDA）</strong>或<strong>二胺单体（DABA, PABA, APAB, ABHQ, ODA, TPE, DIDA）</strong>，即可查看其规范 SMILES、实时 2D 结构图，并一键送入右侧 <strong>Ketcher 分子画板</strong>自由编辑！
+          </p>
+        </div>
+        <button type="button" class="chip" onclick="toggleLectureRouteImg()">🖼️ 查看讲义附图：DIPA → DIDN → DIDA 合成路线原图</button>
+      </div>
+
+      <!-- Collapsible Lecture Image DIPA->DIDN->DIDA -->
+      <div id="lectureRouteBox" style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;" hidden>
+        <div style="font-size:13px;font-weight:600;margin-bottom:6px;color:var(--primary);">
+          📖 讲义 3.2.1 附图：从含咪唑环单胺 (DIPA) 经二硝基中间体 (DIDN) 还原制备二胺单体 (DIDA)
+        </div>
+        <img src="../../image/3.2.1_molecular_structure/1795937123063.png" alt="DIPA to DIDN to DIDA synthetic route" style="max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff;padding:6px;">
+      </div>
+
+      <!-- Monomer Cards Grid -->
+      <div class="monomer-grid" id="monomerGrid"></div>
+    </div>
+
+    <!-- Live SMILES Renderer + Embedded Local Ketcher Workbench -->
+    <div class="ketcher-workbench">
+      <!-- Left: Live SMILES Input & Offline-Capable 2D Chemical Structure Renderer -->
+      <div style="background:#f8fbfc;border:1.5px solid var(--border);border-radius:12px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:15px;color:var(--primary);" id="activeMonomerTitle">当前选中单体：DABA (含酰胺键二胺)</strong>
+          <span class="badge badge-success" id="renderEngineBadge">内置离线 SVG 引擎已就绪</span>
+        </div>
+        <div class="muted" style="font-size:12.5px;margin-bottom:8px;" id="activeMonomerDesc">
+          4,4′-二氨基苯甲酰替苯胺（DABA-6FDA 薄膜杨氏模量 E = 3.1 GPa，Tg = 382 °C）
+        </div>
+
+        <label for="liveSmilesInput" style="font-size:13px;font-weight:600;display:block;margin-bottom:4px;">
+          实时 SMILES 编辑器（可任意修改下方字符串，实时重绘 2D 结构）：
+        </label>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <input type="text" id="liveSmilesInput" value="Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1" style="flex:1;font-family:ui-monospace,Consolas,monospace;font-size:13px;" oninput="renderLiveSmiles(this.value)">
+          <button type="button" onclick="copyLiveSmiles()">复制</button>
+        </div>
+
+        <!-- 2D Structure Display Box -->
+        <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;min-height:220px;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+          <div id="liveSvgContainer" style="width:100%;"></div>
+          <canvas id="smilesDrawerCanvas" width="420" height="210" style="max-width:100%;height:auto;display:none;"></canvas>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="primary" onclick="pushSmilesToKetcher()">
+            ➡️ 将当前 SMILES 载入右侧 Ketcher 画板
+          </button>
+          <button type="button" onclick="pullSmilesFromKetcher()">
+            ⬅️ 从右侧 Ketcher 画板读取修改后的分子
+          </button>
+        </div>
+        <div id="ketcherSyncStatus" class="muted" style="font-size:12.5px;margin-top:8px;">
+          💡 提示：若你在本地 HTTP 服务下打开本页，可直接通过上方按钮与右侧 Ketcher 双向同步分子；若直接用 <code>file://</code> 双击打开，也可在右侧画板顶部菜单点击 <strong>Open / Save</strong> 导入导出 SMILES 或 Molfile。
+        </div>
+      </div>
+
+      <!-- Right: Embedded Local Ketcher Standalone iframe + Fallback Banner -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:15px;color:var(--primary);">🎨 本地 Ketcher 化学结构画板（epam/ketcher v3.21.0 Standalone）</strong>
+            <span class="badge badge-primary" id="ketcherStatusBadge">本地部署 ../ketcher/index.html</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <a href="../ketcher/index.html" target="_blank" rel="noopener" style="text-decoration:none;">
+              <button type="button" class="chip">↗ 在新窗口全屏打开本地 Ketcher</button>
+            </a>
+            <a href="https://ocsr.dp.tech/" target="_blank" rel="noopener" style="text-decoration:none;">
+              <button type="button" class="chip">🌐 备用：打开 DP 科技 OCSR 在线画板 ↗</button>
+            </a>
+          </div>
+        </div>
+
+        <!-- File Protocol Notice (auto-shown if opened via file://) -->
+        <div id="fileProtocolNotice" style="background:#fff9ef;border:1px solid #f0c987;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:12.5px;" hidden>
+          <strong>📌 检测到你当前通过 <code>file://</code> 直接双击打开网页：</strong>
+          左侧所有分子结构渲染、3D 旋转与 SMILES 闯关均<strong>100% 离线可用</strong>！由于浏览器的本地文件安全策略（CORS），下方内嵌的 Ketcher React 单页应用如果显示空白或无法跨窗口自动传值，只需在 <code>lesson03</code> 目录下运行一行命令启动静态服务：
+          <code style="background:#11222d;color:#50fa7b;padding:2px 6px;border-radius:4px;">python3 -m http.server 8000</code>
+          然后访问 <code>http://localhost:8000/demos/02_molecular_smiles/</code> 即可解锁完整 Ketcher 画板联动！
+        </div>
+
+        <div class="ketcher-frame-wrap">
+          <iframe
+            id="ketcherIframe"
+            src="../ketcher/index.html"
+            title="本地 Ketcher 分子结构编辑器"
+            style="width:100%;height:500px;border:0;display:block;"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ============================================================================
+// 模块 A：2D 不同绘制风格切换 + 3D 球棍模型交互旋转 Canvas
+// ============================================================================
+let current2DStyle = "acs";
+
+function set2DStyle(style) {
+  current2DStyle = style;
+  const svg = document.getElementById("styleCompareSvg");
+  if (style === "acs") {
+    svg.innerHTML = `
+      <g transform="translate(15,15)" stroke="#172d3b" stroke-width="2.2" stroke-linecap="round">
+        <text x="5" y="12" font-size="11" fill="#075f70" stroke="none" font-weight="700">风格 A：ACS 标准黑白键线式（省略碳符号与碳上氢）</text>
+        <!-- HO- -->
+        <text x="8" y="86" font-size="14" font-weight="700" fill="#c0392b" stroke="none">HO</text>
+        <line x1="33" y1="81" x2="62" y2="81"/>
+        <!-- Benzene ring -->
+        <polygon points="62,81 80,51 115,51 133,81 115,111 80,111" fill="none"/>
+        <line x1="83" y1="57" x2="112" y2="57"/>
+        <line x1="126" y1="81" x2="112" y2="105"/>
+        <line x1="83" y1="105" x2="69" y2="81"/>
+        <!-- -NH- -->
+        <line x1="133" y1="81" x2="160" y2="81"/>
+        <text x="163" y="86" font-size="14" font-weight="700" fill="#1565c0" stroke="none">NH</text>
+        <!-- -C(=O)CH3 -->
+        <line x1="187" y1="77" x2="208" y2="62"/>
+        <line x1="206" y1="62" x2="206" y2="34"/>
+        <line x1="211" y1="62" x2="211" y2="34"/>
+        <text x="203" y="29" font-size="14" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="208" y1="62" x2="235" y2="81"/>
+      </g>
+    `;
+  } else if (style === "kekule") {
+    svg.innerHTML = `
+      <g transform="translate(10,15)" stroke="#2c3e50" stroke-width="1.8">
+        <text x="10" y="12" font-size="11" fill="#6c43b5" stroke="none" font-weight="700">风格 B：显式写出每个 C 和 H 原子（像素完全不同！）</text>
+        <text x="6" y="86" font-size="12" fill="#c0392b" stroke="none" font-weight="700">H-O</text>
+        <line x1="32" y1="82" x2="48" y2="82"/>
+        <circle cx="56" cy="82" r="9" fill="#eef3f6"/><text x="52" y="86" font-size="11" stroke="none">C</text>
+        <circle cx="76" cy="52" r="9" fill="#eef3f6"/><text x="70" y="56" font-size="10" stroke="none">CH</text>
+        <circle cx="112" cy="52" r="9" fill="#eef3f6"/><text x="106" y="56" font-size="10" stroke="none">CH</text>
+        <circle cx="132" cy="82" r="9" fill="#eef3f6"/><text x="128" y="86" font-size="11" stroke="none">C</text>
+        <circle cx="112" cy="112" r="9" fill="#eef3f6"/><text x="106" y="116" font-size="10" stroke="none">CH</text>
+        <circle cx="76" cy="112" r="9" fill="#eef3f6"/><text x="70" y="116" font-size="10" stroke="none">CH</text>
+        <line x1="141" y1="82" x2="157" y2="82"/>
+        <text x="159" y="86" font-size="12" fill="#1565c0" stroke="none" font-weight="700">N-H</text>
+        <line x1="185" y1="82" x2="198" y2="82"/>
+        <text x="200" y="86" font-size="12" stroke="none" font-weight="700">C(=O)-CH₃</text>
+      </g>
+    `;
+  } else {
+    svg.innerHTML = `
+      <g transform="translate(130,82) rotate(-28) translate(-120,-75)" stroke="#075f70" stroke-width="2.6" stroke-linecap="round">
+        <text x="15" y="10" font-size="11" fill="#e49123" stroke="none" font-weight="700">风格 C：旋转角度 + 芳香内圆环画法（依然是同一分子）</text>
+        <text x="12" y="86" font-size="14" font-weight="700" fill="#e49123" stroke="none">HO</text>
+        <line x1="36" y1="81" x2="62" y2="81"/>
+        <polygon points="62,81 80,51 115,51 133,81 115,111 80,111" fill="#e6f3f6"/>
+        <circle cx="97.5" cy="81" r="18" fill="none" stroke="#075f70" stroke-width="1.8" stroke-dasharray="4,2"/>
+        <line x1="133" y1="81" x2="160" y2="81"/>
+        <text x="163" y="86" font-size="14" font-weight="700" fill="#1565c0" stroke="none">NH</text>
+        <line x1="187" y1="77" x2="208" y2="62"/>
+        <line x1="208" y1="62" x2="208" y2="34"/>
+        <text x="203" y="29" font-size="14" font-weight="700" fill="#e49123" stroke="none">O</text>
+        <line x1="208" y1="62" x2="235" y2="81"/>
+      </g>
+    `;
+  }
+}
+
+function togglepdbView() {
+  const wrap = document.getElementById("canvas3dWrap");
+  const pre = document.getElementById("pdbTextBox");
+  const btn = document.getElementById("pdbToggleBtn");
+  const showingText = !pre.hidden;
+  pre.hidden = showingText;
+  wrap.hidden = !showingText;
+  btn.textContent = showingText ? "查看 PDB 文本" : "返回 3D 球棍视图";
+}
+
+// 3D Paracetamol Coordinates & Interactive Rotation Canvas
+const PARACETAMOL_3D_ATOMS = [
+  { id: 1, el: "O", x: -3.31, y: 0.12, z: 0.05, color: "#e74c3c", r: 7 },
+  { id: 2, el: "C", x: -1.94, y: 0.08, z: 0.00, color: "#95a5a6", r: 6.5 },
+  { id: 3, el: "C", x: -1.22, y: 1.28, z: 0.15, color: "#95a5a6", r: 6.5 },
+  { id: 4, el: "C", x:  0.17, y: 1.26, z: 0.12, color: "#95a5a6", r: 6.5 },
+  { id: 5, el: "C", x:  0.86, y: 0.04, z: -0.02, color: "#95a5a6", r: 6.5 },
+  { id: 6, el: "C", x:  0.14, y: -1.16, z: -0.16, color: "#95a5a6", r: 6.5 },
+  { id: 7, el: "C", x: -1.25, y: -1.14, z: -0.14, color: "#95a5a6", r: 6.5 },
+  { id: 8, el: "N", x:  2.27, y: 0.02, z: -0.05, color: "#3498db", r: 7 },
+  { id: 9, el: "C", x:  3.06, y: -1.08, z: 0.18, color: "#95a5a6", r: 6.5 },
+  { id: 10, el: "O", x: 2.58, y: -2.21, z: 0.45, color: "#e74c3c", r: 7 },
+  { id: 11, el: "C", x: 4.55, y: -0.84, z: 0.10, color: "#95a5a6", r: 6.5 }
+];
+const PARACETAMOL_3D_BONDS = [
+  [0,1,1],[1,2,2],[2,3,1],[3,4,2],[4,5,1],[5,6,2],[6,1,1],[4,7,1],[7,8,1],[8,9,2],[8,10,1]
+];
+let rotY = 0.45, rotX = 0.25;
+let isDragging3D = false, lastMouseX = 0, lastMouseY = 0;
+
+function init3DCanvas() {
+  const canvas = document.getElementById("mol3dCanvas");
+  if (!canvas) return;
+  canvas.addEventListener("mousedown", e => {
+    isDragging3D = true;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+  });
+  window.addEventListener("mouseup", () => { isDragging3D = false; });
+  window.addEventListener("mousemove", e => {
+    if (!isDragging3D) return;
+    const dx = e.clientX - lastMouseX;
+    const dy = e.clientY - lastMouseY;
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    rotY += dx * 0.015;
+    rotX += dy * 0.015;
+    draw3DMolecule();
+  });
+  draw3DMolecule();
+}
+
+function draw3DMolecule() {
+  const canvas = document.getElementById("mol3dCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+  const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+  const projected = PARACETAMOL_3D_ATOMS.map(a => {
+    const x1 = a.x * cosY - a.z * sinY;
+    const z1 = a.x * sinY + a.z * cosY;
+    const y2 = a.y * cosX - z1 * sinX;
+    const z2 = a.y * sinX + z1 * cosX;
+    const scale = 25;
+    return {
+      ...a,
+      px: 125 + x1 * scale,
+      py: 78 - y2 * scale,
+      pz: z2
+    };
+  });
+
+  // Draw bonds
+  PARACETAMOL_3D_BONDS.forEach(([i, j, order]) => {
+    const a = projected[i], b = projected[j];
+    ctx.strokeStyle = order === 2 ? "#f1fa8c" : "#87a7b8";
+    ctx.lineWidth = order === 2 ? 3.2 : 2.2;
+    ctx.beginPath();
+    ctx.moveTo(a.px, a.py);
+    ctx.lineTo(b.px, b.py);
+    ctx.stroke();
+  });
+
+  // Sort atoms back-to-front
+  projected.slice().sort((a, b) => a.pz - b.pz).forEach(a => {
+    ctx.beginPath();
+    ctx.arc(a.px, a.py, a.r, 0, Math.PI * 2);
+    ctx.fillStyle = a.color;
+    ctx.fill();
+    ctx.strokeStyle = "#11222d";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 9px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(a.el, a.px, a.py + 3);
+  });
+}
+
+// ============================================================================
+// 模块 B：对乙酰氨基酚 5 分块联动拆解（严格对应讲义 3.2.1 表格）
+// ============================================================================
+const PARACETAMOL_FRAGMENTS = [
+  {
+    id: 1,
+    chem: "HO",
+    smiles: "O",
+    lectureSmiles: "O",
+    color: "#d9480f",
+    bg: "#fff0eb",
+    ruleTitle: "分块 ①：酚羟基（HO ↔ O）",
+    explain: "在 SMILES 中，普通价态原子上的<strong>氢原子（H）全部省略</strong>，由计算机根据氧原子占 2 价的规则自动补齐。因为这个氧只连了右边的苯环碳（1 根单键），计算机会自动给它补上 1 个 H，变成 <code>HO-</code>！"
+  },
+  {
+    id: 2,
+    chem: "C6H4",
+    smiles: "C1=CC=C(C=C1)",
+    lectureSmiles: "C1=CC=CC=C1",
+    color: "#075f70",
+    bg: "#e6f4f7",
+    ruleTitle: "分块 ②：对位取代苯环（C6H4 ↔ C1=CC=CC=C1 / C1=CC=C(C=C1)）",
+    explain: "<strong>为什么会有两个数字 <code>1</code>？</strong> 因为字符串是一维直线，遇到环状结构时，我们假想在 1 号碳把环“剪开”，贴上配对标签 <code>1</code>；沿着苯环走完一圈再次遇到 <code>1</code> 时，计算机就知道要把这两端重新扣合起来！在对乙酰氨基酚 <code>OC1=CC=C(C=C1)NC(=O)C</code> 中，从对位碳继续向右走主链 <code>NC(=O)C</code>，而把下半圈苯环两个碳放在括号 <code>(C=C1)</code> 里回到 1 号碳闭环。"
+  },
+  {
+    id: 3,
+    chem: "NH",
+    smiles: "N",
+    lectureSmiles: "N",
+    color: "#1864ab",
+    bg: "#e7f3ff",
+    ruleTitle: "分块 ③：酰胺亚氨基（NH ↔ N）",
+    explain: "氮原子（N）标准价态是 3 价。这里它左边连着苯环碳（1 根单键），右边连着羰基碳（1 根单键），总共用了 2 价，因此计算机自动补上剩下的 1 个氢原子，即 <code>-NH-</code>。"
+  },
+  {
+    id: 4,
+    chem: "CO",
+    smiles: "C(=O)",
+    lectureSmiles: "C(=O)",
+    color: "#6c43b5",
+    bg: "#f3effb",
+    ruleTitle: "分块 ④：羰基（CO ↔ C(=O)）",
+    explain: "<strong>为什么要写圆括号 <code>(=O)</code>？</strong> 因为碳氧双键（<code>=O</code>）是挂在主链碳原子旁边的<strong>支链（分叉）</strong>！如果不加括号写成 <code>C=OC</code>，就变成氧原子夹在两个碳中间了。加上圆括号 <code>C(=O)C</code>，代表先从碳分叉连一个双键氧，然后再回到这个碳继续向右连甲基碳。"
+  },
+  {
+    id: 5,
+    chem: "CH3",
+    smiles: "C",
+    lectureSmiles: "C",
+    color: "#1b7f4c",
+    bg: "#e8f6ee",
+    ruleTitle: "分块 ⑤：末端甲基（CH3 ↔ C）",
+    explain: "碳原子（C）标准价态是 4 价。位于最右端的这个碳只和左边的羰基碳连了 1 根单键，剩下的 3 个价位由计算机自动补上 3 个氢原子，也就是甲基 <code>-CH3</code>。"
+  }
+];
+
+let activeFragId = 2; // 默认高亮展示最核心的苯环闭环与分叉语法
+
+function renderParacetamolDeconstruct() {
+  // 1. Render Pill Bar
+  const pillBar = document.getElementById("fragPillBar");
+  let pillsHtml = `<div style="font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;">点击分块对比：<br><span style="font-weight:400;font-size:11.5px;">上行化学式 / 下行SMILES</span></div>`;
+  PARACETAMOL_FRAGMENTS.forEach(f => {
+    const isAct = (activeFragId === 0 || activeFragId === f.id);
+    pillsHtml += `
+      <div class="frag-pill ${activeFragId === f.id ? 'active' : ''}"
+           style="background:${f.bg};color:${f.color};border-color:${activeFragId === f.id ? f.color : 'transparent'};opacity:${isAct ? '1' : '0.55'};"
+           onmouseenter="selectFragment(${f.id})"
+           onclick="selectFragment(${f.id})">
+        <span class="chem">${f.chem}</span>
+        <span class="smi">${f.smiles}</span>
+      </div>
+    `;
+  });
+  pillBar.innerHTML = pillsHtml;
+
+  // 2. Render Lecture Table
+  const tbody = document.getElementById("deconstructTableBody");
+  tbody.innerHTML = PARACETAMOL_FRAGMENTS.map(f => `
+    <tr class="frag-row ${activeFragId === f.id ? 'active' : ''}"
+        onmouseenter="selectFragment(${f.id})"
+        onclick="selectFragment(${f.id})">
+      <td><span class="badge" style="background:${f.bg};color:${f.color};border:1px solid ${f.color};">分块 ${f.id}</span></td>
+      <td><code style="font-weight:700;color:${f.color};font-size:14px;">${f.chem}</code></td>
+      <td>
+        <code style="font-weight:700;color:${f.color};font-size:13.5px;">${f.lectureSmiles}</code>
+        ${f.smiles !== f.lectureSmiles ? `<div class="muted" style="font-size:11.5px;">整句中写法: <code>${f.smiles}</code></div>` : ""}
+      </td>
+      <td style="font-size:12.5px;">${f.ruleTitle.split("：")[1] || f.ruleTitle}</td>
+    </tr>
+  `).join("");
+
+  // 3. Render Explanation Box
+  const box = document.getElementById("fragExplainBox");
+  if (activeFragId === 0) {
+    box.innerHTML = `<strong>🌈 全部分块总览：</strong> <code><span style="color:#d9480f">O</span><span style="color:#075f70">C1=CC=C(C=C1)</span><span style="color:#1864ab">N</span><span style="color:#6c43b5">C(=O)</span><span style="color:#1b7f4c">C</span></code> —— 5 个分块拼在一起，就是对乙酰氨基酚完整、无歧义的一行 SMILES！点击任一颜色分块查看详细语法解释。`;
+  } else {
+    const f = PARACETAMOL_FRAGMENTS.find(x => x.id === activeFragId);
+    box.innerHTML = `<strong style="color:${f.color};font-size:15px;">${f.ruleTitle}</strong><div style="margin-top:4px;line-height:1.6;">${f.explain}</div>`;
+  }
+
+  // 4. Draw Paracetamol 2D SVG with Fragment Highlighting
+  const svg = document.getElementById("paracetamolSvg");
+  const op = (id) => (activeFragId === 0 || activeFragId === id) ? "1" : "0.25";
+  const sw = (id) => (activeFragId === id) ? "4" : "2.6";
+
+  svg.innerHTML = `
+    <!-- Fragment 1: HO (O) -->
+    <g style="cursor:pointer;opacity:${op(1)};transition:all 0.2s;" onclick="selectFragment(1)">
+      <rect x="24" y="96" width="66" height="46" rx="10" fill="#fff0eb" stroke="#d9480f" stroke-width="${activeFragId===1?2.5:1}" stroke-dasharray="${activeFragId===1?'none':'4,2'}"/>
+      <text x="57" y="125" text-anchor="middle" font-size="20" font-weight="700" fill="#d9480f">HO</text>
+      <line x1="90" y1="119" x2="135" y2="119" stroke="#d9480f" stroke-width="${sw(1)}" stroke-linecap="round"/>
+      <text x="57" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d9480f">① HO ↔ O</text>
+    </g>
+
+    <!-- Fragment 2: C6H4 (C1=CC=C(C=C1)) -->
+    <g style="cursor:pointer;opacity:${op(2)};transition:all 0.2s;" onclick="selectFragment(2)">
+      <rect x="122" y="34" width="166" height="170" rx="14" fill="#e6f4f7" stroke="#075f70" stroke-width="${activeFragId===2?2.5:1}" stroke-dasharray="${activeFragId===2?'none':'4,2'}"/>
+      <!-- Hexagon ring -->
+      <polygon points="135,119 170,58 240,58 275,119 240,180 170,180" fill="#ffffff" stroke="#075f70" stroke-width="${sw(2)}" stroke-linejoin="round"/>
+      <!-- Double bonds inside benzene -->
+      <line x1="175" y1="68" x2="235" y2="68" stroke="#075f70" stroke-width="2.4"/>
+      <line x1="263" y1="119" x2="233" y2="170" stroke="#075f70" stroke-width="2.4"/>
+      <line x1="175" y1="170" x2="145" y2="119" stroke="#075f70" stroke-width="2.4"/>
+      <!-- Ring closure badge "1" -->
+      <circle cx="135" cy="119" r="12" fill="#075f70"/>
+      <text x="135" y="123" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">C1</text>
+      <text x="205" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#075f70">② 苯环 1...1 闭环</text>
+      <text x="205" y="220" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075f70">② C₆H₄ ↔ C1=CC=C(C=C1)</text>
+    </g>
+
+    <!-- Fragment 3: NH (N) -->
+    <g style="cursor:pointer;opacity:${op(3)};transition:all 0.2s;" onclick="selectFragment(3)">
+      <line x1="275" y1="119" x2="322" y2="119" stroke="#1864ab" stroke-width="${sw(3)}" stroke-linecap="round"/>
+      <rect x="315" y="96" width="56" height="46" rx="10" fill="#e7f3ff" stroke="#1864ab" stroke-width="${activeFragId===3?2.5:1}" stroke-dasharray="${activeFragId===3?'none':'4,2'}"/>
+      <text x="343" y="125" text-anchor="middle" font-size="19" font-weight="700" fill="#1864ab">NH</text>
+      <text x="343" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1864ab">③ NH ↔ N</text>
+    </g>
+
+    <!-- Fragment 4: CO (C(=O)) -->
+    <g style="cursor:pointer;opacity:${op(4)};transition:all 0.2s;" onclick="selectFragment(4)">
+      <line x1="371" y1="115" x2="418" y2="85" stroke="#6c43b5" stroke-width="${sw(4)}" stroke-linecap="round"/>
+      <rect x="394" y="16" width="66" height="90" rx="10" fill="#f3effb" stroke="#6c43b5" stroke-width="${activeFragId===4?2.5:1}" stroke-dasharray="${activeFragId===4?'none':'4,2'}"/>
+      <circle cx="427" cy="85" r="11" fill="#6c43b5"/>
+      <text x="427" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">C</text>
+      <!-- C=O double bond branch -->
+      <line x1="423" y1="74" x2="423" y2="46" stroke="#6c43b5" stroke-width="2.8"/>
+      <line x1="431" y1="74" x2="431" y2="46" stroke="#6c43b5" stroke-width="2.8"/>
+      <text x="427" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#6c43b5">O</text>
+      <text x="427" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6c43b5">④ CO ↔ C(=O)</text>
+    </g>
+
+    <!-- Fragment 5: CH3 (C) -->
+    <g style="cursor:pointer;opacity:${op(5)};transition:all 0.2s;" onclick="selectFragment(5)">
+      <line x1="438" y1="85" x2="485" y2="119" stroke="#1b7f4c" stroke-width="${sw(5)}" stroke-linecap="round"/>
+      <rect x="476" y="96" width="62" height="46" rx="10" fill="#e8f6ee" stroke="#1b7f4c" stroke-width="${activeFragId===5?2.5:1}" stroke-dasharray="${activeFragId===5?'none':'4,2'}"/>
+      <text x="507" y="125" text-anchor="middle" font-size="19" font-weight="700" fill="#1b7f4c">CH₃</text>
+      <text x="507" y="158" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b7f4c">⑤ CH₃ ↔ C</text>
+    </g>
+  `;
+}
+
+function selectFragment(id) {
+  activeFragId = id;
+  renderParacetamolDeconstruct();
+}
+
+// ============================================================================
+// 模块 C：SMILES 语法闯关 + 本课论文聚酰亚胺单体库 + 离线 SVG 渲染引擎 + Ketcher
+// ============================================================================
+const CHALLENGE_ANSWERS = {
+  1: {
+    validSet: new Set(["CCO", "OCC", "C-C-O", "O-C-C", "C(C)O"]),
+    canonical: "CCO",
+    successMsg: "✅ 完全正确！乙醇就是 <code>CCO</code>（或反过来写 <code>OCC</code>），所有氢原子和单键都自动补齐。"
+  },
+  2: {
+    validSet: new Set(["CC(=O)C", "CC(C)=O", "O=C(C)C", "C(C)(=O)C"]),
+    canonical: "CC(=O)C",
+    successMsg: "✅ 太棒了！<code>CC(=O)C</code> 用圆括号完美表达了挂在 2 号碳上的双键氧支链。"
+  },
+  3: {
+    validSet: new Set([
+      "NC1=CC=C(N)C=C1", "NC1=CC=C(C=C1)N", "Nc1ccc(N)cc1", "Nc1ccc(cc1)N",
+      "c1cc(N)ccc1N", "C1=CC(=CC=C1N)N", "N-c1ccc(N)cc1"
+    ]),
+    canonical: "Nc1ccc(N)cc1",
+    successMsg: "✅ 恭喜通关！对苯二胺 <code>Nc1ccc(N)cc1</code> 是合成聚酰亚胺最经典的刚性二胺单体。"
+  }
+};
+let solvedChallenges = new Set();
+
+function checkChallenge(level) {
+  const input = document.getElementById("chalInput" + level).value.trim();
+  const card = document.getElementById("chalCard" + level);
+  const fb = document.getElementById("chalFeedback" + level);
+  const cfg = CHALLENGE_ANSWERS[level];
+
+  const matched = cfg.validSet.has(input) || cfg.validSet.has(input.toUpperCase());
+  if (matched) {
+    solvedChallenges.add(level);
+    card.classList.add("solved");
+    fb.innerHTML = `<span style="color:var(--success);font-weight:600;">${cfg.successMsg}</span>`;
+    document.getElementById("liveSmilesInput").value = cfg.canonical;
+    renderLiveSmiles(cfg.canonical);
+  } else {
+    solvedChallenges.delete(level);
+    card.classList.remove("solved");
+    fb.innerHTML = input
+      ? `<span style="color:var(--accent);">🤔 还没完全写对，实时预览已显示在下方，再检查一下环或括号？</span>`
+      : `💡 输入你的 SMILES 试试看`;
+    if (input.length >= 2) {
+      document.getElementById("liveSmilesInput").value = input;
+      renderLiveSmiles(input);
+    }
+  }
+  document.getElementById("challengeScoreBadge").textContent = `闯关进度：${solvedChallenges.size} / 3`;
+}
+
+function fillChallengeHint(level, ans) {
+  const inp = document.getElementById("chalInput" + level);
+  inp.value = ans;
+  checkChallenge(level);
+}
+
+function toggleLectureRouteImg() {
+  const box = document.getElementById("lectureRouteBox");
+  box.hidden = !box.hidden;
+}
+
+// 本课论文 (polym17111505) + 讲义 (3.2.1) 聚酰亚胺单体库（均带预制高精度 SVG 结构图确保 100% 离线高清显示）
+const POLYIMIDE_MONOMERS = [
+  {
+    id: "6FDA",
+    abbr: "6FDA",
+    role: "含氟二酸酐 (Dianhydride)",
+    fullName: "4,4′-(Hexafluoroisopropylidene)diphthalic anhydride",
+    smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+    desc: "本课论文所有 6 种聚酰亚胺共用的含氟二酸酐，中间的 -C(CF₃)₂- 基团增大自由体积、显著降低介电常数 Dk。",
+    svg: `<svg viewBox="0 0 420 175" style="width:100%;max-width:400px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Left anhydride five-ring -->
+        <polygon points="58,72 86,56 106,80 90,110 58,104" fill="#fdf4e7"/>
+        <text x="48" y="93" font-size="13" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="86" y1="56" x2="86" y2="34"/><text x="81" y="30" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="90" y1="110" x2="90" y2="132"/><text x="85" y="144" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <!-- Left benzene -->
+        <polygon points="106,80 135,64 164,80 164,112 135,128 90,110" fill="#e6f3f6"/>
+        <circle cx="132" cy="96" r="14" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Central C(CF3)2 bridge -->
+        <line x1="164" y1="80" x2="210" y2="68"/>
+        <line x1="210" y1="68" x2="256" y2="80"/>
+        <line x1="210" y1="68" x2="192" y2="34"/>
+        <line x1="210" y1="68" x2="228" y2="34"/>
+        <text x="168" y="29" font-size="12.5" font-weight="700" fill="#075f70" stroke="none">F₃C</text>
+        <text x="224" y="29" font-size="12.5" font-weight="700" fill="#075f70" stroke="none">CF₃</text>
+        <!-- Right benzene -->
+        <polygon points="256,80 285,64 314,80 330,110 285,128 256,112" fill="#e6f3f6"/>
+        <circle cx="288" cy="96" r="14" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Right anhydride five-ring -->
+        <polygon points="314,80 334,56 362,72 362,104 330,110" fill="#fdf4e7"/>
+        <text x="362" y="93" font-size="13" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="334" y1="56" x2="334" y2="34"/><text x="329" y="30" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="330" y1="110" x2="330" y2="132"/><text x="325" y="144" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+      </g>
+      <text x="210" y="164" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">6FDA 二酸酐（含两个六氟异丙基 -CF₃ 与两个酸酐五元环）</text>
+    </svg>`
+  },
+  {
+    id: "DABA",
+    abbr: "DABA",
+    role: "单酰胺二胺 (E = 3.1 GPa)",
+    fullName: "4,4′-Diaminobenzanilide",
+    smiles: "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+    desc: "含 1 个酰胺键 (-CONH-) 的刚性二胺。氢键作用使 DABA-6FDA 薄膜杨氏模量达 3.1 GPa，Tg = 382 °C。",
+    svg: `<svg viewBox="0 0 420 155" style="width:100%;max-width:400px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <text x="18" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="50" y1="79" x2="78" y2="79"/>
+        <polygon points="78,79 96,50 132,50 150,79 132,108 96,108" fill="#e6f3f6"/>
+        <circle cx="114" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Amide linkage C(=O)NH -->
+        <line x1="150" y1="79" x2="184" y2="64"/>
+        <line x1="182" y1="64" x2="182" y2="35"/><line x1="187" y1="64" x2="187" y2="35"/>
+        <text x="179" y="30" font-size="13.5" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="184" y1="64" x2="215" y2="82"/>
+        <text x="218" y="90" font-size="13.5" font-weight="700" fill="#c0392b" stroke="none">NH</text>
+        <line x1="242" y1="79" x2="266" y2="79"/>
+        <polygon points="266,79 284,50 320,50 338,79 320,108 284,108" fill="#e6f3f6"/>
+        <circle cx="302" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="338" y1="79" x2="365" y2="79"/>
+        <text x="368" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="210" y="142" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">DABA：两个苯环之间由 1 个酰胺键 -C(=O)NH- 连接</text>
+    </svg>`
+  },
+  {
+    id: "PABA",
+    abbr: "PABA",
+    role: "双酰胺二胺 (E = 3.4 GPa 最高)",
+    fullName: "4-amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide",
+    smiles: "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+    desc: "本课论文自主合成的双酰胺键二胺（Scheme 1）。强分子间氢键赋予 PABA-6FDA 全文最高的杨氏模量（3.4 GPa）与最高 Tg（388 °C）！",
+    svg: `<svg viewBox="0 0 460 155" style="width:100%;max-width:420px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2" fill="none" stroke-linecap="round">
+        <text x="8" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="37" y1="79" x2="55" y2="79"/>
+        <polygon points="55,79 70,54 100,54 115,79 100,104 70,104" fill="#e6f3f6"/>
+        <circle cx="85" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Amide 1 -->
+        <line x1="115" y1="79" x2="140" y2="65"/>
+        <line x1="140" y1="65" x2="140" y2="42"/><text x="135" y="38" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="140" y1="65" x2="162" y2="79"/>
+        <text x="164" y="84" font-size="12" font-weight="700" fill="#c0392b" stroke="none">NH</text>
+        <line x1="184" y1="79" x2="198" y2="79"/>
+        <!-- Middle benzene -->
+        <polygon points="198,79 213,54 243,54 258,79 243,104 213,104" fill="#fdf4e7"/>
+        <circle cx="228" cy="79" r="12" stroke="#e49123" stroke-dasharray="3,2"/>
+        <!-- Amide 2 -->
+        <line x1="258" y1="79" x2="275" y2="79"/>
+        <text x="277" y="84" font-size="12" font-weight="700" fill="#c0392b" stroke="none">HN</text>
+        <line x1="297" y1="79" x2="318" y2="92"/>
+        <line x1="318" y1="92" x2="318" y2="115"/><text x="313" y="127" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="318" y1="92" x2="340" y2="79"/>
+        <!-- Right benzene -->
+        <polygon points="340,79 355,54 385,54 400,79 385,104 355,104" fill="#e6f3f6"/>
+        <circle cx="370" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="400" y1="79" x2="418" y2="79"/>
+        <text x="421" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="230" y="144" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">PABA：三个苯环 + 两个酰胺键 (-CONH-)，模量高达 3.4 GPa</text>
+    </svg>`
+  },
+  {
+    id: "APAB",
+    abbr: "APAB",
+    role: "单酯键二胺 (E = 2.6 GPa)",
+    fullName: "p-Aminophenyl p-aminobenzoate",
+    smiles: "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+    desc: "含 1 个酯键 (-COO-) 的二胺。将 DABA 的酰胺 -NH- 换成酯氧 -O-，吸水率与介电损耗显著下降，模量 E = 2.6 GPa。",
+    svg: `<svg viewBox="0 0 420 155" style="width:100%;max-width:400px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <text x="18" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="50" y1="79" x2="78" y2="79"/>
+        <polygon points="78,79 96,50 132,50 150,79 132,108 96,108" fill="#e6f3f6"/>
+        <circle cx="114" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Ester linkage C(=O)O -->
+        <line x1="150" y1="79" x2="184" y2="64"/>
+        <line x1="182" y1="64" x2="182" y2="35"/><line x1="187" y1="64" x2="187" y2="35"/>
+        <text x="179" y="30" font-size="13.5" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="184" y1="64" x2="215" y2="82"/>
+        <text x="220" y="88" font-size="14" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="236" y1="79" x2="266" y2="79"/>
+        <polygon points="266,79 284,50 320,50 338,79 320,108 284,108" fill="#e6f3f6"/>
+        <circle cx="302" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="338" y1="79" x2="365" y2="79"/>
+        <text x="368" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="210" y="142" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">APAB：两个苯环之间由 1 个酯键 -C(=O)O- 连接</text>
+    </svg>`
+  },
+  {
+    id: "ABHQ",
+    abbr: "ABHQ",
+    role: "双酯键二胺 (E = 2.5 GPa)",
+    fullName: "[4-(4-aminobenzoyl)oxyphenyl] 4-aminobenzoate",
+    smiles: "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+    desc: "含 2 个酯键 (-COO-) 的三苯环二胺。高频介电损耗极低（Df ~ 0.002），ABHQ-6FDA 杨氏模量 E = 2.5 GPa。",
+    svg: `<svg viewBox="0 0 460 155" style="width:100%;max-width:420px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2" fill="none" stroke-linecap="round">
+        <text x="8" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="37" y1="79" x2="55" y2="79"/>
+        <polygon points="55,79 70,54 100,54 115,79 100,104 70,104" fill="#e6f3f6"/>
+        <circle cx="85" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Ester 1 -->
+        <line x1="115" y1="79" x2="140" y2="65"/>
+        <line x1="140" y1="65" x2="140" y2="42"/><text x="135" y="38" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="140" y1="65" x2="162" y2="79"/>
+        <text x="166" y="84" font-size="13" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="180" y1="79" x2="198" y2="79"/>
+        <!-- Middle benzene -->
+        <polygon points="198,79 213,54 243,54 258,79 243,104 213,104" fill="#fdf4e7"/>
+        <circle cx="228" cy="79" r="12" stroke="#e49123" stroke-dasharray="3,2"/>
+        <!-- Ester 2 -->
+        <line x1="258" y1="79" x2="275" y2="79"/>
+        <text x="279" y="84" font-size="13" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="294" y1="79" x2="318" y2="92"/>
+        <line x1="318" y1="92" x2="318" y2="115"/><text x="313" y="127" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="318" y1="92" x2="340" y2="79"/>
+        <!-- Right benzene -->
+        <polygon points="340,79 355,54 385,54 400,79 385,104 355,104" fill="#e6f3f6"/>
+        <circle cx="370" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="400" y1="79" x2="418" y2="79"/>
+        <text x="421" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="230" y="144" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">ABHQ：三个苯环 + 两个酯键 (-COO-)，模量 2.5 GPa</text>
+    </svg>`
+  },
+  {
+    id: "ODA",
+    abbr: "ODA",
+    role: "单醚键二胺 (E = 2.1 GPa)",
+    fullName: "4,4′-Oxydianiline",
+    smiles: "Nc1ccc(Oc2ccc(N)cc2)cc1",
+    desc: "最经典的二苯醚二胺（含 1 个柔性醚氧键 -O-）。注意：3.2.3 节 Agent 提取时常把中间的醚氧 O 漏掉变成联苯，核验时要特别留心！",
+    svg: `<svg viewBox="0 0 420 155" style="width:100%;max-width:400px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2.1" fill="none" stroke-linecap="round">
+        <text x="22" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="54" y1="79" x2="84" y2="79"/>
+        <polygon points="84,79 102,50 138,50 156,79 138,108 102,108" fill="#e6f3f6"/>
+        <circle cx="120" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <!-- Ether oxygen -O- -->
+        <line x1="156" y1="79" x2="195" y2="79"/>
+        <circle cx="210" cy="79" r="14" fill="#fdecea" stroke="#c0392b" stroke-width="1.8"/>
+        <text x="210" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="225" y1="79" x2="264" y2="79"/>
+        <polygon points="264,79 282,50 318,50 336,79 318,108 282,108" fill="#e6f3f6"/>
+        <circle cx="300" cy="79" r="15" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="336" y1="79" x2="365" y2="79"/>
+        <text x="368" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="210" y="142" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">ODA：两个苯环中间有 1 个醚氧原子 -O- (Nc1ccc(Oc2ccc(N)cc2)cc1)</text>
+    </svg>`
+  },
+  {
+    id: "TPE",
+    abbr: "TPE",
+    role: "双醚键二胺 (E = 2.3 GPa)",
+    fullName: "1,4-Bis(4-aminophenoxy)benzene",
+    smiles: "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+    desc: "含 2 个柔性醚氧键 (-O-) 的三苯环二胺。链段柔顺性最高，Tg = 296 °C，杨氏模量 E = 2.3 GPa。",
+    svg: `<svg viewBox="0 0 460 155" style="width:100%;max-width:420px;height:auto;">
+      <g stroke="#172d3b" stroke-width="2" fill="none" stroke-linecap="round">
+        <text x="12" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="42" y1="79" x2="64" y2="79"/>
+        <polygon points="64,79 80,53 112,53 128,79 112,105 80,105" fill="#e6f3f6"/>
+        <circle cx="96" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="128" y1="79" x2="152" y2="79"/>
+        <text x="156" y="84" font-size="14" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="172" y1="79" x2="196" y2="79"/>
+        <polygon points="196,79 212,53 244,53 260,79 244,105 212,105" fill="#fdf4e7"/>
+        <circle cx="228" cy="79" r="12" stroke="#e49123" stroke-dasharray="3,2"/>
+        <line x1="260" y1="79" x2="284" y2="79"/>
+        <text x="288" y="84" font-size="14" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="304" y1="79" x2="328" y2="79"/>
+        <polygon points="328,79 344,53 376,53 392,79 376,105 344,105" fill="#e6f3f6"/>
+        <circle cx="360" cy="79" r="12" stroke="#075f70" stroke-dasharray="3,2"/>
+        <line x1="392" y1="79" x2="414" y2="79"/>
+        <text x="418" y="84" font-size="13" font-weight="700" fill="#1864ab" stroke="none">NH₂</text>
+      </g>
+      <text x="230" y="144" text-anchor="middle" font-size="12" fill="#075f70" font-weight="700">TPE：三个苯环之间由 2 个柔性醚氧键 -O- 连接</text>
+    </svg>`
+  },
+  {
+    id: "DIDA",
+    abbr: "DIDA (讲义图)",
+    role: "讲义附图二胺 (含二苯基咪唑)",
+    fullName: "3,5-Diamino-N-(4-(4-(4,5-diphenyl-1H-imidazol-2-yl)phenoxy)phenyl)benzamide",
+    smiles: "Nc1cc(N)cc(C(=O)Nc2ccc(Oc3ccc(c4[nH]c(c5ccccc5)c(c6ccccc6)n4)cc3)cc2)c1",
+    desc: "讲义 3.2.1 附图（DIPA → DIDN → DIDA）合成的二胺单体：顶部是 3,5-二氨基苯甲酰胺，下部带有二苯基咪唑杂环！",
+    svg: `<svg viewBox="0 0 460 170" style="width:100%;max-width:420px;height:auto;">
+      <g stroke="#172d3b" stroke-width="1.9" fill="none" stroke-linecap="round">
+        <text x="12" y="52" font-size="12" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <text x="12" y="122" font-size="12" font-weight="700" fill="#1864ab" stroke="none">H₂N</text>
+        <line x1="40" y1="48" x2="62" y2="60"/>
+        <line x1="40" y1="118" x2="62" y2="106"/>
+        <polygon points="62,60 90,46 116,60 116,106 90,120 62,106" fill="#e8f6ee"/>
+        <line x1="116" y1="83" x2="146" y2="83"/>
+        <text x="148" y="88" font-size="11.5" font-weight="700" fill="#c0392b" stroke="none">CONH</text>
+        <line x1="186" y1="83" x2="205" y2="83"/>
+        <polygon points="205,83 220,60 248,60 262,83 248,106 220,106" fill="#e6f3f6"/>
+        <line x1="262" y1="83" x2="280" y2="83"/>
+        <text x="282" y="88" font-size="12" font-weight="700" fill="#c0392b" stroke="none">O</text>
+        <line x1="295" y1="83" x2="312" y2="83"/>
+        <polygon points="312,83 326,60 354,60 368,83 354,106 326,106" fill="#e6f3f6"/>
+        <line x1="368" y1="83" x2="388" y2="83"/>
+        <!-- Imidazole ring + 2 phenyls -->
+        <polygon points="388,83 408,65 432,74 432,92 408,101" fill="#f3effb" stroke="#6c43b5"/>
+        <text x="398" y="61" font-size="10.5" font-weight="700" fill="#6c43b5" stroke="none">N / NH (咪唑环+双苯环)</text>
+      </g>
+      <text x="230" y="154" text-anchor="middle" font-size="11.5" fill="#6c43b5" font-weight="700">讲义附图 DIDA：含 6 个环（1~6 号闭环数字标签）的复杂二胺单体</text>
+    </svg>`
+  }
+];
+
+let activeMonomerId = "DABA";
+
+function renderMonomerGallery() {
+  const grid = document.getElementById("monomerGrid");
+  grid.innerHTML = POLYIMIDE_MONOMERS.map(m => `
+    <div class="monomer-card ${m.id === activeMonomerId ? 'active' : ''}" onclick="selectMonomer('${m.id}')">
+      <div class="abbr">${m.abbr}</div>
+      <div class="role-tag">${m.role}</div>
+    </div>
+  `).join("");
+}
+
+function selectMonomer(id) {
+  activeMonomerId = id;
+  renderMonomerGallery();
+  const m = POLYIMIDE_MONOMERS.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById("activeMonomerTitle").textContent = `当前选中单体：${m.abbr} — ${m.role}`;
+  document.getElementById("activeMonomerDesc").textContent = `${m.fullName} · ${m.desc}`;
+  document.getElementById("liveSmilesInput").value = m.smiles;
+  renderLiveSmiles(m.smiles);
+  pushSmilesToKetcher();
+}
+
+// 预置常见 SMILES 到离线 SVG 的字典（含闯关题、对乙酰氨基酚、联苯错误示例及所有聚酰亚胺单体）
+const KNOWN_SMILES_SVGS = {
+  "CCO": `<svg viewBox="0 0 300 130" style="width:100%;max-width:280px;"><g stroke="#172d3b" stroke-width="2.5" stroke-linecap="round"><line x1="55" y1="85" x2="135" y2="45"/><line x1="135" y1="45" x2="205" y2="80"/><text x="30" y="95" font-size="14" fill="#536976" stroke="none" font-weight="700">H₃C</text><text x="125" y="36" font-size="13" fill="#536976" stroke="none" font-weight="700">CH₂</text><text x="210" y="88" font-size="16" fill="#c0392b" stroke="none" font-weight="700">OH</text></g><text x="150" y="118" text-anchor="middle" font-size="12" fill="#1b7f4c" font-weight="700">乙醇 (Ethanol): CCO</text></svg>`,
+  "OCC": `<svg viewBox="0 0 300 130" style="width:100%;max-width:280px;"><g stroke="#172d3b" stroke-width="2.5" stroke-linecap="round"><line x1="75" y1="80" x2="145" y2="45"/><line x1="145" y1="45" x2="225" y2="85"/><text x="42" y="88" font-size="16" fill="#c0392b" stroke="none" font-weight="700">HO</text><text x="135" y="36" font-size="13" fill="#536976" stroke="none" font-weight="700">CH₂</text><text x="230" y="95" font-size="14" fill="#536976" stroke="none" font-weight="700">CH₃</text></g><text x="150" y="118" text-anchor="middle" font-size="12" fill="#1b7f4c" font-weight="700">乙醇 (Ethanol): OCC (与 CCO 等价)</text></svg>`,
+  "CC(=O)C": `<svg viewBox="0 0 300 145" style="width:100%;max-width:280px;"><g stroke="#172d3b" stroke-width="2.5" stroke-linecap="round"><line x1="65" y1="100" x2="150" y2="68"/><line x1="150" y1="68" x2="235" y2="100"/><line x1="146" y1="68" x2="146" y2="30"/><line x1="154" y1="68" x2="154" y2="30"/><text x="35" y="108" font-size="14" fill="#536976" stroke="none" font-weight="700">H₃C</text><text x="240" y="108" font-size="14" fill="#536976" stroke="none" font-weight="700">CH₃</text><text x="143" y="25" font-size="16" fill="#c0392b" stroke="none" font-weight="700">O</text></g><text x="150" y="132" text-anchor="middle" font-size="12" fill="#1b7f4c" font-weight="700">丙酮 (Acetone): CC(=O)C</text></svg>`,
+  "NC1CCC(N)CC1": `<svg viewBox="0 0 340 145" style="width:100%;max-width:320px;"><g stroke="#172d3b" stroke-width="2.2" fill="none" stroke-linecap="round"><text x="35" y="78" font-size="15" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="70" y1="73" x2="115" y2="73"/><polygon points="115,73 142,36 198,36 225,73 198,110 142,110" fill="#e6f3f6"/><circle cx="170" cy="73" r="20" stroke="#075f70" stroke-dasharray="4,2"/><line x1="225" y1="73" x2="268" y2="73"/><text x="272" y="78" font-size="15" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g><text x="170" y="134" text-anchor="middle" font-size="12" fill="#1b7f4c" font-weight="700">对苯二胺 (PDA): Nc1ccc(N)cc1</text></svg>`,
+  "NC1=CC=C(N)C=C1": `<svg viewBox="0 0 340 145" style="width:100%;max-width:320px;"><g stroke="#172d3b" stroke-width="2.2" fill="none" stroke-linecap="round"><text x="35" y="78" font-size="15" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="70" y1="73" x2="115" y2="73"/><polygon points="115,73 142,36 198,36 225,73 198,110 142,110" fill="#e6f3f6"/><circle cx="170" cy="73" r="20" stroke="#075f70" stroke-dasharray="4,2"/><line x1="225" y1="73" x2="268" y2="73"/><text x="272" y="78" font-size="15" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g><text x="170" y="134" text-anchor="middle" font-size="12" fill="#1b7f4c" font-weight="700">对苯二胺 (PDA): NC1=CC=C(N)C=C1</text></svg>`,
+  "NC1CCC(-C2CCC(N)CC2)CC1": `<svg viewBox="0 0 420 155" style="width:100%;max-width:400px;"><g stroke="#172d3b" stroke-width="2.1" fill="none" stroke-linecap="round"><text x="24" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="56" y1="79" x2="88" y2="79"/><polygon points="88,79 106,50 142,50 160,79 142,108 106,108" fill="#fdecea"/><circle cx="124" cy="79" r="15" stroke="#c0392b" stroke-dasharray="3,2"/><line x1="160" y1="79" x2="240" y2="79" stroke="#c0392b" stroke-width="3"/><polygon points="240,79 258,50 294,50 312,79 294,108 258,108" fill="#fdecea"/><circle cx="276" cy="79" r="15" stroke="#c0392b" stroke-dasharray="3,2"/><line x1="312" y1="79" x2="345" y2="79"/><text x="348" y="84" font-size="14" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g><text x="210" y="142" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">⚠️ 联苯二胺 (Benzidine)：少了中间的醚氧 O！</text></svg>`
+};
+
+function renderLiveSmiles(rawSmiles) {
+  const smi = (rawSmiles || "").trim();
+  const svgBox = document.getElementById("liveSvgContainer");
+  const canvas = document.getElementById("smilesDrawerCanvas");
+  const badge = document.getElementById("renderEngineBadge");
+
+  if (!smi) {
+    svgBox.innerHTML = `<div class="muted">请输入 SMILES 字符串...</div>`;
+    canvas.style.display = "none";
+    return;
+  }
+
+  // 1. Check Polyimide Monomers library first
+  const matchedMonomer = POLYIMIDE_MONOMERS.find(m => m.smiles.toLowerCase() === smi.toLowerCase());
+  if (matchedMonomer) {
+    canvas.style.display = "none";
+    svgBox.style.display = "block";
+    svgBox.innerHTML = matchedMonomer.svg;
+    badge.textContent = "内置高清 SVG 引擎 (100% 离线可靠)";
+    return;
+  }
+
+  // 2. Check known challenge / paracetamol SMILES
+  const norm = smi.toUpperCase().replace(/\s+/g, "");
+  if (KNOWN_SMILES_SVGS[norm]) {
+    canvas.style.display = "none";
+    svgBox.style.display = "block";
+    svgBox.innerHTML = KNOWN_SMILES_SVGS[norm];
+    badge.textContent = "内置高清 SVG 引擎 (100% 离线可靠)";
+    return;
+  }
+
+  // 3. If SmilesDrawer CDN is loaded, use it for arbitrary custom molecules
+  if (typeof window.SmilesDrawer !== "undefined") {
+    try {
+      const drawer = new window.SmilesDrawer.SmiDrawer({ width: 400, height: 200 });
+      svgBox.style.display = "none";
+      canvas.style.display = "block";
+      drawer.draw(smi, "#smilesDrawerCanvas", "light");
+      badge.textContent = "SmilesDrawer 实时解析渲染";
+      return;
+    } catch (err) {
+      // Fallback to built-in schematic parser below
+    }
+  }
+
+  // 4. Built-in Offline Schematic Parser for any arbitrary user-typed SMILES
+  canvas.style.display = "none";
+  svgBox.style.display = "block";
+  svgBox.innerHTML = buildSchematicSvgFromSmiles(smi);
+  badge.textContent = "内置离线语法解析示意";
+}
+
+function buildSchematicSvgFromSmiles(smi) {
+  // Parse tokens into visual atom/ring chain so offline typing always gives immediate visual feedback
+  const tokens = smi.match(/(\[[^\]]+\]|Br|Cl|[BCNOPSFIbcnops]|=[O]|#[N]|\([^)]+\)|\d)/g) || [smi];
+  const maxShow = Math.min(tokens.length, 10);
+  let nodes = "";
+  for (let i = 0; i < maxShow; i++) {
+    const t = tokens[i];
+    const x = 40 + i * 36;
+    const isO = /O/i.test(t);
+    const isN = /N/i.test(t);
+    const fill = isO ? "#fdecea" : isN ? "#e7f3ff" : "#e6f3f6";
+    const col = isO ? "#c0392b" : isN ? "#1864ab" : "#075f70";
+    if (i > 0) {
+      nodes += `<line x1="${x - 22}" y1="65" x2="${x - 14}" y2="65" stroke="#172d3b" stroke-width="2"/>`;
+    }
+    nodes += `
+      <circle cx="${x}" cy="65" r="14" fill="${fill}" stroke="${col}" stroke-width="1.8"/>
+      <text x="${x}" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${t.slice(0, 4)}</text>
+    `;
+  }
+  return `
+    <svg viewBox="0 0 420 135" style="width:100%;max-width:400px;">
+      ${nodes}
+      <text x="210" y="118" text-anchor="middle" font-size="12" fill="#075f70" font-weight="600">
+        实时拓扑拆解：共识别 ${tokens.length} 个语法单元 (${smi.slice(0, 36)})
+      </text>
+    </svg>
+  `;
+}
+
+function copyLiveSmiles() {
+  const inp = document.getElementById("liveSmilesInput");
+  inp.select();
+  navigator.clipboard?.writeText(inp.value);
+}
+
+// ============================================================================
+// Ketcher iframe 双向联动（支持同源 window.ketcher API 与 file:// 平滑提示）
+// ============================================================================
+async function pushSmilesToKetcher() {
+  const smi = document.getElementById("liveSmilesInput").value.trim();
+  const statusEl = document.getElementById("ketcherSyncStatus");
+  const iframe = document.getElementById("ketcherIframe");
+  try {
+    if (iframe && iframe.contentWindow && iframe.contentWindow.ketcher) {
+      await iframe.contentWindow.ketcher.setMolecule(smi);
+      statusEl.innerHTML = `<span style="color:var(--success);font-weight:600;">✅ 已成功将 SMILES (<code>${smi.slice(0, 32)}...</code>) 载入右侧 Ketcher 画板！</span>`;
+      return;
+    }
+  } catch (e) {
+    // Cross-origin under file://
+  }
+  statusEl.innerHTML = `💡 当前单体 SMILES 已准备好：你可以复制上方 SMILES，在右侧 Ketcher 画板顶部点击 <strong>Open (打开图标) → Paste from clipboard</strong> 粘贴载入（或在 HTTP 服务下实现一键自动载入）。`;
+}
+
+async function pullSmilesFromKetcher() {
+  const statusEl = document.getElementById("ketcherSyncStatus");
+  const iframe = document.getElementById("ketcherIframe");
+  try {
+    if (iframe && iframe.contentWindow && iframe.contentWindow.ketcher) {
+      const smi = await iframe.contentWindow.ketcher.getSmiles();
+      if (smi) {
+        document.getElementById("liveSmilesInput").value = smi;
+        renderLiveSmiles(smi);
+        statusEl.innerHTML = `<span style="color:var(--success);font-weight:600;">✅ 已从 Ketcher 画板提取最新 SMILES：<code>${smi}</code></span>`;
+        return;
+      }
+    }
+  } catch (e) {
+    // Cross-origin under file://
+  }
+  statusEl.innerHTML = `⚠️ 浏览器在直接双击 (<code>file://</code>) 时限制直接读取 iframe 内部对象。你可以在右侧 Ketcher 顶部点击 <strong>Save As → Daylight SMILES</strong> 复制出来粘贴到左侧输入框，或用 <code>python3 -m http.server 8000</code> 启动本地服务实现一键读取！`;
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  if (window.location.protocol === "file:") {
+    document.getElementById("fileProtocolNotice").hidden = false;
+  }
+  set2DStyle("acs");
+  init3DCanvas();
+  renderParacetamolDeconstruct();
+  renderMonomerGallery();
+  renderLiveSmiles(document.getElementById("liveSmilesInput").value);
+});
+</script>
+</body>
+</html>

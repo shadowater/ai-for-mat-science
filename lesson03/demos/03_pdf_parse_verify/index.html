@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>3.2.2 &amp; 3.2.3 PDF解析透视与数据标注核对工作台 · AI4Mat 第三课</title>
+  <style>
+    :root {
+      --bg: #eef3f6;
+      --card: #ffffff;
+      --border: #d6e1e7;
+      --border-strong: #91aeba;
+      --text: #172d3b;
+      --muted: #536976;
+      --primary: #075f70;
+      --primary-hover: #054957;
+      --primary-light: #e6f3f6;
+      --accent: #e49123;
+      --accent-light: #fdf4e7;
+      --success: #1b7f4c;
+      --success-light: #e8f6ee;
+      --danger: #c0392b;
+      --danger-light: #fdecea;
+      --purple: #6c43b5;
+      --purple-light: #f3effb;
+      --code-bg: #11222d;
+      --code-text: #d7e8f0;
+      --radius: 14px;
+      --shadow: 0 3px 12px rgba(23, 45, 59, 0.05);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 18px 22px 44px;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+
+    /* Top Navigation */
+    .topnav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .topnav .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 16px;
+    }
+    .topnav .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topnav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+    .topnav a:hover { background: var(--primary-light); color: var(--primary); }
+    .topnav a.active { background: var(--primary); color: #fff; font-weight: 600; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); border: 1px solid #b8dce4; }
+    .badge-accent { background: var(--accent-light); color: #9c5b06; border: 1px solid #f2d09b; }
+    .badge-success { background: var(--success-light); color: var(--success); border: 1px solid #b7e2cb; }
+    .badge-danger { background: var(--danger-light); color: var(--danger); border: 1px solid #f1b9b3; }
+    .badge-purple { background: var(--purple-light); color: var(--purple); border: 1px solid #d5c5f3; }
+    .badge-gray { background: #eff3f5; color: #4a606e; border: 1px solid #d2dde3; }
+
+    button {
+      font: inherit;
+      font-size: 13px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    button.chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    input[type="text"], input[type="number"] {
+      font: inherit;
+      padding: 6px 10px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13.5px;
+    }
+    input:focus, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Mode Switcher Hero Banner */
+    .mode-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .big-mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .big-tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f8fbfc;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .big-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Split Screen Layout: Left PDF Viewer + Right Inspector/Annotation Workbench */
+    .split-workbench {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 17.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* Left PDF Page Viewer with SVG Bbox Overlay */
+    .pdf-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-btn {
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 7px;
+    }
+    .page-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .layer-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .layer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+      font-weight: 600;
+    }
+    .pdf-stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #dfe7ec;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      max-height: 780px;
+      overflow-y: auto;
+    }
+    .pdf-page-container {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+    }
+    .pdf-page-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bbox-overlay-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: all;
+    }
+    .bbox-rect {
+      cursor: pointer;
+      transition: fill-opacity 0.15s, stroke-width 0.15s;
+    }
+    .bbox-rect:hover {
+      fill-opacity: 0.32 !important;
+      stroke-width: 6px !important;
+    }
+    .bbox-rect.selected {
+      fill-opacity: 0.35 !important;
+      stroke-width: 7px !important;
+    }
+    @keyframes pulseBbox {
+      0% { stroke-width: 4px; fill-opacity: 0.15; }
+      50% { stroke-width: 12px; fill-opacity: 0.48; }
+      100% { stroke-width: 4px; fill-opacity: 0.15; }
+    }
+    .bbox-pulse {
+      animation: pulseBbox 0.85s ease-in-out infinite;
+    }
+
+    /* Right Panel: Mode 1 Inspector */
+    .json-console {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-height: 290px;
+      line-height: 1.45;
+    }
+    .parsed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      margin-top: 8px;
+    }
+    .parsed-table th, .parsed-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .parsed-table th { background: #f1f6f9; color: var(--primary); }
+
+    /* Right Panel: Mode 2 Human-in-the-loop Cards */
+    .progress-strip {
+      background: #f4f9fb;
+      border: 1px solid #c3dce6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .progress-bar-bg {
+      height: 10px;
+      background: #dce7ec;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      transition: width 0.25s;
+    }
+    .sample-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .sample-card.has-warning {
+      border-color: var(--accent);
+      background: #fffdf8;
+    }
+    .sample-card.verified {
+      border-color: var(--success);
+      background: #f6fcf8;
+    }
+    .sample-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .struct-pair-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .struct-box {
+      background: #f8fbfc;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+    .prop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .prop-cell {
+      background: #f8fbfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .prop-cell:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Ketcher Modal for Editing Sample Monomer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 34, 45, 0.58);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-dialog {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 980px;
+      padding: 18px 20px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.25);
+    }
+    @media (max-width: 1080px) {
+      .split-workbench { grid-template-columns: 1fr; }
+      .struct-pair-grid, .prop-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Top Navigation -->
+  <nav class="topnav" aria-label="课程演示导航">
+    <div class="brand">
+      <span>🧪 AI4Mat 第三课 · PDF解析透视与数据标注核对工作台</span>
+      <span class="badge badge-primary" id="syncBadge">主论文 10.3390/polym17111505</span>
+    </div>
+    <div class="nav-links">
+      <a href="../index.html" style="font-weight:700;color:var(--primary);border:1px solid #b8dce4;background:var(--primary-light);">🎤 课堂互动主控台</a>
+      <a href="../01_literature_search/index.html">3.1 文献检索与滚雪球</a>
+      <a href="../02_molecular_smiles/index.html">3.2.1 分子结构与 SMILES</a>
+      <a href="../03_pdf_parse_verify/index.html" class="active">3.2.2 &amp; 3.2.3 PDF解析与数据核验</a>
+      <a href="../ketcher/index.html" target="_blank" rel="noopener">🧬 本地 Ketcher 画板 ↗</a>
+    </div>
+  </nav>
+
+  <!-- Dual-Mode Switcher Banner -->
+  <div class="mode-banner">
+    <div>
+      <h1 style="margin:0 0 4px;font-size:22px;">3.2.2 &amp; 3.2.3 从 PDF 论文图像到 AI-Ready 数据集</h1>
+      <p class="muted" style="margin:0;">
+        左侧为本课核心论文 <code>polym17111505.pdf</code> 的高清页面与定位框（<strong>bbox</strong>），右侧支持切换<strong>【模式 1：Uni-Parser 版面与多模态解析透视】</strong>与<strong>【模式 2：Agent 提取数据的人工核验与修正】</strong>。
+      </p>
+    </div>
+    <div class="big-mode-tabs" role="tablist">
+      <button type="button" class="big-tab active" id="tabBtnParse" onclick="switchWorkbenchMode('parse')">
+        <span>🔬 模式 1：3.2.2 PDF 解析透视 (Uni-Parser)</span>
+      </button>
+      <button type="button" class="big-tab" id="tabBtnVerify" onclick="switchWorkbenchMode('verify')">
+        <span>✏️ 模式 2：3.2.3 数据提取与人工核对 (6 组样品)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Split Workbench -->
+  <div class="split-workbench">
+    <!-- ================================================================== -->
+    <!-- LEFT COLUMN: PDF Page Viewer + Interactive Bbox Overlay            -->
+    <!-- ================================================================== -->
+    <section class="card" style="position:sticky;top:14px;">
+      <div class="pdf-toolbar">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;" id="pageBtnGroup">
+          <button type="button" class="page-btn active" data-page="1" onclick="selectPdfPage(1)">第 1 页 (标题/摘要)</button>
+          <button type="button" class="page-btn" data-page="5" onclick="selectPdfPage(5)">第 5 页 (Scheme 1 合成)</button>
+          <button type="button" class="page-btn" data-page="6" onclick="selectPdfPage(6)">第 6 页 (Scheme 2 单体结构)</button>
+          <button type="button" class="page-btn" data-page="14" onclick="selectPdfPage(14)">第 14 页 (Table 5 模量表)</button>
+        </div>
+        <span class="badge badge-gray" id="currentPageHint">当前：第 1 页 (1489×2105 px)</span>
+      </div>
+
+      <!-- Layer Toggles for 6 Bbox Item Types -->
+      <div class="layer-toggles" id="layerTogglesBar"></div>
+
+      <!-- PDF Image + SVG Overlay -->
+      <div class="pdf-stage-wrap" id="pdfStageWrap">
+        <div class="pdf-page-container">
+          <img id="pdfPageImg" class="pdf-page-img" src="../../data/pdf_pages/page_01.png" alt="PDF Page">
+          <svg id="bboxOverlaySvg" class="bbox-overlay-svg" viewBox="0 0 1489 2105" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+
+      <div class="muted" style="margin-top:8px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;">
+        <span>💡 提示：直接点击页面上的彩色识别框（bbox），右侧立即显示该区域的模型识别结果与原始 JSON。</span>
+        <span>数据源：<code>Xu et al., Polymers 2025, 17, 1505 (CC BY 4.0)</code></span>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- RIGHT COLUMN: Mode 1 (Parser Inspector) OR Mode 2 (Verify & Label) -->
+    <!-- ================================================================== -->
+    <section>
+      <!-- ================================================================ -->
+      <!-- MODE 1: 3.2.2 PDF 解析透视 (Uni-Parser 版面识别 + 内容识别)        -->
+      <!-- ================================================================ -->
+      <div id="modeParsePanel" class="card">
+        <h2>
+          <span>🔬 3.2.2 Agent 怎么读懂 PDF？版面识别 + 多模态内容识别</span>
+          <span class="badge badge-purple">Uni-Parser / MinerU 原理透视</span>
+        </h2>
+        <p class="muted" style="margin-top:0;">
+          把 PDF 页面当作图像输入给多模态解析工具（如 <a href="https://uniparser.dp.tech/" target="_blank" rel="noopener" style="color:var(--primary);">Uni-Parser</a>），工具在后台依次完成<strong>两件事</strong>：① <strong>版面识别（Layout Detection）</strong>：画出左侧的各种彩色 <code>bbox</code> 坐标框并分类；② <strong>内容识别（Content Recognition）</strong>：按框的类型调用专属模型（文字用 <strong>OCR</strong>、表格用<strong>表格结构识别模型</strong>、分子结构图用 <strong>OCSR 光学化学结构识别</strong>转为 SMILES）。
+        </p>
+
+        <!-- Quick Jump Tour Buttons -->
+        <div style="background:#f6fafc;border:1px solid #cde0e8;border-radius:10px;padding:10px 12px;margin-bottom:14px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:6px;">
+            🚀 一键导览论文中的 4 类关键解析框（点击自动翻页并聚焦 bbox）：
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="chip" onclick="focusTourItem(1, 'Abstract')">① 第1页：摘要段落 (OCR 文本识别)</button>
+            <button type="button" class="chip" onclick="focusTourItem(5, 'Scheme 1')">② 第5页：Scheme 1 反应式 (Figure/Caption)</button>
+            <button type="button" class="chip" onclick="focusTourItem(6, 'ODA')">③ 第6页：Scheme 2 二胺分子 (OCSR → SMILES)</button>
+            <button type="button" class="chip" onclick="focusTourItem(14, 'table')">④ 第14页：Table 5 性能总表 (表格模型解析)</button>
+          </div>
+        </div>
+
+        <!-- Selected Bbox Inspector Details -->
+        <div id="bboxInspectorBox" style="border:1.5px solid var(--primary);border-radius:12px;padding:14px 16px;background:#fbfdfe;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <div>
+              <span class="badge badge-primary" id="inspTypeBadge">段落 Paragraph</span>
+              <strong style="font-size:15px;margin-left:6px;" id="inspTitle">点击左侧 PDF 上的任意彩色框查看解析详情</strong>
+            </div>
+            <span class="badge badge-accent" id="inspModelBadge">识别引擎：OCR (光学字符识别)</span>
+          </div>
+
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;" id="inspCoordText">
+            归一化坐标 bbox: [0.000, 0.000, 0.000, 0.000] · 像素坐标 bbox_pixels: [0, 0, 0, 0]
+          </div>
+
+          <!-- Rendered Content Preview (Text / HTML Table / OCSR 2D Molecule) -->
+          <div id="inspRenderedContent" style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13.5px;margin-bottom:10px;"></div>
+
+          <!-- Raw JSON Item Preview -->
+          <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px;">
+            📄 原始解析 JSON 节点（保留 page 与 bbox 坐标，供 3.2.3 节溯源核验）：
+          </div>
+          <pre id="inspRawJson" class="json-console" style="margin:0;"></pre>
+        </div>
+
+        <!-- OCSR Two Technical Routes Note from Lecture 3.2.2 -->
+        <details style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--primary);">💡 讲义延伸：OCSR（光学化学结构识别）的两种技术路线与 PDF 解析注意事项</summary>
+          <ul style="margin:8px 0 0;padding-left:18px;line-height:1.65;">
+            <li><strong>路线 1（端到端 End-to-End）：</strong>直接由分子图像生成 SMILES 字符串，速度快，但在复杂通式（含 <code>-R-</code> 基团，如第 6 页 Scheme 2 左侧主链）上容易出错。</li>
+            <li><strong>路线 2（Atom-Bond 原子-化学键检测）：</strong>先识别图中每个原子和化学键的位置，可以保持分子原有的二维姿态，极其方便人工在画板上对照修改（例如 <a href="https://patmap.alphama.com.cn/csr" target="_blank" rel="noopener">AlphaMa CSR</a>）。</li>
+            <li><strong>为什么必须人工核验（Human-in-the-loop）？</strong> 即使最先进的解析器和大模型，也会遇到“把 Scheme 2 里的醚氧漏掉”或“把表格里的 $T_g$ 和模量 $E$ 串列”的错误。保留每个项目的 <code>bbox</code> 定位框，就能在人工核对时一键高亮原文出处！</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- MODE 2: 3.2.3 AI-Ready 数据提取与人工标注核对 (Human-in-the-loop) -->
+      <!-- ================================================================ -->
+      <div id="modeVerifyPanel" class="card" hidden>
+        <h2>
+          <span>✏️ 3.2.3 AI-Ready 数据提取与人工核对工作台（Human-in-the-loop）</span>
+          <span class="badge badge-accent">简化模型：二胺 + 二酸酐 (1:1) → 杨氏模量 E (GPa)</span>
+        </h2>
+        <p class="muted" style="margin-top:0;">
+          Agent 已经从解析好的论文中自动提取了本课主论文的 <strong>6 条聚酰亚胺样品数据</strong>，并附带了原文定位信息（<code>source_evidence</code>）。<strong>但 Agent 犯了 2 个典型错误！</strong>请你：① 点击卡片上的<strong>“📍 溯源二胺结构”</strong>或<strong>“📍 溯源 Table 5 数值”</strong>，对照左侧闪烁的 PDF 原文框；② 找出并修正那 2 处错误，将全部 6 条数据标记为 <strong>已核验 (Verified)</strong> 后导出干净数据集！
+        </p>
+
+        <!-- Verification Progress Bar & Batch Controls -->
+        <div class="progress-strip">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong style="color:var(--primary);font-size:14.5px;" id="verifyProgressText">核验进度：0 / 6 条样品已确认无误</strong>
+              <span class="badge badge-danger" id="errorRemainBadge" style="margin-left:6px;">⚠️ 尚有 2 处提取错误待修正</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="chip" onclick="resetRawExtraction()">🔄 重置为 Agent 初始提取状态（含2处错误）</button>
+              <button type="button" class="primary" onclick="exportCleanDataset('csv')">📥 导出 AI-Ready 数据集 (.csv)</button>
+              <button type="button" onclick="exportCleanDataset('json')">📥 导出 JSON (.json)</button>
+            </div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="verifyProgressBar" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <!-- 6 Sample Cards Container -->
+        <div id="sampleCardsContainer"></div>
+
+        <!-- Export Preview Box -->
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13.5px;color:var(--primary);">📊 实时生成的 AI-Ready 结构化数据集预览（可直接用于机器学习建模）：</strong>
+            <button type="button" class="chip" onclick="copyCleanDataset()">📋 复制数据集文本</button>
+          </div>
+          <textarea id="cleanExportBox" style="width:100%;height:145px;font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f8fbfc;border:1px solid var(--border);border-radius:8px;padding:10px;" readonly></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Ketcher Structure Editor Modal for Mode 2 -->
+<div id="ketcherModal" class="modal-backdrop" hidden>
+  <div class="modal-dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div>
+        <strong style="font-size:16px;color:var(--primary);" id="modalTitle">在 Ketcher 中编辑二胺单体结构</strong>
+        <span class="muted" style="margin-left:8px;font-size:12.5px;">修改分子或直接修正下方 SMILES 后点击“保存并回填”</span>
+      </div>
+      <button type="button" onclick="closeKetcherModal()">✕ 关闭</button>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+      <label style="font-size:13px;font-weight:600;">当前 SMILES：</label>
+      <input type="text" id="modalSmilesInput" style="flex:1;font-family:ui-monospace,Consolas,monospace;" oninput="previewModalSmiles(this.value)">
+      <button type="button" class="chip" onclick="fillModalCorrectGroundTruth()">✨ 一键填入对照 Scheme 2 核对后的正确 SMILES</button>
+      <button type="button" onclick="pullFromModalKetcher()">⬅️ 从下方 Ketcher 画板读取</button>
+      <button type="button" class="primary" onclick="saveModalSmiles()">💾 保存并回填到样品卡片</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 2.2fr;gap:12px;align-items:center;">
+      <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;">
+        <div style="font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px;">实时 2D 化学结构预览</div>
+        <div id="modalSvgPreview"></div>
+      </div>
+      <div style="border:1.5px solid var(--border-strong);border-radius:10px;overflow:hidden;">
+        <iframe id="modalKetcherIframe" src="../ketcher/index.html" style="width:100%;height:430px;border:0;display:block;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+// 1. 版面识别 6 大类型配色与图层配置（严格对应讲义 3.2.2）
+// ============================================================================
+const ITEM_TYPE_CONFIG = {
+  title:              { label: "标题 Title",             color: "#2563eb", bg: "#dbeafe", model: "OCR (光学字符识别)" },
+  paragraph:          { label: "段落 Paragraph",         color: "#0891b2", bg: "#cffafe", model: "OCR (光学字符识别)" },
+  table:              { label: "表格 Table",             color: "#16a34a", bg: "#dcfce7", model: "表格结构识别专门模型 (Table Transformer)" },
+  caption:            { label: "图题/表题 Caption",       color: "#d97706", bg: "#fef3c7", model: "OCR (光学字符识别)" },
+  chemical_structure: { label: "化学结构图 OCSR",         color: "#dc2626", bg: "#fee2e2", model: "OCSR (光学化学结构识别 → SMILES)" },
+  figure:             { label: "普通图片/谱图 Figure",    color: "#7c3aed", bg: "#ede9fe", model: "图像区域检测 (保留原图，不做文字解析)" }
+};
+
+let visibleLayers = new Set(["title", "paragraph", "table", "caption", "chemical_structure", "figure"]);
+let currentWorkbenchMode = "parse"; // 'parse' | 'verify'
+let currentPdfPage = 1;
+let selectedBboxItem = null;
+let highlightBboxList = []; // [{page, bbox, label, color}]
+
+// ============================================================================
+// 2. 内置完整解析数据兜底（与 ../../data/polym17111505_parsed.json & polyimide_extraction_samples.json 完全一致）
+// ============================================================================
+let PARSED_PDF_DATA = {
+  pages: [
+    { page: 1, width: 1489, height: 2105 },
+    { page: 5, width: 1489, height: 2105 },
+    { page: 6, width: 1489, height: 2105 },
+    { page: 14, width: 1489, height: 2105 }
+  ],
+  items: [
+    // Page 1 key items
+    {
+      type: "title",
+      content: "Article\nEffect of Diamine Monomers with Varied Backbone Structures on Dielectric and Other Comprehensive Properties of Fluorinated Polyimide Films",
+      page: 1,
+      bbox: [0.059542, 0.116769, 0.919168, 0.204766],
+      bbox_pixels: [88.66, 245.8, 1368.64, 431.03]
+    },
+    {
+      type: "paragraph",
+      content: "Wenhao Xu 1, Xiaojie He 2, Yu Zhou 2, Lan Jiang 1, Weiyou Yang 1, Qinghua Lu 3,* and Peng Xiao 1,2,*",
+      page: 1,
+      bbox: [0.059542, 0.220263, 0.85769, 0.233906],
+      bbox_pixels: [88.66, 463.65, 1277.1, 492.37]
+    },
+    {
+      type: "paragraph",
+      content: "Abstract: Fluorinated polyimide (FPI), renowned for its exceptional low-dielectric properties, colorless transparency, high-temperature resistance, and flexibility, has emerged as an ideal material for addressing challenges in 5G/6G high-frequency signal transmission and flexible electronic substrates. In this study, a diamine monomer containing bis-amide bonds, 4-amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide (PABA), was synthesized. Subsequently, six FPI films (FPAIs, FPEIs, and FPEsIs) with distinct structural features were prepared through homopolymerization of PABA and five other diamines with fluorinated dianhydride (6FDA). Systematic characterization revealed excellent thermal stability (Tg: 296–388 °C), mechanical strength (σ: 152.5–248.1 MPa, E: 2.1–3.4 GPa), and optical transparency (T550 nm: 82–86%).",
+      page: 1,
+      bbox: [0.278748, 0.341573, 0.941068, 0.688996],
+      bbox_pixels: [415.05, 719.01, 1401.25, 1450.34]
+    },
+    {
+      type: "paragraph",
+      content: "Keywords: fluorinated polyimide; dielectric properties; optical transparency; molecular simulation; structure–property relationship",
+      page: 1,
+      bbox: [0.278748, 0.703711, 0.939657, 0.733662],
+      bbox_pixels: [415.05, 1481.31, 1399.15, 1544.36]
+    },
+    {
+      type: "title",
+      content: "1. Introduction",
+      page: 1,
+      bbox: [0.278748, 0.768951, 0.416258, 0.783495],
+      bbox_pixels: [415.05, 1618.64, 619.81, 1649.26]
+    },
+    // Page 5 key items
+    {
+      type: "figure",
+      content: "Scheme 1 (PABA 二胺单体合成路线图：PDA + 对硝基苯甲酰氯 -> PNBA -> PABA)",
+      bbox_method: "manual region checked against rendered PDF",
+      page: 5,
+      bbox: [0.268637, 0.123515, 0.933512, 0.194774],
+      bbox_pixels: [400.0, 260.0, 1390.0, 410.0]
+    },
+    {
+      type: "caption",
+      content: "Scheme 1. Synthetic route of PABA.",
+      page: 5,
+      bbox: [0.278748, 0.200797, 0.517488, 0.211639],
+      bbox_pixels: [415.05, 422.68, 770.54, 445.5]
+    },
+    {
+      type: "paragraph",
+      content: "Synthesis of 4-Amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide (PABA). The dinitro compound (10.0 g, 18.4 mmol) was dissolved in DMF (100 mL), and 0.5 g of Pd/C (10 wt.%) was added as a catalyst (Scheme 1)...",
+      page: 5,
+      bbox: [0.278748, 0.226666, 0.941279, 0.391008],
+      bbox_pixels: [415.05, 477.13, 1401.56, 823.07]
+    },
+    {
+      type: "title",
+      content: "2.4. Preparation of Polyimide Films",
+      page: 5,
+      bbox: [0.278748, 0.405044, 0.519498, 0.417811],
+      bbox_pixels: [415.05, 852.62, 773.53, 879.49]
+    },
+    {
+      type: "paragraph",
+      content: "All six types of PI films were prepared using a two-step thermal imidization method. At room temperature, DABA (4.0 mmol) was added to the flask, followed by 10 mL of DMAc. Subsequently, dianhydride 6FDA (4.0 mmol, 1:1 molar ratio) was added...",
+      page: 5,
+      bbox: [0.278748, 0.427245, 0.941319, 0.606332],
+      bbox_pixels: [415.05, 899.35, 1401.62, 1276.33]
+    },
+    // Page 6 key items
+    {
+      type: "title",
+      content: "3. Results and Discussion",
+      page: 6,
+      bbox: [0.278748, 0.086942, 0.514357, 0.101486],
+      bbox_pixels: [415.05, 183.01, 765.88, 213.63]
+    },
+    {
+      type: "figure",
+      content: "Figure 1 (PNBA 与 PABA 的 1H NMR 核磁共振氢谱图)",
+      bbox_method: "manual region checked against rendered PDF",
+      page: 6,
+      bbox: [0.268637, 0.313539, 0.933512, 0.508314],
+      bbox_pixels: [400.0, 660.0, 1390.0, 1070.0]
+    },
+    {
+      type: "caption",
+      content: "Figure 1. (a) 1H NMR spectra of PNBA; (b) 1H NMR spectra of PABA.",
+      page: 6,
+      bbox: [0.278748, 0.516244, 0.746005, 0.529795],
+      bbox_pixels: [415.05, 1086.69, 1110.8, 1115.22]
+    },
+    {
+      type: "title",
+      content: "3.2. Characterization of Polyimides",
+      page: 6,
+      bbox: [0.278748, 0.543255, 0.517133, 0.556022],
+      bbox_pixels: [415.05, 1143.55, 770.01, 1170.43]
+    },
+    {
+      type: "figure",
+      content: "Scheme 2 (6种含氟聚酰亚胺 FPIs 的通用合成路线与二胺结构总览)",
+      bbox_method: "manual region checked against rendered PDF",
+      page: 6,
+      bbox: [0.268637, 0.684086, 0.792478, 0.902613],
+      bbox_pixels: [400.0, 1440.0, 1180.0, 1900.0]
+    },
+    {
+      type: "chemical_structure",
+      content: "DABA",
+      smiles: "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：4,4′-二氨基苯甲酰替苯胺 (含1个酰胺键)",
+      page: 6,
+      bbox: [0.594682, 0.738814, 0.776111, 0.764946],
+      bbox_pixels: [885.0, 1555.0, 1155.0, 1610.0]
+    },
+    {
+      type: "chemical_structure",
+      content: "PABA",
+      smiles: "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：双酰胺键二胺 PABA",
+      page: 6,
+      bbox: [0.594682, 0.766133, 0.776111, 0.797016],
+      bbox_pixels: [885.0, 1612.5, 1155.0, 1677.5]
+    },
+    {
+      type: "chemical_structure",
+      content: "APAB",
+      smiles: "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：单酯键二胺 APAB",
+      page: 6,
+      bbox: [0.594682, 0.795828, 0.776111, 0.82196],
+      bbox_pixels: [885.0, 1675.0, 1155.0, 1730.0]
+    },
+    {
+      type: "chemical_structure",
+      content: "ABHQ",
+      smiles: "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：双酯键二胺 ABHQ",
+      page: 6,
+      bbox: [0.594682, 0.820772, 0.776111, 0.855219],
+      bbox_pixels: [885.0, 1727.5, 1155.0, 1800.0]
+    },
+    {
+      type: "chemical_structure",
+      content: "ODA",
+      smiles: "Nc1ccc(Oc2ccc(N)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：4,4′-二氨基二苯醚 ODA (注意中间有醚氧 -O-)",
+      page: 6,
+      bbox: [0.594682, 0.855219, 0.776111, 0.878975],
+      bbox_pixels: [885.0, 1800.0, 1155.0, 1850.0]
+    },
+    {
+      type: "chemical_structure",
+      content: "TPE",
+      smiles: "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+      ocsr_status: "OCSR / 人工核对：双醚键三苯环二胺 TPE",
+      page: 6,
+      bbox: [0.594682, 0.878975, 0.776111, 0.900355],
+      bbox_pixels: [885.0, 1850.0, 1155.0, 1895.0]
+    },
+    {
+      type: "caption",
+      content: "Scheme 2. General synthesis procedure for FPIs.",
+      page: 6,
+      bbox: [0.278748, 0.908666, 0.601909, 0.919508],
+      bbox_pixels: [415.05, 1912.74, 896.24, 1935.56]
+    },
+    // Page 14 key items
+    {
+      type: "caption",
+      content: "Table 5. Thermal and mechanical performance of FPI films.",
+      page: 14,
+      bbox: [0.278748, 0.165352, 0.673602, 0.176194],
+      bbox_pixels: [415.05, 348.07, 1002.99, 370.89]
+    },
+    {
+      type: "table",
+      content: [
+        ["Polymers", "Tg (°C)", "Td 5% (°C)", "Td 10% (°C)", "Rw (%)", "CTE (ppm/K)", "σ (MPa)", "E (GPa)", "ε (%)"],
+        ["DABA-6FDA", "382", "471", "514", "52.7", "14.7", "219.4 ± 9.8", "3.1 ± 0.3", "16.7 ± 3.7"],
+        ["PABA-6FDA", "388", "469", "503", "54.2", "11.2", "248.1 ± 11.2", "3.4 ± 0.3", "18.6 ± 4.5"],
+        ["APAB-6FDA", "337", "475", "514", "51.8", "37.5", "149.8 ± 9.5", "2.6 ± 0.4", "11.3 ± 1.8"],
+        ["ABHQ-6FDA", "344", "467", "495", "50.4", "32.3", "167.2 ± 7.4", "2.5 ± 0.3", "9.5 ± 1.6"],
+        ["ODA-6FDA", "320", "516", "539", "51.5", "49.5", "152.5 ± 6.8", "2.1 ± 0.1", "12.5 ± 1.8"],
+        ["TPE-6FDA", "296", "489", "521", "50.2", "52.5", "161.6 ± 8.6", "2.3 ± 0.4", "14.3 ± 3.2"]
+      ],
+      page: 14,
+      bbox: [0.059586, 0.188749, 0.94074, 0.312809],
+      bbox_pixels: [88.72, 397.32, 1400.76, 658.46]
+    },
+    {
+      type: "caption",
+      content: "Figure 7. (a) DMA curve of FPI films; (b) TGA curve of FPI films; (c) TMA curve of FPI films.",
+      page: 14,
+      bbox: [0.278748, 0.517739, 0.896144, 0.528581],
+      bbox_pixels: [415.05, 1089.84, 1334.36, 1112.66]
+    },
+    {
+      type: "paragraph",
+      content: "To further investigate their mechanical performance, six FPI films containing different functional groups were evaluated using a universal testing machine, with the results summarized in Table 5... In contrast, the FPAIs exhibited significantly superior mechanical properties, owing to hydrogen bonding interactions... Young's moduli of 3.1–3.4 GPa.",
+      page: 14,
+      bbox: [0.278748, 0.544637, 0.941299, 0.723724],
+      bbox_pixels: [415.05, 1146.46, 1401.59, 1523.44]
+    },
+    {
+      type: "title",
+      content: "4. Conclusions",
+      page: 14,
+      bbox: [0.278748, 0.738513, 0.415129, 0.753057],
+      bbox_pixels: [415.05, 1554.57, 618.13, 1585.19]
+    }
+  ]
+};
+
+// Ground Truth vs LLM Raw Extraction (with 2 realistic errors in PABA-6FDA and ODA-6FDA)
+const EXTRACTION_DATA_FALLBACK = {
+  ground_truth: [
+    {
+      sample_id: "DABA-6FDA",
+      diamine_abbr: "DABA",
+      diamine_name: "4,4′-diaminobenzanilide",
+      diamine_smiles: "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 382,
+      CTE_ppm_K: 14.7,
+      tensile_strength_MPa: 219.4,
+      youngs_modulus_GPa: 3.1,
+      elongation_percent: 16.7,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.738814, 0.776111, 0.764946], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.227624, 0.94074, 0.239458], role: "Table 5 row" }
+      ]
+    },
+    {
+      sample_id: "PABA-6FDA",
+      diamine_abbr: "PABA",
+      diamine_name: "4-amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide",
+      diamine_smiles: "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 388,
+      CTE_ppm_K: 11.2,
+      tensile_strength_MPa: 248.1,
+      youngs_modulus_GPa: 3.4,
+      elongation_percent: 18.6,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.766133, 0.776111, 0.797016], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.241824, 0.94074, 0.253658], role: "Table 5 row" }
+      ]
+    },
+    {
+      sample_id: "APAB-6FDA",
+      diamine_abbr: "APAB",
+      diamine_name: "p-aminophenyl p-aminobenzoate",
+      diamine_smiles: "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 337,
+      CTE_ppm_K: 37.5,
+      tensile_strength_MPa: 149.8,
+      youngs_modulus_GPa: 2.6,
+      elongation_percent: 11.3,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.795828, 0.776111, 0.82196], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.256025, 0.94074, 0.267858], role: "Table 5 row" }
+      ]
+    },
+    {
+      sample_id: "ABHQ-6FDA",
+      diamine_abbr: "ABHQ",
+      diamine_name: "[4-(4-aminobenzoyl)oxyphenyl] 4-aminobenzoate",
+      diamine_smiles: "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 344,
+      CTE_ppm_K: 32.3,
+      tensile_strength_MPa: 167.2,
+      youngs_modulus_GPa: 2.5,
+      elongation_percent: 9.5,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.820772, 0.776111, 0.855219], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.270225, 0.94074, 0.282058], role: "Table 5 row" }
+      ]
+    },
+    {
+      sample_id: "ODA-6FDA",
+      diamine_abbr: "ODA",
+      diamine_name: "4,4′-oxydianiline",
+      diamine_smiles: "Nc1ccc(Oc2ccc(N)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 320,
+      CTE_ppm_K: 49.5,
+      tensile_strength_MPa: 152.5,
+      youngs_modulus_GPa: 2.1,
+      elongation_percent: 12.5,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.855219, 0.776111, 0.878975], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.284426, 0.94074, 0.29626], role: "Table 5 row" }
+      ]
+    },
+    {
+      sample_id: "TPE-6FDA",
+      diamine_abbr: "TPE",
+      diamine_name: "1,4-bis(4-aminophenoxy)benzene",
+      diamine_smiles: "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+      dianhydride_abbr: "6FDA",
+      dianhydride_smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      molar_ratio: "1:1",
+      Tg_C: 296,
+      CTE_ppm_K: 52.5,
+      tensile_strength_MPa: 161.6,
+      youngs_modulus_GPa: 2.3,
+      elongation_percent: 14.3,
+      source_evidence: [
+        { page: 6, bbox: [0.594682, 0.878975, 0.776111, 0.900355], role: "Scheme 2 diamine" },
+        { page: 14, bbox: [0.059586, 0.298626, 0.94074, 0.31046], role: "Table 5 row" }
+      ]
+    }
+  ]
+};
+
+let workingSamples = []; // Deep copy of raw extraction with verification state
+let editingSampleIdx = -1;
+
+// SVG 2D Structure Dictionary for Diamines (including the erroneous Benzidine SMILES without oxygen) & 6FDA
+const MONOMER_2D_SVGS = {
+  "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1": `<svg viewBox="0 0 280 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.8" fill="none"><text x="6" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="30" y1="50" x2="50" y2="50"/><polygon points="50,50 64,28 92,28 106,50 92,72 64,72" fill="#e6f3f6"/><line x1="106" y1="50" x2="128" y2="38"/><line x1="128" y1="38" x2="128" y2="18"/><text x="123" y="15" font-size="10" font-weight="700" fill="#c0392b" stroke="none">O</text><line x1="128" y1="38" x2="148" y2="50"/><text x="150" y="55" font-size="10.5" font-weight="700" fill="#c0392b" stroke="none">NH</text><line x1="168" y1="50" x2="184" y2="50"/><polygon points="184,50 198,28 226,28 240,50 226,72 198,72" fill="#e6f3f6"/><line x1="240" y1="50" x2="254" y2="50"/><text x="256" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1": `<svg viewBox="0 0 320 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.7" fill="none"><text x="4" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><polygon points="32,50 44,30 68,30 80,50 68,70 44,70" fill="#e6f3f6"/><text x="84" y="54" font-size="9.5" font-weight="700" fill="#c0392b" stroke="none">CONH</text><polygon points="122,50 134,30 158,30 170,50 158,70 134,70" fill="#fdf4e7"/><text x="174" y="54" font-size="9.5" font-weight="700" fill="#c0392b" stroke="none">NHCO</text><polygon points="214,50 226,30 250,30 262,50 250,70 226,70" fill="#e6f3f6"/><text x="268" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1": `<svg viewBox="0 0 280 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.8" fill="none"><text x="6" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="30" y1="50" x2="50" y2="50"/><polygon points="50,50 64,28 92,28 106,50 92,72 64,72" fill="#e6f3f6"/><line x1="106" y1="50" x2="128" y2="38"/><line x1="128" y1="38" x2="128" y2="18"/><text x="123" y="15" font-size="10" font-weight="700" fill="#c0392b" stroke="none">O</text><line x1="128" y1="38" x2="148" y2="50"/><text x="151" y="55" font-size="11" font-weight="700" fill="#c0392b" stroke="none">O</text><line x1="164" y1="50" x2="184" y2="50"/><polygon points="184,50 198,28 226,28 240,50 226,72 198,72" fill="#e6f3f6"/><line x1="240" y1="50" x2="254" y2="50"/><text x="256" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1": `<svg viewBox="0 0 320 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.7" fill="none"><text x="4" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><polygon points="32,50 44,30 68,30 80,50 68,70 44,70" fill="#e6f3f6"/><text x="86" y="54" font-size="9.5" font-weight="700" fill="#c0392b" stroke="none">COO</text><polygon points="122,50 134,30 158,30 170,50 158,70 134,70" fill="#fdf4e7"/><text x="176" y="54" font-size="9.5" font-weight="700" fill="#c0392b" stroke="none">OCO</text><polygon points="214,50 226,30 250,30 262,50 250,70 226,70" fill="#e6f3f6"/><text x="268" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(Oc2ccc(N)cc2)cc1": `<svg viewBox="0 0 280 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.8" fill="none"><text x="8" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="34" y1="50" x2="52" y2="50"/><polygon points="52,50 66,28 94,28 108,50 94,72 66,72" fill="#e6f3f6"/><line x1="108" y1="50" x2="128" y2="50"/><circle cx="140" cy="50" r="10" fill="#e8f6ee" stroke="#1b7f4c"/><text x="140" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#1b7f4c" stroke="none">O</text><line x1="152" y1="50" x2="172" y2="50"/><polygon points="172,50 186,28 214,28 228,50 214,72 186,72" fill="#e6f3f6"/><line x1="228" y1="50" x2="246" y2="50"/><text x="248" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(-c2ccc(N)cc2)cc1": `<svg viewBox="0 0 280 95" style="width:100%;height:74px;"><g stroke="#c0392b" stroke-width="1.8" fill="none"><text x="8" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><line x1="34" y1="50" x2="54" y2="50"/><polygon points="54,50 68,28 96,28 110,50 96,72 68,72" fill="#fdecea"/><line x1="110" y1="50" x2="170" y2="50" stroke-width="3"/><text x="140" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c0392b" stroke="none">⚠️缺醚氧O!</text><polygon points="170,50 184,28 212,28 226,50 212,72 184,72" fill="#fdecea"/><line x1="226" y1="50" x2="246" y2="50"/><text x="248" y="54" font-size="11" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1": `<svg viewBox="0 0 320 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.7" fill="none"><text x="6" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">H₂N</text><polygon points="34,50 46,30 70,30 82,50 70,70 46,70" fill="#e6f3f6"/><text x="92" y="54" font-size="11" font-weight="700" fill="#c0392b" stroke="none">-O-</text><polygon points="118,50 130,30 154,30 166,50 154,70 130,70" fill="#fdf4e7"/><text x="176" y="54" font-size="11" font-weight="700" fill="#c0392b" stroke="none">-O-</text><polygon points="202,50 214,30 238,30 250,50 238,70 214,70" fill="#e6f3f6"/><text x="258" y="54" font-size="10" font-weight="700" fill="#1864ab" stroke="none">NH₂</text></g></svg>`,
+  "6FDA": `<svg viewBox="0 0 280 95" style="width:100%;height:74px;"><g stroke="#172d3b" stroke-width="1.6" fill="none"><polygon points="28,42 46,30 60,48 48,68 28,62" fill="#fdf4e7"/><text x="16" y="56" font-size="10" font-weight="700" fill="#c0392b" stroke="none">O</text><polygon points="60,48 80,36 100,48 100,68 80,78 48,68" fill="#e6f3f6"/><line x1="100" y1="48" x2="140" y2="40"/><line x1="140" y1="40" x2="180" y2="48"/><text x="115" y="24" font-size="9.5" font-weight="700" fill="#075f70" stroke="none">F₃C-C-CF₃</text><polygon points="180,48 200,36 220,48 232,68 200,78 180,68" fill="#e6f3f6"/><polygon points="220,48 234,30 252,42 252,62 232,68" fill="#fdf4e7"/><text x="255" y="56" font-size="10" font-weight="700" fill="#c0392b" stroke="none">O</text></g></svg>`
+};
+
+function getMonomerSvgHtml(smiles, is6FDA) {
+  if (is6FDA) return MONOMER_2D_SVGS["6FDA"];
+  const clean = (smiles || "").trim();
+  if (MONOMER_2D_SVGS[clean]) return MONOMER_2D_SVGS[clean];
+  return `<div style="padding:14px 8px;font-size:12px;color:var(--primary);font-family:ui-monospace,monospace;word-break:break-all;">SMILES: ${escapeHtml(clean)}</div>`;
+}
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+// ============================================================================
+// 3. 初始化加载 ../../data/polym17111505_parsed.json 与 polyimide_extraction_samples.json
+// ============================================================================
+async function initWorkbench() {
+  try {
+    const [resParsed, resSamples] = await Promise.all([
+      fetch("../../data/polym17111505_parsed.json"),
+      fetch("../../data/polyimide_extraction_samples.json")
+    ]);
+    if (resParsed.ok) {
+      const parsedJson = await resParsed.json();
+      if (parsedJson && Array.isArray(parsedJson.items) && parsedJson.items.length > 0) {
+        PARSED_PDF_DATA = parsedJson;
+      }
+    }
+    if (resSamples.ok) {
+      const sampleJson = await resSamples.json();
+      if (sampleJson && Array.isArray(sampleJson.ground_truth)) {
+        EXTRACTION_DATA_FALLBACK.ground_truth = sampleJson.ground_truth;
+      }
+    }
+    document.getElementById("syncBadge").textContent = "已同步 ../../data/ 真实解析 JSON";
+  } catch (e) {
+    document.getElementById("syncBadge").textContent = "内置完整解析数据模式 (支持 file://)";
+  }
+
+  renderLayerToggles();
+  resetRawExtraction();
+  selectPdfPage(1);
+  // Select the Abstract bbox by default on page 1
+  const absItem = PARSED_PDF_DATA.items.find(it => it.page === 1 && String(it.content).includes("Abstract"));
+  if (absItem) inspectBboxItem(absItem);
+}
+
+function switchWorkbenchMode(mode) {
+  currentWorkbenchMode = mode;
+  document.getElementById("tabBtnParse").classList.toggle("active", mode === "parse");
+  document.getElementById("tabBtnVerify").classList.toggle("active", mode === "verify");
+  document.getElementById("modeParsePanel").hidden = (mode !== "parse");
+  document.getElementById("modeVerifyPanel").hidden = (mode !== "verify");
+
+  if (mode === "verify") {
+    // Flip to Page 6 or Page 14 to show source evidence immediately
+    if (currentPdfPage !== 6 && currentPdfPage !== 14) {
+      selectPdfPage(6);
+    }
+  }
+}
+
+// ============================================================================
+// 4. 左侧 PDF 页面与彩色 Bbox 图层渲染
+// ============================================================================
+function renderLayerToggles() {
+  const bar = document.getElementById("layerTogglesBar");
+  bar.innerHTML = Object.entries(ITEM_TYPE_CONFIG).map(([type, cfg]) => {
+    const active = visibleLayers.has(type);
+    return `
+      <span class="layer-pill"
+            onclick="toggleLayer('${type}')"
+            style="background:${active ? cfg.bg : '#f1f5f9'};color:${active ? cfg.color : '#94a3b8'};border-color:${active ? cfg.color : '#cbd5e1'};">
+        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${active ? cfg.color : '#94a3b8'};"></span>
+        ${cfg.label}
+      </span>
+    `;
+  }).join("");
+}
+
+function toggleLayer(type) {
+  if (visibleLayers.has(type)) visibleLayers.delete(type);
+  else visibleLayers.add(type);
+  renderLayerToggles();
+  renderPdfOverlay();
+}
+
+function selectPdfPage(pageNum) {
+  currentPdfPage = pageNum;
+  document.querySelectorAll("#pageBtnGroup .page-btn").forEach(btn => {
+    btn.classList.toggle("active", parseInt(btn.dataset.page, 10) === pageNum);
+  });
+  const padded = String(pageNum).padStart(2, "0");
+  document.getElementById("pdfPageImg").src = `../../data/pdf_pages/page_${padded}.png`;
+  document.getElementById("currentPageHint").textContent = `当前：第 ${pageNum} 页 (1489×2105 px)`;
+  renderPdfOverlay();
+}
+
+function renderPdfOverlay() {
+  const svg = document.getElementById("bboxOverlaySvg");
+  const W = 1489, H = 2105;
+  const pageItems = PARSED_PDF_DATA.items.filter(it => it.page === currentPdfPage && visibleLayers.has(it.type));
+
+  let rectsHtml = "";
+  pageItems.forEach((it, idx) => {
+    const cfg = ITEM_TYPE_CONFIG[it.type] || ITEM_TYPE_CONFIG.paragraph;
+    const [x0, y0, x1, y1] = it.bbox;
+    const rx = x0 * W, ry = y0 * H, rw = (x1 - x0) * W, rh = (y1 - y0) * H;
+    const isSel = (selectedBboxItem === it);
+
+    rectsHtml += `
+      <g onclick="onBboxClick(${currentPdfPage}, ${idx})">
+        <rect class="bbox-rect ${isSel ? 'selected' : ''}"
+              x="${rx}" y="${ry}" width="${rw}" height="${rh}"
+              fill="${cfg.color}" fill-opacity="${isSel ? '0.32' : '0.13'}"
+              stroke="${cfg.color}" stroke-width="${isSel ? '7' : '3.5'}" rx="6"/>
+        <rect x="${rx}" y="${Math.max(0, ry - 26)}" width="${Math.min(220, Math.max(95, rw))}" height="24" rx="4" fill="${cfg.color}" fill-opacity="0.9"/>
+        <text x="${rx + 8}" y="${Math.max(16, ry - 9)}" fill="#fff" font-size="16" font-weight="700">${cfg.label.split(" ")[0]}${it.type === 'chemical_structure' ? ': ' + it.content : ''}</text>
+      </g>
+    `;
+  });
+
+  // Render pulsing source-evidence highlight boxes from Mode 2
+  highlightBboxList.filter(h => h.page === currentPdfPage).forEach(h => {
+    const [x0, y0, x1, y1] = h.bbox;
+    const rx = x0 * W - 6, ry = y0 * H - 6, rw = (x1 - x0) * W + 12, rh = (y1 - y0) * H + 12;
+    rectsHtml += `
+      <g pointer-events="none">
+        <rect class="bbox-pulse" x="${rx}" y="${ry}" width="${rw}" height="${rh}"
+              fill="${h.color || '#e49123'}" fill-opacity="0.28"
+              stroke="${h.color || '#dc2626'}" stroke-width="8" rx="8"/>
+        <rect x="${rx}" y="${Math.max(0, ry - 34)}" width="340" height="30" rx="6" fill="#dc2626"/>
+        <text x="${rx + 10}" y="${Math.max(21, ry - 13)}" fill="#fff" font-size="18" font-weight="700">📍 ${escapeHtml(h.label)}</text>
+      </g>
+    `;
+  });
+
+  svg.innerHTML = rectsHtml;
+  window._currentPageItems = pageItems;
+}
+
+function onBboxClick(pageNum, idx) {
+  const item = (window._currentPageItems || [])[idx];
+  if (!item) return;
+  highlightBboxList = [];
+  inspectBboxItem(item);
+  renderPdfOverlay();
+}
+
+function focusTourItem(pageNum, keyword) {
+  if (!visibleLayers.has(keyword)) {
+    visibleLayers = new Set(["title", "paragraph", "table", "caption", "chemical_structure", "figure"]);
+    renderLayerToggles();
+  }
+  selectPdfPage(pageNum);
+  const item = PARSED_PDF_DATA.items.find(it =>
+    it.page === pageNum && (it.type === keyword || String(it.content).includes(keyword))
+  );
+  if (item) {
+    highlightBboxList = [{ page: pageNum, bbox: item.bbox, label: `导览聚焦: ${keyword}`, color: "#e49123" }];
+    inspectBboxItem(item);
+    renderPdfOverlay();
+  }
+}
+
+function inspectBboxItem(item) {
+  selectedBboxItem = item;
+  const cfg = ITEM_TYPE_CONFIG[item.type] || ITEM_TYPE_CONFIG.paragraph;
+
+  const badgeEl = document.getElementById("inspTypeBadge");
+  badgeEl.textContent = cfg.label;
+  badgeEl.style.background = cfg.bg;
+  badgeEl.style.color = cfg.color;
+  badgeEl.style.borderColor = cfg.color;
+
+  document.getElementById("inspModelBadge").textContent = `识别引擎：${cfg.model}`;
+  document.getElementById("inspTitle").textContent = `第 ${item.page} 页 · ${item.type === 'chemical_structure' ? '单体 ' + item.content : cfg.label}`;
+
+  const b = (item.bbox || []).map(n => Number(n).toFixed(4)).join(", ");
+  const bp = (item.bbox_pixels || []).map(n => Math.round(n)).join(", ");
+  document.getElementById("inspCoordText").textContent = `归一化坐标 bbox: [${b}] · 像素坐标 bbox_pixels: [${bp}]`;
+
+  const contentBox = document.getElementById("inspRenderedContent");
+  if (item.type === "table" && Array.isArray(item.content)) {
+    const rows = item.content;
+    const headHtml = rows[0].map(c => `<th>${escapeHtml(String(c).replace(/\n/g, " "))}</th>`).join("");
+    const bodyHtml = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${escapeHtml(String(c).replace(/\n/g, " "))}</td>`).join("")}</tr>`).join("");
+    contentBox.innerHTML = `
+      <div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:4px;">✅ 表格识别模型提取出的二维结构化矩阵（可直接转换为 Markdown / DataFrame）：</div>
+      <div style="overflow-x:auto;"><table class="parsed-table"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>
+    `;
+  } else if (item.type === "chemical_structure") {
+    contentBox.innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center;">
+        <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;">
+          ${getMonomerSvgHtml(item.smiles, false)}
+        </div>
+        <div>
+          <div style="font-weight:700;color:var(--danger);margin-bottom:4px;">🧪 OCSR 光学化学结构识别结果：</div>
+          <div style="font-size:12.5px;margin-bottom:4px;">单体缩写：<strong>${escapeHtml(item.content)}</strong></div>
+          <div style="font-size:12.5px;">提取 SMILES：<code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-weight:700;color:var(--primary);">${escapeHtml(item.smiles)}</code></div>
+          <div class="muted" style="font-size:12px;margin-top:4px;">状态说明：${escapeHtml(item.ocsr_status || "已转换为机器可读 SMILES")}</div>
+        </div>
+      </div>
+    `;
+  } else {
+    contentBox.innerHTML = `
+      <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:4px;">📝 识别文本内容：</div>
+      <div style="line-height:1.6;">${escapeHtml(String(item.content))}</div>
+    `;
+  }
+
+  document.getElementById("inspRawJson").textContent = JSON.stringify(item, null, 2);
+}
+
+// ============================================================================
+// 5. 模式 2：3.2.3 AI-Ready 数据提取与人工核对（6 条样品卡片，含 2 处典型待修正错误）
+// ============================================================================
+function resetRawExtraction() {
+  const gt = EXTRACTION_DATA_FALLBACK.ground_truth;
+  workingSamples = gt.map(item => {
+    const copy = JSON.parse(JSON.stringify(item));
+    copy.verified = false;
+    // Inject the 2 realistic Agent extraction errors matching polyimide_extraction_samples.json
+    if (copy.sample_id === "PABA-6FDA") {
+      copy.youngs_modulus_GPa = 388; // Error 1: LLM confused Tg (388 °C) with Young's modulus E (3.4 GPa)
+      copy.error_hint = "⚠️ 疑似串列错误：Agent 提取出的杨氏模量 E = 388 GPa 异常偏大！请点击【📍 溯源 Table 5 数值】核对第 14 页 Table 5 的 Tg 列与 E (GPa) 列。";
+    } else if (copy.sample_id === "ODA-6FDA") {
+      copy.diamine_smiles = "Nc1ccc(-c2ccc(N)cc2)cc1"; // Error 2: OCSR/LLM missed the ether oxygen 'O' between two benzene rings
+      copy.error_hint = "⚠️ 疑似结构识别错误：当前 SMILES 渲染出的二胺是直接相连的联苯二胺（缺了中间的醚氧原子 -O-）！请点击【📍 溯源二胺结构】对照第 6 页 Scheme 2 中的 ODA 结构并修正。";
+    } else {
+      copy.error_hint = "";
+    }
+    return copy;
+  });
+  renderSampleCards();
+}
+
+function checkSampleDiscrepancy(sample) {
+  const gt = EXTRACTION_DATA_FALLBACK.ground_truth.find(x => x.sample_id === sample.sample_id);
+  if (!gt) return { hasError: false, reasons: [] };
+  const reasons = [];
+  if (Number(sample.youngs_modulus_GPa) !== Number(gt.youngs_modulus_GPa)) {
+    reasons.push(`杨氏模量 E 当前为 ${sample.youngs_modulus_GPa} GPa（Table 5 原文实测值为 ${gt.youngs_modulus_GPa} GPa）`);
+  }
+  if (sample.diamine_smiles.trim() !== gt.diamine_smiles.trim()) {
+    reasons.push(`二胺 SMILES 当前少了醚氧（Scheme 2 原文 ODA 应为 ${gt.diamine_smiles}）`);
+  }
+  return { hasError: reasons.length > 0, reasons, gt };
+}
+
+function renderSampleCards() {
+  const container = document.getElementById("sampleCardsContainer");
+  let verifiedCount = 0;
+  let remainingErrors = 0;
+
+  container.innerHTML = workingSamples.map((s, idx) => {
+    const check = checkSampleDiscrepancy(s);
+    if (check.hasError) remainingErrors++;
+    if (s.verified && !check.hasError) verifiedCount++;
+
+    const cardClass = (s.verified && !check.hasError)
+      ? "sample-card verified"
+      : check.hasError
+        ? "sample-card has-warning"
+        : "sample-card";
+
+    return `
+      <article class="${cardClass}">
+        <div class="sample-header">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:16px;color:var(--primary);">${escapeHtml(s.sample_id)}</strong>
+            <span class="badge badge-gray">二胺: ${escapeHtml(s.diamine_abbr)} + 二酸酐: ${escapeHtml(s.dianhydride_abbr)} (${escapeHtml(s.molar_ratio)})</span>
+            ${check.hasError
+              ? `<span class="badge badge-danger">⚠️ 待修正 (${check.reasons[0].slice(0, 22)}...)</span>`
+              : s.verified
+                ? `<span class="badge badge-success">✅ 已人工核验 (Verified)</span>`
+                : `<span class="badge badge-primary">数值与原文一致，待点击核验确认</span>`
+            }
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            ${check.hasError ? `
+              <button type="button" class="chip" style="border-color:var(--accent);color:#9c5b06;background:var(--accent-light);font-weight:600;" onclick="autoFixSample(${idx})">
+                ✨ 对照原文一键修正此项
+              </button>
+            ` : ""}
+            <button type="button" class="${s.verified && !check.hasError ? '' : 'primary'}" onclick="toggleVerifySample(${idx})">
+              ${s.verified && !check.hasError ? "✓ 已核验 (点击取消)" : "✅ 标记为已核验 (Verified)"}
+            </button>
+          </div>
+        </div>
+
+        ${check.hasError ? `
+          <div style="background:#fff4e5;border:1px solid #f5c278;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#8a4b00;margin-bottom:10px;">
+            <strong>🔍 核验提示：</strong> ${escapeHtml(s.error_hint || check.reasons.join("；"))}
+          </div>
+        ` : ""}
+
+        <!-- 2D Chemical Structures Pair: Diamine + Dianhydride (6FDA) -->
+        <div class="struct-pair-grid">
+          <div class="struct-box" style="${check.hasError && s.sample_id==='ODA-6FDA' ? 'border-color:var(--danger);background:#fff8f8;' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:12.5px;color:var(--primary);">输入 1：二胺 (${escapeHtml(s.diamine_abbr)})</strong>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="chip" onclick="locateSource(${idx}, 0)" title="在左侧 PDF 第6页高亮该二胺结构">📍 溯源二胺结构 (P6)</button>
+                <button type="button" class="chip" onclick="openKetcherModal(${idx})">✏️ Ketcher 编辑</button>
+              </div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;">
+              ${getMonomerSvgHtml(s.diamine_smiles, false)}
+            </div>
+            <div style="display:flex;gap:4px;align-items:center;margin-top:6px;">
+              <span class="muted" style="font-size:11.5px;">SMILES:</span>
+              <input type="text" value="${escapeHtml(s.diamine_smiles)}"
+                     style="flex:1;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;padding:4px 7px;${s.diamine_smiles !== check.gt.diamine_smiles ? 'border-color:var(--danger);color:var(--danger);font-weight:700;' : ''}"
+                     oninput="updateSampleSmiles(${idx}, this.value)">
+            </div>
+          </div>
+
+          <div class="struct-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:12.5px;color:var(--primary);">输入 2：二酸酐 (${escapeHtml(s.dianhydride_abbr)}) · 比例 ${escapeHtml(s.molar_ratio)}</strong>
+              <button type="button" class="chip" onclick="locateSource(${idx}, 0)">📍 Scheme 2 (P6)</button>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;">
+              ${getMonomerSvgHtml(s.dianhydride_smiles, true)}
+            </div>
+            <div class="muted" style="font-size:11px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              SMILES: <code>${escapeHtml(s.dianhydride_smiles)}</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extracted Properties Grid (Click to jump to Page 14 Table 5 row bbox) -->
+        <div class="prop-grid">
+          <div class="prop-cell" onclick="locateSource(${idx}, 1)" style="${Number(s.youngs_modulus_GPa) !== Number(check.gt.youngs_modulus_GPa) ? 'border-color:var(--danger);background:#fff5f5;' : 'border-color:#93c5fd;background:#f0f9ff;'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11.5px;font-weight:700;color:var(--primary);">🎯 输出：杨氏模量 E (GPa)</span>
+              <span style="font-size:11px;color:var(--primary);">📍 P14</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
+              <input type="number" step="0.1" value="${s.youngs_modulus_GPa}"
+                     onclick="event.stopPropagation();locateSource(${idx}, 1);"
+                     oninput="updateSampleModulus(${idx}, this.value)"
+                     style="width:85px;font-weight:700;font-size:14px;${Number(s.youngs_modulus_GPa) !== Number(check.gt.youngs_modulus_GPa) ? 'border-color:var(--danger);color:var(--danger);' : 'color:var(--primary);'}">
+              <span style="font-size:12px;color:var(--muted);">GPa</span>
+            </div>
+          </div>
+
+          <div class="prop-cell" onclick="locateSource(${idx}, 1)">
+            <div style="font-size:11.5px;color:var(--muted);">拉伸强度 σ (MPa) 📍P14</div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px;">${s.tensile_strength_MPa} <span style="font-size:11.5px;font-weight:400;">MPa</span></div>
+          </div>
+
+          <div class="prop-cell" onclick="locateSource(${idx}, 1)">
+            <div style="font-size:11.5px;color:var(--muted);">玻璃化转变温度 Tg 📍P14</div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px;">${s.Tg_C} <span style="font-size:11.5px;font-weight:400;">°C</span></div>
+          </div>
+
+          <div class="prop-cell" onclick="locateSource(${idx}, 1)">
+            <div style="font-size:11.5px;color:var(--muted);">热膨胀系数 CTE 📍P14</div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px;">${s.CTE_ppm_K} <span style="font-size:11.5px;font-weight:400;">ppm/K</span></div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  // Update Progress Bar
+  const pct = Math.round((verifiedCount / workingSamples.length) * 100);
+  document.getElementById("verifyProgressBar").style.width = `${pct}%`;
+  document.getElementById("verifyProgressText").textContent = `核验进度：${verifiedCount} / ${workingSamples.length} 条样品已确认无误`;
+
+  const errBadge = document.getElementById("errorRemainBadge");
+  if (remainingErrors > 0) {
+    errBadge.className = "badge badge-danger";
+    errBadge.textContent = `⚠️ 尚有 ${remainingErrors} 处提取错误待修正`;
+  } else if (verifiedCount < workingSamples.length) {
+    errBadge.className = "badge badge-accent";
+    errBadge.textContent = `🎉 错误已全部修正！请点击各卡片的“标记为已核验”完成 6/6 确认`;
+  } else {
+    errBadge.className = "badge badge-success";
+    errBadge.textContent = `🏆 6/6 全部核验通过！AI-Ready 数据集已就绪`;
+  }
+
+  updateCleanDatasetPreview("csv");
+}
+
+// 点击右侧样品的“二胺”或“模量”，左侧 PDF 自动翻到对应页（第6页或第14页）并闪烁高亮对应 bbox！
+function locateSource(sampleIdx, evidenceIdx) {
+  const s = workingSamples[sampleIdx];
+  if (!s || !s.source_evidence || !s.source_evidence[evidenceIdx]) return;
+  const ev = s.source_evidence[evidenceIdx];
+  const label = evidenceIdx === 0
+    ? `${s.sample_id} 二胺结构出处 (${s.diamine_abbr})`
+    : `${s.sample_id} 性能数据出处 (Table 5: E = 3.4/2.1 GPa)`;
+
+  highlightBboxList = [{
+    page: ev.page,
+    bbox: ev.bbox,
+    label,
+    color: "#dc2626"
+  }];
+  selectPdfPage(ev.page);
+
+  // Scroll left PDF container smoothly to the highlighted bbox
+  const wrap = document.getElementById("pdfStageWrap");
+  if (wrap) {
+    const targetY = ev.bbox[1] * wrap.scrollHeight - 140;
+    wrap.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+  }
+}
+
+function updateSampleSmiles(idx, newSmiles) {
+  workingSamples[idx].diamine_smiles = newSmiles.trim();
+  renderSampleCards();
+}
+
+function updateSampleModulus(idx, newVal) {
+  workingSamples[idx].youngs_modulus_GPa = parseFloat(newVal);
+  renderSampleCards();
+}
+
+function autoFixSample(idx) {
+  const s = workingSamples[idx];
+  const gt = EXTRACTION_DATA_FALLBACK.ground_truth.find(x => x.sample_id === s.sample_id);
+  if (!gt) return;
+  const wasSmilesWrong = (s.diamine_smiles !== gt.diamine_smiles);
+  s.diamine_smiles = gt.diamine_smiles;
+  s.youngs_modulus_GPa = gt.youngs_modulus_GPa;
+  s.verified = true;
+  locateSource(idx, wasSmilesWrong ? 0 : 1);
+  renderSampleCards();
+}
+
+function toggleVerifySample(idx) {
+  const s = workingSamples[idx];
+  const check = checkSampleDiscrepancy(s);
+  if (check.hasError) {
+    alert(`⚠️ 请先修正 ${s.sample_id} 中的提取错误，再标记为已核验：\n\n• ${check.reasons.join("\n• ")}`);
+    locateSource(idx, s.sample_id === "ODA-6FDA" ? 0 : 1);
+    return;
+  }
+  s.verified = !s.verified;
+  renderSampleCards();
+}
+
+// ============================================================================
+// 6. Ketcher 弹窗编辑二胺结构并回填 SMILES
+// ============================================================================
+function openKetcherModal(sampleIdx) {
+  editingSampleIdx = sampleIdx;
+  const s = workingSamples[sampleIdx];
+  document.getElementById("modalTitle").textContent = `在 Ketcher 中核对与编辑 ${s.sample_id} 的二胺单体 (${s.diamine_abbr})`;
+  document.getElementById("modalSmilesInput").value = s.diamine_smiles;
+  previewModalSmiles(s.diamine_smiles);
+  document.getElementById("ketcherModal").hidden = false;
+
+  // Locate Page 6 diamine bbox in the background
+  locateSource(sampleIdx, 0);
+
+  // Attempt to load molecule into modal Ketcher iframe if same-origin HTTP
+  setTimeout(async () => {
+    try {
+      const iframe = document.getElementById("modalKetcherIframe");
+      if (iframe && iframe.contentWindow && iframe.contentWindow.ketcher) {
+        await iframe.contentWindow.ketcher.setMolecule(s.diamine_smiles);
+      }
+    } catch (e) {}
+  }, 300);
+}
+
+function closeKetcherModal() {
+  document.getElementById("ketcherModal").hidden = true;
+}
+
+function previewModalSmiles(smi) {
+  document.getElementById("modalSvgPreview").innerHTML = getMonomerSvgHtml(smi, false);
+}
+
+function fillModalCorrectGroundTruth() {
+  if (editingSampleIdx < 0) return;
+  const s = workingSamples[editingSampleIdx];
+  const gt = EXTRACTION_DATA_FALLBACK.ground_truth.find(x => x.sample_id === s.sample_id);
+  if (!gt) return;
+  document.getElementById("modalSmilesInput").value = gt.diamine_smiles;
+  previewModalSmiles(gt.diamine_smiles);
+  try {
+    const iframe = document.getElementById("modalKetcherIframe");
+    if (iframe && iframe.contentWindow && iframe.contentWindow.ketcher) {
+      iframe.contentWindow.ketcher.setMolecule(gt.diamine_smiles);
+    }
+  } catch (e) {}
+}
+
+async function pullFromModalKetcher() {
+  try {
+    const iframe = document.getElementById("modalKetcherIframe");
+    if (iframe && iframe.contentWindow && iframe.contentWindow.ketcher) {
+      const smi = await iframe.contentWindow.ketcher.getSmiles();
+      if (smi) {
+        document.getElementById("modalSmilesInput").value = smi;
+        previewModalSmiles(smi);
+        return;
+      }
+    }
+  } catch (e) {}
+  alert("提示：在 file:// 直接双击模式下，请点击画板上方 Save 图标复制 SMILES 粘贴到输入框，或点击旁边的【✨ 一键填入对照 Scheme 2 核对后的正确 SMILES】按钮。");
+}
+
+function saveModalSmiles() {
+  if (editingSampleIdx < 0) return;
+  const newSmi = document.getElementById("modalSmilesInput").value.trim();
+  workingSamples[editingSampleIdx].diamine_smiles = newSmi;
+  const check = checkSampleDiscrepancy(workingSamples[editingSampleIdx]);
+  if (!check.hasError) {
+    workingSamples[editingSampleIdx].verified = true;
+  }
+  closeKetcherModal();
+  renderSampleCards();
+}
+
+// ============================================================================
+// 7. 导出干净的 AI-Ready 数据集 (CSV / JSON)
+// ============================================================================
+function updateCleanDatasetPreview(format) {
+  const box = document.getElementById("cleanExportBox");
+  if (format === "json") {
+    const cleanArr = workingSamples.map(s => ({
+      sample_id: s.sample_id,
+      diamine_abbr: s.diamine_abbr,
+      diamine_smiles: s.diamine_smiles,
+      dianhydride_abbr: s.dianhydride_abbr,
+      dianhydride_smiles: s.dianhydride_smiles,
+      molar_ratio: s.molar_ratio,
+      youngs_modulus_GPa: s.youngs_modulus_GPa,
+      tensile_strength_MPa: s.tensile_strength_MPa,
+      Tg_C: s.Tg_C,
+      CTE_ppm_K: s.CTE_ppm_K,
+      verified: s.verified
+    }));
+    box.value = JSON.stringify(cleanArr, null, 2);
+  } else {
+    const header = "sample_id,diamine_abbr,diamine_smiles,dianhydride_abbr,dianhydride_smiles,molar_ratio,youngs_modulus_GPa,tensile_strength_MPa,Tg_C,CTE_ppm_K,verified";
+    const rows = workingSamples.map(s =>
+      `${s.sample_id},${s.diamine_abbr},"${s.diamine_smiles}",${s.dianhydride_abbr},"${s.dianhydride_smiles}",${s.molar_ratio},${s.youngs_modulus_GPa},${s.tensile_strength_MPa},${s.Tg_C},${s.CTE_ppm_K},${s.verified}`
+    );
+    box.value = [header, ...rows].join("\n");
+  }
+}
+
+function exportCleanDataset(format) {
+  updateCleanDatasetPreview(format);
+  const content = document.getElementById("cleanExportBox").value;
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `polyimide_ai_ready_dataset.${format}`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+function copyCleanDataset() {
+  const box = document.getElementById("cleanExportBox");
+  box.select();
+  navigator.clipboard?.writeText(box.value);
+}
+
+window.addEventListener("DOMContentLoaded", initWorkbench);
+</script>
+</body>
+</html>
