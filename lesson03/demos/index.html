@@ -642,7 +642,7 @@
     </button>
     <button type="button" class="step-tab" data-step="4" onclick="goToStep(4)">
       <div class="step-num"><span>Step 4 · 3.2.2 节</span><span class="step-check" id="chk-step-4">4</span></div>
-      <div class="step-name">PDF 解析黑盒拆解</div>
+      <div class="step-name">PDF 解析流程</div>
     </button>
     <button type="button" class="step-tab" data-step="5" onclick="goToStep(5)">
       <div class="step-num"><span>Step 5 · 3.2.3 节</span><span class="step-check" id="chk-step-5">5</span></div>
@@ -663,10 +663,10 @@
       <div class="grid-2" style="align-items:center;margin-top:14px;">
         <div>
           <p style="font-size:18px;font-weight:700;color:var(--primary);margin-top:0;">
-            “如果一件事情你自己都不清楚怎么做，千万不要直接甩给 Agent；一定要先亲手走通一遍，搞懂背后的输入输出，再去指挥 Agent 批量完成。”
+            先手动完成一条样例，明确输入、操作步骤和输出，再让 Agent 批量处理并核对结果。
           </p>
           <p class="muted">
-            在这门课里，比起死记硬背某个软件按钮或某行代码，更重要的是建立<strong>“领域专家 + AI 指挥官 + 严格质检员”</strong>的科研工作流。今天我们以<strong>聚酰亚胺（Polyimide, PI）高分子薄膜</strong>为例，从零走完<strong>“找文献 → 定数据结构 → 转分子 SMILES → 解析 PDF → 核对出干净数据集”</strong>的全流程！
+            本课以<strong>聚酰亚胺（Polyimide, PI）薄膜</strong>为例，练习使用 Agent 完成<strong>文献检索、数据字段定义、分子结构表示、PDF 解析和数据核对</strong>。
           </p>
           <div style="background:var(--primary-light);border-left:5px solid var(--primary);padding:12px 16px;border-radius:10px;font-size:15px;">
             <strong>🎯 本节课的贯穿主线任务：</strong><br>
@@ -691,9 +691,9 @@
           <div class="muted" style="font-size:14px;">先不靠 AI，亲手在论文里找一条数据、手写一个简单分子的 SMILES，搞清楚到底有哪些坑。</div>
         </div>
         <div class="loop-step-card">
-          <span class="num">第 2 步 · 拆开黑盒</span>
+          <span class="num">第 2 步 · 了解原理</span>
           <div style="font-weight:700;font-size:16px;margin-bottom:4px;">看清工具底层原理</div>
-          <div class="muted" style="font-size:14px;">没有黑魔法！看懂 Crossref API、SMILES 语法规则，以及 PDF 解析里的版面框（bbox）与 OCSR。</div>
+          <div class="muted" style="font-size:14px;">了解 Crossref API、SMILES 语法规则，以及 PDF 解析里的版面框（bbox）与 OCSR。</div>
         </div>
         <div class="loop-step-card">
           <span class="num">第 3 步 · 指挥 Agent</span>
@@ -703,7 +703,7 @@
         <div class="loop-step-card">
           <span class="num">第 4 步 · 严格质检</span>
           <div style="font-weight:700;font-size:16px;margin-bottom:4px;">Human-in-the-loop 核对</div>
-          <div class="muted" style="font-size:14px;">Agent 一定会犯错！利用前端工作台的 bbox 原文高亮与 Ketcher 画板，一分钟揪出错误并修正。</div>
+          <div class="muted" style="font-size:14px;">利用工作台的 bbox 原文高亮与 Ketcher 画板，检查并修正数值和结构错误。</div>
         </div>
       </div>
     </div>
@@ -719,7 +719,7 @@
         <span class="badge badge-primary">从向 Agent 拿检索词、Web of Science 导出元信息到 API 滚雪球</span>
       </h2>
       <p class="muted" style="margin-top:0;margin-bottom:14px;">
-        面对一个全新的材料性能数据集构建任务，千万不要一上来就盲目下载几百篇 PDF。完整的 <strong>3.1 文献获取与扩展标准流程</strong> 如下：
+        构建材料性能数据集时，可按以下流程获取文献。 <strong>3.1 文献获取与扩展标准流程</strong> 如下：
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;">
         <div class="loop-step-card">
@@ -735,7 +735,7 @@
         <div class="loop-step-card">
           <span class="num">第 ③ 步 · 元信息初筛</span>
           <div style="font-weight:700;font-size:15px;margin-bottom:4px;">LLM 语义 vs 正则匹配</div>
-          <div class="muted" style="font-size:13.5px;">摘要过模型让 Agent 语义分析（精准，但<strong>烧 Token</strong>） vs 关键词正则匹配（免费极快，但<strong>可能不够精确</strong>）。</div>
+          <div class="muted" style="font-size:13.5px;">摘要过模型让 Agent 语义分析（精准，但<strong>消耗 Token</strong>） vs 关键词正则匹配（免费极快，但<strong>可能不够精确</strong>）。</div>
         </div>
         <div class="loop-step-card">
           <span class="num">第 ④ 步 · 获取部分 PDF 精筛</span>
@@ -750,7 +750,7 @@
         <div class="loop-step-card">
           <span class="num">第 ⑥ 步 · 汇总 DOI 并下载全文</span>
           <div style="font-weight:700;font-size:15px;margin-bottom:4px;">拿到 DOI 清单获取 PDF</div>
-          <div class="muted" style="font-size:13.5px;">最终得到候选文献元信息列表（最重要的是 <strong>DOI</strong>）。图书馆不提供给 Agent 爬全文的接口，需手动下载、OA 下载或神秘网站下载（延伸：<a href="https://github.com/hitfyd/ShowJCR" target="_blank" rel="noopener">ShowJCR</a> 查分区）。</div>
+          <div class="muted" style="font-size:13.5px;">最终得到候选文献元信息列表（最重要的是 <strong>DOI</strong>）。图书馆不提供给 Agent 爬全文的接口，需手动下载、OA 下载或学术共享渠道下载（延伸：<a href="https://github.com/hitfyd/ShowJCR" target="_blank" rel="noopener">ShowJCR</a> 查分区）。</div>
         </div>
       </div>
     </div>
@@ -791,8 +791,8 @@
           <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:12px;padding:14px 16px;">
             <strong style="color:var(--primary);font-size:16px;">⚖️ 讲义强调的两种元信息筛选方式权衡：</strong>
             <ul style="margin:8px 0 0;padding-left:18px;font-size:14.5px;">
-              <li><strong>（1）语言模型（LLM/Agent）语义分析：</strong> 把导出的摘要过一遍大模型，让 Agent 分析。能精准读懂 `E: 2.1–3.4 GPa` 就是模量并剔除碳化电极干扰项，但篇数多时<strong>烧 Token</strong>。</li>
-              <li><strong>（2）关键词正则匹配：</strong> 0 Token 成本、毫秒级跑完；但“死认字眼”，<strong>可能不那么精确</strong>（易漏检同义表述或误报干扰项）。</li>
+              <li><strong>（1）语言模型（LLM/Agent）语义分析：</strong> 把导出的摘要过一遍大模型，让 Agent 分析。能精准读懂 `E: 2.1–3.4 GPa` 就是模量并剔除碳化电极干扰项，但篇数多时<strong>消耗 Token</strong>。</li>
+              <li><strong>（2）关键词正则匹配：</strong> 不消耗 Token，按固定规则匹配文字，<strong>可能漏检同义表达或误检无关论文</strong>。</li>
               <li><strong>🔥 推荐实战策略：</strong> 先在 WoS 用宽泛检索式导出元信息 → 用宽泛正则免费粗筛 → 再让 <strong>Agent 语义精筛</strong>！</li>
             </ul>
           </div>
@@ -807,7 +807,7 @@
         <span class="muted" style="font-size:13px;">也可以现场问问你的 Agent 有哪些学术 API 可用</span>
       </div>
       <div class="qa-question">
-        当我们从导出的元信息里初筛出一批候选文献后，为了防止“摘要看着像、正文其实没数据”导致滚雪球跑偏，在扩展前应该先做什么<strong>精细筛选</strong>？接着怎样顺藤摸瓜获取参考文献元信息并循环这个过程？最终怎么下载全文？
+        根据元信息初筛后，如何通过<strong>精细筛选</strong>确认正文中包含目标数据？如何利用参考文献扩展检索范围，并下载全文？
       </div>
       <div class="qa-prompt-tip">
         💬 <strong>你可以这样问 Agent：</strong>“我已经通过摘要初筛并下载阅读了少数几篇 PDF 全文，精细筛选确认了 `10.3390/polym17111505` 和一篇综述确实包含我们需要的聚酰亚胺结构与模量数据。如何通过 Crossref 或 OpenAlex 的 API 获取它们参考文献列表（References）的元信息和 DOI？”
@@ -836,7 +836,7 @@
           <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:10px;padding:14px;">
             <strong style="color:var(--primary);">③ 核心是 DOI 与全文下载途径</strong>
             <p class="muted" style="font-size:14px;margin:6px 0 0;">
-              最终得到候选文献的元信息列表，其中最重要的是 <strong>DOI</strong>。怎么下载文献？<strong>学校图书馆不提供可以给 Agent 用的自动化方式</strong>，通常通过<strong>手动下载</strong>、Open Access 直链，或者<strong>神秘网站</strong>下载。到此就获取完文献了！
+              最终得到候选文献的元信息列表，其中最重要的是 <strong>DOI</strong>。怎么下载文献？<strong>学校图书馆不提供可以给 Agent 用的自动化方式</strong>，通常通过<strong>手动下载</strong>、Open Access 直链，或者<strong>学术共享渠道</strong>下载。
             </p>
           </div>
         </div>
@@ -872,7 +872,7 @@
         </li>
         <li>
           <input type="checkbox" id="task-1-2" onchange="saveTaskCheck('task-1-2', this.checked)">
-          <label for="task-1-2"><strong>动作 2（对比 LLM 语义筛选 vs 正则匹配）：</strong>切换到<strong>【方式 2：Agent 语义筛选（烧 Token 但精准）】</strong>与<strong>【推荐实战：宽进严出两阶段】</strong>，对比查全率（Recall）和 Token 消耗。</label>
+          <label for="task-1-2"><strong>动作 2（对比 LLM 语义筛选 vs 正则匹配）：</strong>切换到<strong>【方式 2：Agent 语义筛选（消耗 Token 但精准）】</strong>与<strong>【推荐实战：宽进严出两阶段】</strong>，对比查全率（Recall）和 Token 消耗。</label>
         </li>
         <li>
           <input type="checkbox" id="task-1-3" onchange="saveTaskCheck('task-1-3', this.checked)">
@@ -902,7 +902,7 @@
         <span class="badge badge-primary">明确机器学习的输入 X 与输出 Y</span>
       </h2>
       <p class="muted" style="margin-top:0;">
-        文献下载好了，在让 Agent 帮我们从 PDF 里挖数据之前，我们自己必须先想清楚：<strong>我们要提取一条长成什么样的数据？</strong>
+        下载文献后，需要先确定：<strong>每条数据应包含哪些字段？</strong>
       </p>
       <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:12px;padding:14px 18px;font-size:15px;">
         <strong>💡 材料小百科：什么是聚酰亚胺（Polyimide, PI）？</strong><br>
@@ -989,7 +989,7 @@
       <div class="qa-answer">
         <p style="margin:0;font-size:16px;">
           ❌ <strong>完全看不懂！</strong> <code>PABA</code> 或 <code>ODA</code> 只是作者为了排版方便起的“外号”（不同论文甚至会给不同分子起同一个缩写，或者遇到新合成的单体模型从来没见过这个缩写）。<br>
-          要让模型真正学会<strong>“为什么含酰胺键的二胺模量高、含醚键的二胺模量低”</strong>，我们必须用一种<strong>机器可读、能精确表达每一个原子和化学键连接关系</strong>的方式来表示分子结构——请进入下一节 <strong>3.2.1 分子结构的机器表示</strong>！
+          模型需要从结构特征中学习性能差异。下一节 <strong>3.2.1 分子结构的机器表示</strong>介绍如何记录原子与化学键连接关系。
         </p>
       </div>
     </div>
@@ -1015,7 +1015,7 @@
         <span class="badge badge-accent">🎤 课堂提问 1 · 分子结构的本质是什么？</span>
       </div>
       <div class="qa-question">
-        论文里画着漂亮的化学结构图片，为什么图像不是分子结构的本质？当我们说“一个分子的化学结构”时，我们指的到底是什么？
+        同一个分子可以采用不同的绘图风格。描述它的化学结构需要哪些信息？
       </div>
       <button type="button" class="reveal-btn" onclick="toggleAnswer(this)">
         <span>💡 点击揭示：分子结构的本质 + PDB 3D坐标 vs SMILES 对比</span>
@@ -1023,7 +1023,7 @@
       <div class="qa-answer">
         <div class="grid-3">
           <div style="background:#fff5f5;border:1px solid #f1b9b3;border-radius:10px;padding:14px;">
-            <strong style="color:var(--danger);">① 为什么像素图片不是本质？</strong>
+            <strong style="color:var(--danger);">① 绘图方式与结构信息</strong>
             <p class="muted" style="font-size:14px;margin:6px 0 0;">
               同一个分子可以横着画、斜着画、用不同键角或配色。对人眼来说是同一个分子，但对计算机来说像素矩阵完全变了！<br>
               <strong>本质是：原子数量与元素种类 + 原子之间的连接关系（化学键）</strong>（以及顺反/手性等立体构型）。
@@ -1039,7 +1039,7 @@
           <div style="background:var(--success-light);border:1px solid #b7e2cb;border-radius:10px;padding:14px;">
             <strong style="color:var(--success);">③ 线性字符串表示：SMILES（首选！）</strong>
             <p class="muted" style="font-size:14px;margin:6px 0 0;">
-              <strong>SMILES</strong>（Simplified Molecular Input Line Entry System）：省去自动补齐的氢原子，用<strong>一行简短的 ASCII 字符串</strong>无损表达分子的原子与拓扑连接关系，能直接放进表格和喂给大模型！
+              <strong>SMILES</strong>（Simplified Molecular Input Line Entry System）：省去自动补齐的氢原子，用<strong>一行简短的 ASCII 字符串</strong>无损表达分子的原子与拓扑连接关系，可存入表格并输入大模型。
             </p>
           </div>
         </div>
@@ -1138,12 +1138,12 @@
           </div>
           <div style="font-size:14.5px;">
             <p style="margin-top:0;">
-              <strong>当然不需要手写！但你必须能看懂并检验它：</strong>
+              <strong>可以借助工具生成 SMILES，再对照原图核对：</strong>
             </p>
             <ul style="padding-left:18px;line-height:1.7;">
               <li>像右图产物 <strong>DIDA</strong> 含有 6 个芳环/杂环（SMILES 为 <code>Nc1cc(N)cc(C(=O)Nc2ccc(Oc3ccc(c4[nH]c(c5ccccc5)c(c6ccccc6)n4)cc3)cc2)c1</code>）。</li>
               <li>在实战中，我们用 <strong>OCSR 工具</strong>（如 <a href="https://ocsr.dp.tech/" target="_blank" rel="noopener">DP OCSR</a>）自动把分子截图识别成 SMILES，或者在 <strong>Ketcher 分子画板</strong>中画出来自动导出 SMILES。</li>
-              <li><strong>你学 SMILES 语法的目的：</strong>当 OCSR 把中间的醚氧 <code>O</code> 漏掉、或者把氨基识别成硝基时，你能一眼看穿并在画板里改对！</li>
+              <li><strong>你学 SMILES 语法的目的：</strong>当 OCSR 把中间的醚氧 <code>O</code> 漏掉、或者把氨基识别成硝基时，你能对照原图检查，并在画板中修正。</li>
             </ul>
           </div>
         </div>
@@ -1194,12 +1194,12 @@
   </section>
 
   <!-- ==================================================================== -->
-  <!-- STEP 4: 3.2.2 PDF 解析黑盒拆解                                        -->
+  <!-- STEP 4: 3.2.2 PDF 解析流程                                        -->
   <!-- ==================================================================== -->
   <section class="chapter-slide" id="slide-4">
     <div class="card">
       <h2>
-        <span>🔍 3.2.2 先手动找一条数据，再拆开 PDF 多模态解析的“黑盒”</span>
+        <span>🔍 3.2.2 先手动找一条数据，再了解 PDF 多模态解析流程</span>
         <span class="badge badge-primary">Uni-Parser：版面识别 (bbox) + 内容识别 (OCR / 表格 / OCSR)</span>
       </h2>
       <p class="muted" style="margin-top:0;">
@@ -1263,12 +1263,12 @@
     <!-- Classroom Question 4.1 -->
     <div class="qa-card">
       <div class="qa-header">
-        <span class="badge badge-accent">🎤 课堂提问 · Agent 怎么处理 PDF？里面有什么黑魔法吗？</span>
-        <span class="muted" style="font-size:13px;">鼓励大家先问问神奇的 Agent</span>
+        <span class="badge badge-accent">🎤 课堂提问 · Agent 如何处理 PDF？</span>
+        <span class="muted" style="font-size:13px;">可先向 Agent 提问</span>
       </div>
       <div class="qa-question">
         刚才我们亲手找数据时发现：<strong>单体分子结构画在第 6 页的图（Scheme 2）里，而杨氏模量 $E$ 写在第 14 页的三线表（Table 5）里</strong>。<br>
-        如果我们只用普通 Python 库把 PDF 里的“纯文字”抠出来喂给大模型，会发生什么？像 <strong>Uni-Parser</strong> 这样的多模态 PDF 解析工具，在后台到底做了哪两件核心工作？
+        如果我们只用普通 Python 库提取 PDF 的文本并输入大模型，会发生什么？像 <strong>Uni-Parser</strong> 这样的多模态 PDF 解析工具，完成了哪两个解析步骤？
       </div>
 
       <button type="button" class="reveal-btn" onclick="toggleAnswer(this)">
@@ -1327,14 +1327,14 @@
     <!-- Classroom Question 5.1 -->
     <div class="qa-card">
       <div class="qa-header">
-        <span class="badge badge-accent">🎤 课堂提问 · 怎么确定 Agent 提取的数据是 100% 正确的？</span>
+        <span class="badge badge-accent">🎤 课堂提问 · 如何核对 Agent 提取的数据？</span>
       </div>
       <div class="qa-question">
-        Agent 唰的一下给你吐出了 6 条 JSON 数据，你能直接拿去训练机器学习模型或写进论文吗？为什么我们在让 Agent 提取数据时，一定要强制它<strong>保留原文页码和定位框（<code>bbox</code>）</strong>？
+        Agent 提取出 6 条 JSON 数据后，需要核对哪些内容？<strong>原文页码和定位框（<code>bbox</code>）</strong>如何帮助核对？
       </div>
 
       <button type="button" class="reveal-btn" onclick="toggleAnswer(this)">
-        <span>💡 点击揭示：为什么必须做带 bbox 溯源的人工质检（Human-in-the-loop）</span>
+        <span>💡 点击揭示：如何利用 bbox 对照原文核对（Human-in-the-loop）</span>
       </button>
 
       <div class="qa-answer">
@@ -1347,10 +1347,10 @@
             </ol>
           </div>
           <div style="background:var(--success-light);border:1px solid #b7e2cb;border-radius:10px;padding:14px;">
-            <strong style="color:var(--success);">✅ 保留 bbox + 前端标注工作台的威力：</strong>
+            <strong style="color:var(--success);">✅ 用 bbox 定位原文：</strong>
             <p style="font-size:14.5px;margin:8px 0 0;">
-              如果让你重新去 17 页的 PDF 里大海捞针核对 100 条数据，眼睛会看花；<br>
-              但因为提取时保留了每条数据的 <strong><code>page</code> 和 <code>bbox</code> 坐标</strong>，我们在前端工作台里<strong>点一下右侧的“二胺”或“模量”，左侧 PDF 瞬间翻到第 6 页或第 14 页并用闪烁红框圈出原文位置</strong>，配合内嵌的 <strong>Ketcher 画板</strong>，1 分钟就能核对并修好整篇论文的数据！
+              缺少来源信息时，核对每条数据都需要重新查找原文；<br>
+              提取时保留每条数据的 <strong><code>page</code> 和 <code>bbox</code> 坐标</strong>，我们在前端工作台里<strong>点一下右侧的“二胺”或“模量”，左侧 PDF 跳转到第 6 页或第 14 页并用闪烁红框圈出原文位置</strong>，配合内嵌的 <strong>Ketcher 画板</strong>，可以核对并修正提取结果。
             </p>
           </div>
         </div>
@@ -1361,8 +1361,8 @@
     <div class="practice-card">
       <div class="practice-top">
         <div>
-          <span class="badge badge-accent" style="font-size:13.5px;">🛠️ 随堂实操 4 · 终极质检员挑战（限时 5 分钟）</span>
-          <strong style="font-size:19px;margin-left:8px;">在双模式工作台中透视 PDF 解析框、揪出 2 处 Agent 提取错误并导出数据集</strong>
+          <span class="badge badge-accent" style="font-size:13.5px;">🛠️ 随堂实操 4 · 数据核对练习（限时 5 分钟）</span>
+          <strong style="font-size:19px;margin-left:8px;">在双模式工作台中透视 PDF 解析框、找出 2 处 Agent 提取错误并导出数据集</strong>
         </div>
         <div class="timer-widget">
           <span>⏱️ 倒计时</span>
@@ -1406,10 +1406,10 @@
     <!-- Finale Card: Structure-Property Relationship Summary of the 6 Polyimides -->
     <div class="qa-card" style="border-left-color:var(--success);">
       <div class="qa-header">
-        <span class="badge badge-success">🏆 课堂压轴收官 · 从核验完的 6 条数据里，我们能发现什么材料学规律？</span>
+        <span class="badge badge-success">🏆 构效关系讨论 · 从核验完的 6 条数据里，我们能发现什么材料学规律？</span>
       </div>
       <div class="qa-question">
-        现在我们已经拿到了 100% 核验准确的 6 条含氟聚酰亚胺数据（固定二酸酐为 <code>6FDA</code>，改变 6 种二胺骨架：含酰胺键的 <code>PABA/DABA</code>、含酯基的 <code>APAB/ABHQ</code>、含醚键的 <code>TPE/ODA</code>）。它们的杨氏模量 $E$ 和玻璃化转变温度 $T_g$ 呈现出怎样清晰的构效关系？
+        我们已获得经过核对的 6 条含氟聚酰亚胺数据（固定二酸酐为 <code>6FDA</code>，改变 6 种二胺骨架：含酰胺键的 <code>PABA/DABA</code>、含酯基的 <code>APAB/ABHQ</code>、含醚键的 <code>TPE/ODA</code>）。它们的杨氏模量 $E$ 和玻璃化转变温度 $T_g$ 呈现出什么构效关系？
       </div>
 
       <button type="button" class="reveal-btn" onclick="toggleAnswer(this)">
@@ -1479,7 +1479,7 @@
               <li><strong>含醚键体系（FPEIs：TPE 2.3 GPa, ODA 2.1 GPa）：</strong>柔性醚氧键 <code>-O-</code> 的内旋转位垒低、链段最柔顺，因此杨氏模量最低（2.1–2.3 GPa）。</li>
             </ul>
             <div style="background:var(--primary-light);padding:10px 14px;border-radius:8px;font-size:14px;color:var(--primary);font-weight:600;">
-              💡 看！只有把 <code>ODA</code> 漏掉的醚氧原子修好、把 <code>PABA</code> 填成 388 的模量改回 3.4，机器学习模型才能真正学到上面这条干净漂亮的化学规律！
+              修正 <code>ODA</code> 缺失的醚氧原子，并将 <code>PABA</code> 的模量从 388 改为 3.4 后，可以继续比较结构与性能的关系。
             </div>
           </div>
         </div>

@@ -1,0 +1,16 @@
+{
+  "name": "lesson03-literature-data-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --remote --port 3030",
+    "build": "slidev build --out dist",
+    "export:pdf": "slidev export --output lesson03.pdf",
+    "export:pptx": "slidev export --format pptx --with-clicks false --output lesson03.pptx"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "latest",
+    "playwright-chromium": "latest"
+  }
+}

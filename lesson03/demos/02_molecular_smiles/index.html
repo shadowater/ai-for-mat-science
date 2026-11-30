@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>3.2.1 分子结构与 SMILES 互动实验室 · AI4Mat 第三课</title>
-  <!-- 可选 SmilesDrawer CDN (联网时可渲染任意自定义复杂 SMILES；断网或 file:// 下由内置化学解析绘制引擎 100% 兜底) -->
+  <!-- 可选 SmilesDrawer CDN (联网时可渲染任意自定义复杂 SMILES；断网或 file:// 下由内置化学解析绘制引擎提供内置结构图) -->
   <script src="https://unpkg.com/smiles-drawer@2.1.7/dist/smiles-drawer.min.js" async></script>
   <style>
     :root {
@@ -374,7 +374,7 @@
       <span class="badge badge-primary">以对乙酰氨基酚（扑热息痛，C₈H₉NO₂）为例</span>
     </h2>
     <p class="muted" style="margin-top:0;">
-      <strong>图像显然不是分子结构的本质</strong>——同一个分子可以正着画、斜着画、用不同配色和键角。分子结构的真正本质是：<strong>① 原子数量与元素类型 + ② 原子之间的连接关系（化学键类型）</strong>（以及顺反/手性等立体构型）。请对比以下 4 种表示方式：
+      <strong>同一个分子可以采用不同的绘图方式</strong>，如改变方向、配色和键角。描述结构时需要记录：<strong>① 原子数量与元素类型 + ② 原子之间的连接关系（化学键类型）</strong>（以及顺反/手性等立体构型）。请对比以下 4 种表示方式：
     </p>
 
     <div class="rep-grid">
@@ -383,7 +383,7 @@
         <div>
           <h3>① 2D 像素图像（给人看的）</h3>
           <p class="muted" style="font-size:12.5px;margin:0 0 8px;">
-            切换下方绘制风格：像素矩阵完全变了，但它们代表<strong>同一个分子</strong>！所以像素不是好输入。
+            切换下方绘制风格，观察图片如何变化，以及<strong>原子连接关系</strong>如何保持不变。
           </p>
           <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
             <button type="button" class="chip" onclick="set2DStyle('acs')">ACS 经典键线式</button>
@@ -395,7 +395,7 @@
           </div>
         </div>
         <div class="muted" style="font-size:12px;margin-top:8px;">
-          ❌ <strong>局限：</strong>图片旋转 10° 像素就全变，没法直接放进表格喂给机器学习模型。
+          ❌ <strong>局限：</strong>图片的像素随绘图方式变化，提取结构信息需要识别原子和化学键。
         </div>
       </div>
 
@@ -471,7 +471,7 @@ ATOM     11  C8  lig A   1       4.550  -0.840  -0.010  1.00  0.00           C</
           <div style="font-size:12.5px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 10px;line-height:1.55;">
             <div><strong>分子式：</strong><code>C8H9NO2</code>（分不清同分异构体）</div>
             <div><strong>示性式：</strong><code>HOC6H4NHCOCH3</code>（较清楚）</div>
-            <div><strong>SMILES：</strong><code>OC1=CC=C(C=C1)NC(=O)C</code>（100% 明确拓扑连接，可直接放进 CSV 表格！）</div>
+            <div><strong>SMILES：</strong><code>OC1=CC=C(C=C1)NC(=O)C</code>（记录拓扑连接，可存入 CSV 表格）</div>
           </div>
         </div>
         <div class="muted" style="font-size:12px;margin-top:8px;">
@@ -682,7 +682,7 @@ ATOM     11  C8  lig A   1       4.550  -0.840  -0.010  1.00  0.00           C</
         <!-- File Protocol Notice (auto-shown if opened via file://) -->
         <div id="fileProtocolNotice" style="background:#fff9ef;border:1px solid #f0c987;border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:12.5px;" hidden>
           <strong>📌 检测到你当前通过 <code>file://</code> 直接双击打开网页：</strong>
-          左侧所有分子结构渲染、3D 旋转与 SMILES 闯关均<strong>100% 离线可用</strong>！由于浏览器的本地文件安全策略（CORS），下方内嵌的 Ketcher React 单页应用如果显示空白或无法跨窗口自动传值，只需在 <code>lesson03</code> 目录下运行一行命令启动静态服务：
+          左侧所有分子结构渲染、3D 旋转与 SMILES 闯关均<strong>支持离线使用</strong>！由于浏览器的本地文件安全策略（CORS），下方内嵌的 Ketcher React 单页应用如果显示空白或无法跨窗口自动传值，只需在 <code>lesson03</code> 目录下运行一行命令启动静态服务：
           <code style="background:#11222d;color:#50fa7b;padding:2px 6px;border-radius:4px;">python3 -m http.server 8000</code>
           然后访问 <code>http://localhost:8000/demos/02_molecular_smiles/</code> 即可解锁完整 Ketcher 画板联动！
         </div>
@@ -1059,7 +1059,7 @@ const CHALLENGE_ANSWERS = {
       "c1cc(N)ccc1N", "C1=CC(=CC=C1N)N", "N-c1ccc(N)cc1"
     ]),
     canonical: "Nc1ccc(N)cc1",
-    successMsg: "✅ 恭喜通关！对苯二胺 <code>Nc1ccc(N)cc1</code> 是合成聚酰亚胺最经典的刚性二胺单体。"
+    successMsg: "✅ 回答正确。对苯二胺 <code>Nc1ccc(N)cc1</code> 是合成聚酰亚胺最经典的刚性二胺单体。"
   }
 };
 let solvedChallenges = new Set();
@@ -1102,7 +1102,7 @@ function toggleLectureRouteImg() {
   box.hidden = !box.hidden;
 }
 
-// 本课论文 (polym17111505) + 讲义 (3.2.1) 聚酰亚胺单体库（均带预制高精度 SVG 结构图确保 100% 离线高清显示）
+// 本课论文 (polym17111505) + 讲义 (3.2.1) 聚酰亚胺单体库（均带预制高精度 SVG 结构图，支持离线显示）
 const POLYIMIDE_MONOMERS = [
   {
     id: "6FDA",
@@ -1409,7 +1409,7 @@ function renderLiveSmiles(rawSmiles) {
     canvas.style.display = "none";
     svgBox.style.display = "block";
     svgBox.innerHTML = matchedMonomer.svg;
-    badge.textContent = "内置高清 SVG 引擎 (100% 离线可靠)";
+    badge.textContent = "内置高清 SVG 引擎 (支持离线使用)";
     return;
   }
 
@@ -1419,7 +1419,7 @@ function renderLiveSmiles(rawSmiles) {
     canvas.style.display = "none";
     svgBox.style.display = "block";
     svgBox.innerHTML = KNOWN_SMILES_SVGS[norm];
-    badge.textContent = "内置高清 SVG 引擎 (100% 离线可靠)";
+    badge.textContent = "内置高清 SVG 引擎 (支持离线使用)";
     return;
   }
 

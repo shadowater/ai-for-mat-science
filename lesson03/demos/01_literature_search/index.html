@@ -535,7 +535,7 @@
       </div>
       <div class="pipe-step">
         <strong>③ 根据元信息与摘要初筛</strong>
-        （1）LLM 语义分析（精准，烧 Token） vs （2）关键词正则匹配（免费极快，可能不那么精确）。
+        （1）LLM 语义分析（精准，消耗 Token） vs （2）关键词正则匹配（免费极快，可能不那么精确）。
       </div>
       <div class="pipe-step">
         <strong>④ 获取部分 PDF 精细筛选</strong>
@@ -547,7 +547,7 @@
       </div>
       <div class="pipe-step">
         <strong>⑥ 汇总候选 DOI 与下载全文</strong>
-        结合 ShowJCR 分区得到候选 DOI 列表；图书馆不提供给 Agent 用的下载方式，需手动、OA 或神秘网站下载。
+        结合 ShowJCR 分区得到候选 DOI 列表；图书馆不提供给 Agent 用的下载方式，需手动、OA 或学术共享渠道下载。
       </div>
     </div>
   </header>
@@ -593,15 +593,15 @@
     <div class="glossary-grid">
       <div class="term-box">
         <b>1. 文献元信息（Metadata）</b>
-        论文的“身份证与快递面单”——包括标题、作者、期刊、发表年份、摘要和 DOI。初筛时只看元信息，不用下载几兆大小的 PDF 全文。
+        描述论文基本属性的信息，包括标题、作者、期刊、发表年份、摘要和 DOI，可用于全文下载前的初筛。
       </div>
       <div class="term-box">
         <b>2. DOI（数字对象唯一标识符）</b>
-        论文的“全球唯一身份证号”，形如 <code>10.3390/polym17111505</code>。只要拿到 DOI，就能在全网唯一定位并下载这篇论文。
+        数字对象标识符，形如 <code>10.3390/polym17111505</code>。通过 DOI 链接可以访问论文页面。
       </div>
       <div class="term-box">
         <b>3. 正则表达式（Regular Expression）</b>
-        一种按字面规则批量搜词的“高级查找公式”。优点是不花一分钱、毫秒级完成；缺点是“死认字眼”，搜 <code>modulus</code> 就会漏掉写 <code>stiffness</code> 的好文章。
+        一种按字符模式匹配文本的方法，速度快，不消耗 Token。例如，仅匹配 <code>modulus</code> 会漏掉使用 <code>stiffness</code> 的表述。
       </div>
       <div class="term-box">
         <b>4. API（应用程序接口）与 JSON</b>
@@ -609,7 +609,7 @@
       </div>
       <div class="term-box">
         <b>5. 滚雪球检索（Citation Snowballing）</b>
-        找到一篇切题的综述或代表作后，顺藤摸瓜把它的“参考文献列表（References）”批量抓出来再筛一遍，像滚雪球一样越滚越大。
+        以相关综述或实验论文为起点，获取并筛选参考文献列表，逐轮扩展检索范围。
       </div>
     </div>
   </details>
@@ -680,7 +680,7 @@
           <div style="font-size:13.5px;">
             <strong style="color:var(--primary);">💡 为什么科研实战最推荐“宽泛正则初筛 + Agent 语义精筛”？</strong>
             <p class="muted" style="margin:4px 0 0;">
-              假设你从 Web of Science 导出了 5,000 篇摘要：直接全部喂给大模型需要消耗约 250 万 Token；如果先用宽泛正则 <code>(polyimide|聚酰亚胺) AND (film|mechanical|tensile|modulus|stiffness|dielectric)</code> 免费过滤掉明显无关的 3,500 篇，再把剩下的 1,500 篇交给 Agent 精读，<strong>既不会漏掉把“模量”写成“拉伸刚度”的好文章，又能省下 60% 以上的 Token 费用！</strong>
+              假设你从 Web of Science 导出了 5,000 篇摘要：直接全部输入大模型需要消耗约 250 万 Token；如果先用宽泛正则 <code>(polyimide|聚酰亚胺) AND (film|mechanical|tensile|modulus|stiffness|dielectric)</code> 免费过滤掉明显无关的 3,500 篇，再把剩下的 1,500 篇交给 Agent 精读，<strong>在这个例子中，送入模型的摘要数量减少了 70%；筛选效果取决于关键词覆盖范围。</strong>
             </p>
           </div>
         </div>
@@ -780,7 +780,7 @@
 
         <!-- Extracted References List -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <strong style="font-size:13.5px;">顺藤摸瓜发现的参考文献列表：</strong>
+          <strong style="font-size:13.5px;">扩展得到的参考文献列表：</strong>
           <button type="button" class="chip" onclick="addAllSnowballRefsToBasket()">➕ 一键把高相关参考文献全部收入清单</button>
         </div>
         <div id="snowballRefList" style="max-height:310px;overflow-y:auto;"></div>
