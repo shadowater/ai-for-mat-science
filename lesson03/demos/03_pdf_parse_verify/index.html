@@ -455,8 +455,10 @@
       <div class="pdf-toolbar">
         <div style="display:flex;gap:5px;flex-wrap:wrap;" id="pageBtnGroup">
           <button type="button" class="page-btn active" data-page="1" onclick="selectPdfPage(1)">第 1 页 (标题/摘要)</button>
+          <button type="button" class="page-btn" data-page="3" onclick="selectPdfPage(3)">第 3 页 (2.1 实验原料)</button>
           <button type="button" class="page-btn" data-page="5" onclick="selectPdfPage(5)">第 5 页 (Scheme 1 合成)</button>
           <button type="button" class="page-btn" data-page="6" onclick="selectPdfPage(6)">第 6 页 (Scheme 2 单体结构)</button>
+          <button type="button" class="page-btn" data-page="7" onclick="selectPdfPage(7)">第 7 页 (Table 1 分子量/红外)</button>
           <button type="button" class="page-btn" data-page="14" onclick="selectPdfPage(14)">第 14 页 (Table 5 模量表)</button>
         </div>
         <span class="badge badge-gray" id="currentPageHint">当前：第 1 页 (1489×2105 px)</span>
@@ -763,6 +765,16 @@ let PARSED_PDF_DATA = {
     },
     {
       type: "chemical_structure",
+      content: "6FDA",
+      label: "6FDA",
+      smiles: "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
+      ocsr_status: "OCSR / 人工核对：4,4′-(六氟异丙叉)二邻苯二甲酸酐 6FDA",
+      page: 6,
+      bbox: [0.425013, 0.690114, 0.540926, 0.730499],
+      bbox_pixels: [632.84, 1452.69, 805.44, 1537.7]
+    },
+    {
+      type: "chemical_structure",
       content: "DABA",
       smiles: "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
       ocsr_status: "OCSR / 人工核对：4,4′-二氨基苯甲酰替苯胺 (含1个酰胺键)",
@@ -999,8 +1011,8 @@ const MONOMER_2D_SVGS = {
 };
 
 function getMonomerSvgHtml(smiles, is6FDA) {
-  if (is6FDA) return MONOMER_2D_SVGS["6FDA"];
   const clean = (smiles || "").trim();
+  if (is6FDA || clean.includes("C(F)(F)F")) return MONOMER_2D_SVGS["6FDA"];
   if (MONOMER_2D_SVGS[clean]) return MONOMER_2D_SVGS[clean];
   return `<div style="padding:14px 8px;font-size:12px;color:var(--primary);font-family:ui-monospace,monospace;word-break:break-all;">SMILES: ${escapeHtml(clean)}</div>`;
 }
@@ -1100,7 +1112,11 @@ function selectPdfPage(pageNum) {
 function renderPdfOverlay() {
   const svg = document.getElementById("bboxOverlaySvg");
   const W = 1489, H = 2105;
-  const pageItems = PARSED_PDF_DATA.items.filter(it => it.page === currentPdfPage && visibleLayers.has(it.type));
+  const typeZOrder = { figure: 0, table: 1, paragraph: 2, title: 3, caption: 4, chemical_structure: 5 };
+  const pageItems = PARSED_PDF_DATA.items
+    .filter(it => it.page === currentPdfPage && visibleLayers.has(it.type))
+    .slice()
+    .sort((a, b) => (typeZOrder[a.type] ?? 2) - (typeZOrder[b.type] ?? 2));
 
   let rectsHtml = "";
   pageItems.forEach((it, idx) => {
@@ -1108,15 +1124,21 @@ function renderPdfOverlay() {
     const [x0, y0, x1, y1] = it.bbox;
     const rx = x0 * W, ry = y0 * H, rw = (x1 - x0) * W, rh = (y1 - y0) * H;
     const isSel = (selectedBboxItem === it);
+    const shortTag = it.type === "chemical_structure"
+      ? `OCSR: ${it.label || it.content}`
+      : cfg.label.split(" ")[0];
+    const showBadge = (it.type !== "paragraph" || isSel);
 
     rectsHtml += `
       <g onclick="onBboxClick(${currentPdfPage}, ${idx})">
         <rect class="bbox-rect ${isSel ? 'selected' : ''}"
               x="${rx}" y="${ry}" width="${rw}" height="${rh}"
-              fill="${cfg.color}" fill-opacity="${isSel ? '0.32' : '0.13'}"
-              stroke="${cfg.color}" stroke-width="${isSel ? '7' : '3.5'}" rx="6"/>
-        <rect x="${rx}" y="${Math.max(0, ry - 26)}" width="${Math.min(220, Math.max(95, rw))}" height="24" rx="4" fill="${cfg.color}" fill-opacity="0.9"/>
-        <text x="${rx + 8}" y="${Math.max(16, ry - 9)}" fill="#fff" font-size="16" font-weight="700">${cfg.label.split(" ")[0]}${it.type === 'chemical_structure' ? ': ' + it.content : ''}</text>
+              fill="${cfg.color}" fill-opacity="${isSel ? '0.28' : '0.10'}"
+              stroke="${cfg.color}" stroke-width="${isSel ? '6.5' : '3'}" rx="6"/>
+        ${showBadge ? `
+          <rect x="${rx}" y="${Math.max(0, ry - 25)}" width="${Math.min(230, Math.max(95, shortTag.length * 14))}" height="23" rx="4" fill="${cfg.color}" fill-opacity="0.92"/>
+          <text x="${rx + 8}" y="${Math.max(16, ry - 8)}" fill="#fff" font-size="15.5" font-weight="700">${escapeHtml(shortTag)}</text>
+        ` : ""}
       </g>
     `;
   });
@@ -1130,8 +1152,8 @@ function renderPdfOverlay() {
         <rect class="bbox-pulse" x="${rx}" y="${ry}" width="${rw}" height="${rh}"
               fill="${h.color || '#e49123'}" fill-opacity="0.28"
               stroke="${h.color || '#dc2626'}" stroke-width="8" rx="8"/>
-        <rect x="${rx}" y="${Math.max(0, ry - 34)}" width="340" height="30" rx="6" fill="#dc2626"/>
-        <text x="${rx + 10}" y="${Math.max(21, ry - 13)}" fill="#fff" font-size="18" font-weight="700">📍 ${escapeHtml(h.label)}</text>
+        <rect x="${rx}" y="${Math.max(0, ry - 34)}" width="380" height="30" rx="6" fill="#dc2626"/>
+        <text x="${rx + 10}" y="${Math.max(21, ry - 13)}" fill="#fff" font-size="17" font-weight="700">📍 ${escapeHtml(h.label)}</text>
       </g>
     `;
   });
@@ -1182,25 +1204,44 @@ function inspectBboxItem(item) {
   document.getElementById("inspCoordText").textContent = `归一化坐标 bbox: [${b}] · 像素坐标 bbox_pixels: [${bp}]`;
 
   const contentBox = document.getElementById("inspRenderedContent");
-  if (item.type === "table" && Array.isArray(item.content)) {
-    const rows = item.content;
-    const headHtml = rows[0].map(c => `<th>${escapeHtml(String(c).replace(/\n/g, " "))}</th>`).join("");
-    const bodyHtml = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${escapeHtml(String(c).replace(/\n/g, " "))}</td>`).join("")}</tr>`).join("");
-    contentBox.innerHTML = `
-      <div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:4px;">✅ 表格识别模型提取出的二维结构化矩阵（可直接转换为 Markdown / DataFrame）：</div>
-      <div style="overflow-x:auto;"><table class="parsed-table"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>
-    `;
+  if (item.type === "table") {
+    let rows = [];
+    if (Array.isArray(item.content)) {
+      rows = item.content;
+    } else if (typeof item.content === "string" && item.content.includes("|")) {
+      rows = item.content
+        .trim()
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(line => line.startsWith("|") && !/^\|[\s\-:|]+\|$/.test(line))
+        .map(line => line.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    } else if (Array.isArray(item.structured_rows) && item.structured_rows.length > 0) {
+      const keys = Object.keys(item.structured_rows[0]);
+      rows = [keys, ...item.structured_rows.map(r => keys.map(k => r[k]))];
+    }
+    if (rows.length > 0) {
+      const headHtml = rows[0].map(c => `<th>${escapeHtml(String(c).replace(/\n/g, " "))}</th>`).join("");
+      const bodyHtml = rows.slice(1).map(r => `<tr>${r.map(c => `<td>${escapeHtml(String(c).replace(/\n/g, " "))}</td>`).join("")}</tr>`).join("");
+      contentBox.innerHTML = `
+        <div style="font-size:12.5px;font-weight:700;color:var(--success);margin-bottom:4px;">✅ 表格识别模型提取出的二维结构化矩阵（可直接转换为 Markdown / DataFrame）：</div>
+        <div style="overflow-x:auto;"><table class="parsed-table"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>
+      `;
+    } else {
+      contentBox.innerHTML = `<div style="line-height:1.6;">${escapeHtml(String(item.content))}</div>`;
+    }
   } else if (item.type === "chemical_structure") {
+    const molName = item.label || item.content || "";
+    const is6FDA = (molName === "6FDA");
     contentBox.innerHTML = `
       <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:12px;align-items:center;">
         <div style="background:#f8fbfc;border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;">
-          ${getMonomerSvgHtml(item.smiles, false)}
+          ${getMonomerSvgHtml(item.smiles, is6FDA)}
         </div>
         <div>
           <div style="font-weight:700;color:var(--danger);margin-bottom:4px;">🧪 OCSR 光学化学结构识别结果：</div>
-          <div style="font-size:12.5px;margin-bottom:4px;">单体缩写：<strong>${escapeHtml(item.content)}</strong></div>
-          <div style="font-size:12.5px;">提取 SMILES：<code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-weight:700;color:var(--primary);">${escapeHtml(item.smiles)}</code></div>
-          <div class="muted" style="font-size:12px;margin-top:4px;">状态说明：${escapeHtml(item.ocsr_status || "已转换为机器可读 SMILES")}</div>
+          <div style="font-size:12.5px;margin-bottom:4px;">单体缩写：<strong>${escapeHtml(molName)}</strong></div>
+          <div style="font-size:12.5px;">提取 SMILES：<code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;font-weight:700;color:var(--primary);word-break:break-all;">${escapeHtml(item.smiles)}</code></div>
+          <div class="muted" style="font-size:12px;margin-top:4px;">状态说明：${escapeHtml(item.smiles_provenance || item.ocsr_status || "已转换为机器可读 SMILES")}</div>
         </div>
       </div>
     `;
@@ -1307,21 +1348,22 @@ function renderSampleCards() {
                 <button type="button" class="chip" onclick="openKetcherModal(${idx})">✏️ Ketcher 编辑</button>
               </div>
             </div>
-            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;" id="diamineSvgBox_${idx}">
               ${getMonomerSvgHtml(s.diamine_smiles, false)}
             </div>
             <div style="display:flex;gap:4px;align-items:center;margin-top:6px;">
               <span class="muted" style="font-size:11.5px;">SMILES:</span>
-              <input type="text" value="${escapeHtml(s.diamine_smiles)}"
+              <input type="text" id="diamineSmilesInput_${idx}" value="${escapeHtml(s.diamine_smiles)}"
                      style="flex:1;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;padding:4px 7px;${s.diamine_smiles !== check.gt.diamine_smiles ? 'border-color:var(--danger);color:var(--danger);font-weight:700;' : ''}"
-                     oninput="updateSampleSmiles(${idx}, this.value)">
+                     oninput="updateSampleSmiles(${idx}, this.value)"
+                     onchange="renderSampleCards()">
             </div>
           </div>
 
           <div class="struct-box">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
               <strong style="font-size:12.5px;color:var(--primary);">输入 2：二酸酐 (${escapeHtml(s.dianhydride_abbr)}) · 比例 ${escapeHtml(s.molar_ratio)}</strong>
-              <button type="button" class="chip" onclick="locateSource(${idx}, 0)">📍 Scheme 2 (P6)</button>
+              <button type="button" class="chip" onclick="locateDianhydride()">📍 溯源二酸酐 6FDA (P6)</button>
             </div>
             <div style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center;">
               ${getMonomerSvgHtml(s.dianhydride_smiles, true)}
@@ -1340,9 +1382,10 @@ function renderSampleCards() {
               <span style="font-size:11px;color:var(--primary);">📍 P14</span>
             </div>
             <div style="display:flex;align-items:center;gap:6px;margin-top:4px;">
-              <input type="number" step="0.1" value="${s.youngs_modulus_GPa}"
+              <input type="number" step="0.1" id="modulusInput_${idx}" value="${s.youngs_modulus_GPa}"
                      onclick="event.stopPropagation();locateSource(${idx}, 1);"
                      oninput="updateSampleModulus(${idx}, this.value)"
+                     onchange="renderSampleCards()"
                      style="width:85px;font-weight:700;font-size:14px;${Number(s.youngs_modulus_GPa) !== Number(check.gt.youngs_modulus_GPa) ? 'border-color:var(--danger);color:var(--danger);' : 'color:var(--primary);'}">
               <span style="font-size:12px;color:var(--muted);">GPa</span>
             </div>
@@ -1392,9 +1435,11 @@ function locateSource(sampleIdx, evidenceIdx) {
   const s = workingSamples[sampleIdx];
   if (!s || !s.source_evidence || !s.source_evidence[evidenceIdx]) return;
   const ev = s.source_evidence[evidenceIdx];
+  const gt = EXTRACTION_DATA_FALLBACK.ground_truth.find(x => x.sample_id === s.sample_id);
+  const trueE = gt ? gt.youngs_modulus_GPa : s.youngs_modulus_GPa;
   const label = evidenceIdx === 0
     ? `${s.sample_id} 二胺结构出处 (${s.diamine_abbr})`
-    : `${s.sample_id} 性能数据出处 (Table 5: E = 3.4/2.1 GPa)`;
+    : `${s.sample_id} 性能数据出处 (Table 5: E = ${trueE} GPa)`;
 
   highlightBboxList = [{
     page: ev.page,
@@ -1412,14 +1457,44 @@ function locateSource(sampleIdx, evidenceIdx) {
   }
 }
 
+function locateDianhydride() {
+  const bbox6fda = [0.425013, 0.690114, 0.540926, 0.730499];
+  highlightBboxList = [{
+    page: 6,
+    bbox: bbox6fda,
+    label: "二酸酐单体 6FDA 结构出处 (Scheme 2)",
+    color: "#075f70"
+  }];
+  selectPdfPage(6);
+  const wrap = document.getElementById("pdfStageWrap");
+  if (wrap) {
+    const targetY = bbox6fda[1] * wrap.scrollHeight - 140;
+    wrap.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+  }
+}
+
 function updateSampleSmiles(idx, newSmiles) {
   workingSamples[idx].diamine_smiles = newSmiles.trim();
-  renderSampleCards();
+  const svgBox = document.getElementById(`diamineSvgBox_${idx}`);
+  if (svgBox) svgBox.innerHTML = getMonomerSvgHtml(workingSamples[idx].diamine_smiles, false);
+  const check = checkSampleDiscrepancy(workingSamples[idx]);
+  if (!check.hasError) {
+    // Re-render cards immediately once the user finishes typing the exact correct SMILES
+    renderSampleCards();
+  } else {
+    updateCleanDatasetPreview("csv");
+  }
 }
 
 function updateSampleModulus(idx, newVal) {
-  workingSamples[idx].youngs_modulus_GPa = parseFloat(newVal);
-  renderSampleCards();
+  const parsed = parseFloat(newVal);
+  workingSamples[idx].youngs_modulus_GPa = Number.isNaN(parsed) ? newVal : parsed;
+  const check = checkSampleDiscrepancy(workingSamples[idx]);
+  if (!check.hasError) {
+    renderSampleCards();
+  } else {
+    updateCleanDatasetPreview("csv");
+  }
 }
 
 function autoFixSample(idx) {

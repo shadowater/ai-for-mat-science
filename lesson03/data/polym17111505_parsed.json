@@ -48,558 +48,6 @@
   "items": [
     {
       "type": "paragraph",
-      "content": "Academic Editor: Xingfeng Lei",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.600634,
-        0.218705,
-        0.608918
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        505.66778564453125,
-        130.19007873535156,
-        512.6416015625
-      ],
-      "bbox_pixels": [
-        89.29,
-        1264.17,
-        325.48,
-        1281.6
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Received: 13 May 2025",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.619532,
-        0.176308,
-        0.627816
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        521.5778198242188,
-        104.9518814086914,
-        528.5516357421875
-      ],
-      "bbox_pixels": [
-        89.29,
-        1303.94,
-        262.38,
-        1321.38
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Revised: 26 May 2025",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.633698,
-        0.170462,
-        0.641981
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        533.5037841796875,
-        101.47195434570312,
-        540.4776000976562
-      ],
-      "bbox_pixels": [
-        89.29,
-        1333.76,
-        253.68,
-        1351.19
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Accepted: 27 May 2025",
-      "page": 1,
-      "bbox": [
-        0.059542,
-        0.647862,
-        0.177561,
-        0.656146
-      ],
-      "bbox_pdf": [
-        35.444000244140625,
-        545.4287719726562,
-        105.69805908203125,
-        552.402587890625
-      ],
-      "bbox_pixels": [
-        88.61,
-        1363.57,
-        264.25,
-        1381.01
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Published: 28 May 2025",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.662027,
-        0.181252,
-        0.67031
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        557.353759765625,
-        107.89482879638672,
-        564.3275756835938
-      ],
-      "bbox_pixels": [
-        89.29,
-        1393.38,
-        269.74,
-        1410.82
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Citation: Xu, W.; He, X.; Zhou, Y.;",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.680848,
-        0.237029,
-        0.689209
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        573.19873046875,
-        141.09756469726562,
-        580.2385864257812
-      ],
-      "bbox_pixels": [
-        89.29,
-        1433.0,
-        352.74,
-        1450.6
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Jiang, L.; Yang, W.; Lu, Q.; Xiao, P.",
-      "page": 1,
-      "bbox": [
-        0.059801,
-        0.695091,
-        0.231113,
-        0.703374
-      ],
-      "bbox_pdf": [
-        35.597999572753906,
-        585.1897583007812,
-        137.5758819580078,
-        592.16357421875
-      ],
-      "bbox_pixels": [
-        88.99,
-        1462.97,
-        343.94,
-        1480.41
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "title",
-      "content": "Effect of Diamine Monomers with",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.709255,
-        0.233631,
-        0.717539
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        597.1148071289062,
-        139.07469177246094,
-        604.088623046875
-      ],
-      "bbox_pixels": [
-        89.29,
-        1492.79,
-        347.69,
-        1510.22
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Varied Backbone Structures on",
-      "page": 1,
-      "bbox": [
-        0.059577,
-        0.723421,
-        0.21655,
-        0.731704
-      ],
-      "bbox_pdf": [
-        35.46500015258789,
-        609.040771484375,
-        128.90696716308594,
-        616.0145874023438
-      ],
-      "bbox_pixels": [
-        88.66,
-        1522.6,
-        322.27,
-        1540.04
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Dielectric and Other Comprehensive",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.737585,
-        0.248286,
-        0.745869
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        620.9657592773438,
-        147.7989501953125,
-        627.9395751953125
-      ],
-      "bbox_pixels": [
-        89.29,
-        1552.41,
-        369.5,
-        1569.85
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Properties of Fluorinated Polyimide",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.75175,
-        0.244315,
-        0.760034
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        632.8908081054688,
-        145.43479919433594,
-        639.8646240234375
-      ],
-      "bbox_pixels": [
-        89.29,
-        1582.23,
-        363.59,
-        1599.66
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Films. Polymers 2025, 17, 1505.",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.765772,
-        0.21327,
-        0.774199
-      ],
-      "bbox_pdf": [
-        35.715999603271484,
-        644.6959838867188,
-        126.9542465209961,
-        651.7905883789062
-      ],
-      "bbox_pixels": [
-        89.29,
-        1611.74,
-        317.39,
-        1629.48
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "https://doi.org/10.3390/",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.78008,
-        0.193084,
-        0.788364
-      ],
-      "bbox_pdf": [
-        35.71599578857422,
-        656.7417602539062,
-        114.93836212158203,
-        663.715576171875
-      ],
-      "bbox_pixels": [
-        89.29,
-        1641.85,
-        287.35,
-        1659.29
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "polym17111505",
-      "page": 1,
-      "bbox": [
-        0.059648,
-        0.794245,
-        0.140214,
-        0.802528
-      ],
-      "bbox_pdf": [
-        35.506996154785156,
-        668.6668090820312,
-        83.4658203125,
-        675.640625
-      ],
-      "bbox_pixels": [
-        88.77,
-        1671.67,
-        208.66,
-        1689.1
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Copyright: © 2025 by the authors.",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.815432,
-        0.233925,
-        0.823794
-      ],
-      "bbox_pdf": [
-        35.71599578857422,
-        686.5037231445312,
-        139.24969482421875,
-        693.5435791015625
-      ],
-      "bbox_pixels": [
-        89.29,
-        1716.26,
-        348.12,
-        1733.86
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Licensee MDPI, Basel, Switzerland.",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.829676,
-        0.240871,
-        0.837959
-      ],
-      "bbox_pdf": [
-        35.71599197387695,
-        698.4957885742188,
-        143.38449096679688,
-        705.4696044921875
-      ],
-      "bbox_pixels": [
-        89.29,
-        1746.24,
-        358.46,
-        1763.67
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "This article is an open access article",
-      "page": 1,
-      "bbox": [
-        0.059636,
-        0.84384,
-        0.238668,
-        0.852124
-      ],
-      "bbox_pdf": [
-        35.49999237060547,
-        710.4207763671875,
-        142.07362365722656,
-        717.3945922851562
-      ],
-      "bbox_pixels": [
-        88.75,
-        1776.05,
-        355.18,
-        1793.49
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "distributed under the terms and",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.858005,
-        0.223626,
-        0.866288
-      ],
-      "bbox_pdf": [
-        35.71599197387695,
-        722.3457641601562,
-        133.11907958984375,
-        729.319580078125
-      ],
-      "bbox_pixels": [
-        89.29,
-        1805.86,
-        332.8,
-        1823.3
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "conditions of the Creative Commons",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.872171,
-        0.247537,
-        0.880454
-      ],
-      "bbox_pdf": [
-        35.71599197387695,
-        734.2717895507812,
-        147.3526153564453,
-        741.24560546875
-      ],
-      "bbox_pixels": [
-        89.29,
-        1835.68,
-        368.38,
-        1853.11
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Attribution (CC BY) license",
-      "page": 1,
-      "bbox": [
-        0.059542,
-        0.886335,
-        0.199762,
-        0.894619
-      ],
-      "bbox_pdf": [
-        35.443992614746094,
-        746.19677734375,
-        118.9134292602539,
-        753.1705932617188
-      ],
-      "bbox_pixels": [
-        88.61,
-        1865.49,
-        297.28,
-        1882.93
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "(https://creativecommons.org/",
-      "page": 1,
-      "bbox": [
-        0.059613,
-        0.9005,
-        0.225477,
-        0.908783
-      ],
-      "bbox_pdf": [
-        35.485992431640625,
-        758.1217651367188,
-        134.2210693359375,
-        765.0955810546875
-      ],
-      "bbox_pixels": [
-        88.71,
-        1895.3,
-        335.55,
-        1912.74
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "licenses/by/4.0/).",
-      "page": 1,
-      "bbox": [
-        0.059999,
-        0.914664,
-        0.155759,
-        0.922948
-      ],
-      "bbox_pdf": [
-        35.71599197387695,
-        770.0468139648438,
-        92.7198257446289,
-        777.0206298828125
-      ],
-      "bbox_pixels": [
-        89.29,
-        1925.12,
-        231.8,
-        1942.55
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "title",
-      "content": "Article\nEffect of Diamine Monomers with Varied Backbone Structures\non Dielectric and Other Comprehensive Properties of\nFluorinated Polyimide Films",
-      "page": 1,
-      "bbox": [
-        0.059398,
-        0.118063,
-        0.920435,
-        0.207021
-      ],
-      "bbox_pdf": [
-        35.358001708984375,
-        99.39591979980469,
-        547.9127197265625,
-        174.28851318359375
-      ],
-      "bbox_pixels": [
-        88.4,
-        248.49,
-        1369.78,
-        435.72
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "paragraph",
       "content": "Wenhao Xu 1, Xiaojie He 2, Yu Zhou 2\n, Lan Jiang 1, Weiyou Yang 1, Qinghua Lu 3,* and Peng Xiao 1,2,*",
       "page": 1,
       "bbox": [
@@ -672,6 +120,24 @@
     },
     {
       "type": "paragraph",
+      "content": "Academic Editor: Xingfeng Lei | Received: 13 May 2025 | Accepted: 27 May 2025 | Published: 28 May 2025\nCitation: Xu, W. et al. Polymers 2025, 17, 1505. https://doi.org/10.3390/polym17111505 (CC BY 4.0)",
+      "page": 1,
+      "bbox": [
+        0.0595,
+        0.6006,
+        0.2485,
+        0.9235
+      ],
+      "bbox_pixels": [
+        88.6,
+        1264.2,
+        370.0,
+        1944.0
+      ],
+      "image": "pdf_pages/page_01.png"
+    },
+    {
+      "type": "paragraph",
       "content": "Keywords: fluorinated polyimide; dielectric properties; optical transparency; molecular\nsimulation; structure–property relationship",
       "page": 1,
       "bbox": [
@@ -691,30 +157,6 @@
         1486.98,
         1398.7,
         1547.12
-      ],
-      "image": "pdf_pages/page_01.png"
-    },
-    {
-      "type": "title",
-      "content": "1. Introduction",
-      "page": 1,
-      "bbox": [
-        0.279524,
-        0.784131,
-        0.416835,
-        0.798331
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        660.1517944335938,
-        248.13169860839844,
-        672.1069946289062
-      ],
-      "bbox_pixels": [
-        415.98,
-        1650.38,
-        620.33,
-        1680.27
       ],
       "image": "pdf_pages/page_01.png"
     },
@@ -743,52 +185,52 @@
       "image": "pdf_pages/page_01.png"
     },
     {
-      "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\nhttps://doi.org/10.3390/polym17111505",
+      "type": "title",
+      "content": "Article\nEffect of Diamine Monomers with Varied Backbone Structures\non Dielectric and Other Comprehensive Properties of\nFluorinated Polyimide Films",
       "page": 1,
       "bbox": [
-        0.059584,
-        0.956681,
-        0.939525,
-        0.966312
+        0.059398,
+        0.118063,
+        0.920435,
+        0.207021
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        805.419921875,
-        559.2767944335938,
-        813.528076171875
+        35.358001708984375,
+        99.39591979980469,
+        547.9127197265625,
+        174.28851318359375
       ],
       "bbox_pixels": [
-        88.67,
-        2013.55,
-        1398.19,
-        2033.82
+        88.4,
+        248.49,
+        1369.78,
+        435.72
       ],
       "image": "pdf_pages/page_01.png"
     },
     {
-      "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\n3 of 17",
-      "page": 3,
+      "type": "title",
+      "content": "1. Introduction",
+      "page": 1,
       "bbox": [
-        0.059584,
-        0.042646,
-        0.939858,
-        0.054643
+        0.279524,
+        0.784131,
+        0.416835,
+        0.798331
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        35.9029541015625,
-        559.4749755859375,
-        46.003108978271484
+        166.3939971923828,
+        660.1517944335938,
+        248.13169860839844,
+        672.1069946289062
       ],
       "bbox_pixels": [
-        88.67,
-        89.76,
-        1398.69,
-        115.01
+        415.98,
+        1650.38,
+        620.33,
+        1680.27
       ],
-      "image": "pdf_pages/page_03.png"
+      "image": "pdf_pages/page_01.png"
     },
     {
       "type": "paragraph",
@@ -835,6 +277,54 @@
         430.62,
         1403.55,
         841.79
+      ],
+      "image": "pdf_pages/page_03.png"
+    },
+    {
+      "type": "paragraph",
+      "content": "4,4′-(Hexafluoroisopropylidene)diphthalic anhydride (6FDA), 4,4′-diaminobenzanilide\n(DABA), 4,4′-oxydianiline (ODA), p-phenylenediamine (PDA) 1,4-bis(4-aminophenoxy)ben-\nzene (TPE), p-aminophenyl p-aminobenzoate (APAB), [4-(4-aminobenzoyl)oxyphenyl]\n4-aminobenzoate (ABHQ), and bis(4-aminophenyl) terephthalate (BATP) were purchased\nfrom Tianjin Zhongtai Chemical Technology Co., Ltd. (Tianjin, China) with purity > 99.5%.\nN, N-dimethylformamide (DMF), and N, N-Dimethylacetamide (DMAc) was obtained\nfrom J&K Scientific Ltd. (Beijing, China) (purity 99.8%, water content < 50 ppm). Deuter-\nated dimethyl sulfoxide (DMSO-d6), tetrahydrofuran (THF), pyridine (99.5%), palladium\non carbon (Pd/C, 10%), 4-nitrobenzoyl chloride (99.8%), anhydrous ethanol (EtOH), and\npetroleum ether (PE) were sourced from Adamas Reagent Co., Ltd. (Shanghai, China). All\nreagents were used as received without further purification.",
+      "page": 3,
+      "bbox": [
+        0.278971,
+        0.45342,
+        0.942456,
+        0.633938
+      ],
+      "bbox_pdf": [
+        166.06500244140625,
+        381.72979736328125,
+        561.021484375,
+        533.7060546875
+      ],
+      "bbox_pixels": [
+        415.16,
+        954.32,
+        1402.55,
+        1334.27
+      ],
+      "image": "pdf_pages/page_03.png"
+    },
+    {
+      "type": "paragraph",
+      "content": "The characterization of nuclear magnetic resonance hydrogen spectra (1H NMR) was\nconducted using a Bruker AVANCE III HD 600 MHz spectrometer (Ettlingen, Germany). A\nsample of 20–40 mg was weighed into a tube, dissolved in 0.5 mL of deuterated solvent\n(DMSO-d6), and subsequently analyzed. The Fourier transform infrared (FT-IR) spectra of\nthe PI films were obtained using a Thermo Fisher IS-5 spectrometer (Waltham, WA, USA) in\ntransmission mode. The samples were directly placed on a barium fluoride (BaF2) substrate\nand measured under ambient dry conditions within a spectral range of 4000–500 cm−1,\nwith 16 scans per measurement. The molecular weight of the poly(amic acid) (PAA)\nprecursor of PI was determined using a TOSOH HLC-8320 gel permeation chromatography\n(GPC) system (Tokyo, Japan). Polystyrene (PS) was used as the calibration standard, and\nchromatography-grade DMAc containing lithium bromide (0.03 M) and phosphoric acid\n(0.03 M) was used as the eluent. The glass transition temperature (Tg) of the films was\nmeasured using a TA Instruments Q800 dynamic mechanical analyzer (DMA) (New Castle,\nDE, USA). The films were cut into rectangular strips (3.5 mm in width) using a cutter,\nand the test was conducted in dynamic tensile mode at a heating rate of 5 ◦C/min over a",
+      "page": 3,
+      "bbox": [
+        0.27882,
+        0.667927,
+        0.941616,
+        0.913639
+      ],
+      "bbox_pdf": [
+        165.97500610351562,
+        562.3209228515625,
+        560.5215454101562,
+        769.1832885742188
+      ],
+      "bbox_pixels": [
+        414.94,
+        1405.8,
+        1401.3,
+        1922.96
       ],
       "image": "pdf_pages/page_03.png"
     },
@@ -887,30 +377,6 @@
       "image": "pdf_pages/page_03.png"
     },
     {
-      "type": "paragraph",
-      "content": "4,4′-(Hexafluoroisopropylidene)diphthalic anhydride (6FDA), 4,4′-diaminobenzanilide\n(DABA), 4,4′-oxydianiline (ODA), p-phenylenediamine (PDA) 1,4-bis(4-aminophenoxy)ben-\nzene (TPE), p-aminophenyl p-aminobenzoate (APAB), [4-(4-aminobenzoyl)oxyphenyl]\n4-aminobenzoate (ABHQ), and bis(4-aminophenyl) terephthalate (BATP) were purchased\nfrom Tianjin Zhongtai Chemical Technology Co., Ltd. (Tianjin, China) with purity > 99.5%.\nN, N-dimethylformamide (DMF), and N, N-Dimethylacetamide (DMAc) was obtained\nfrom J&K Scientific Ltd. (Beijing, China) (purity 99.8%, water content < 50 ppm). Deuter-\nated dimethyl sulfoxide (DMSO-d6), tetrahydrofuran (THF), pyridine (99.5%), palladium\non carbon (Pd/C, 10%), 4-nitrobenzoyl chloride (99.8%), anhydrous ethanol (EtOH), and\npetroleum ether (PE) were sourced from Adamas Reagent Co., Ltd. (Shanghai, China). All\nreagents were used as received without further purification.",
-      "page": 3,
-      "bbox": [
-        0.278971,
-        0.45342,
-        0.942456,
-        0.633938
-      ],
-      "bbox_pdf": [
-        166.06500244140625,
-        381.72979736328125,
-        561.021484375,
-        533.7060546875
-      ],
-      "bbox_pixels": [
-        415.16,
-        954.32,
-        1402.55,
-        1334.27
-      ],
-      "image": "pdf_pages/page_03.png"
-    },
-    {
       "type": "title",
       "content": "2.2. Characterization",
       "page": 3,
@@ -935,50 +401,27 @@
       "image": "pdf_pages/page_03.png"
     },
     {
-      "type": "paragraph",
-      "content": "The characterization of nuclear magnetic resonance hydrogen spectra (1H NMR) was\nconducted using a Bruker AVANCE III HD 600 MHz spectrometer (Ettlingen, Germany). A\nsample of 20–40 mg was weighed into a tube, dissolved in 0.5 mL of deuterated solvent\n(DMSO-d6), and subsequently analyzed. The Fourier transform infrared (FT-IR) spectra of\nthe PI films were obtained using a Thermo Fisher IS-5 spectrometer (Waltham, WA, USA) in\ntransmission mode. The samples were directly placed on a barium fluoride (BaF2) substrate\nand measured under ambient dry conditions within a spectral range of 4000–500 cm−1,\nwith 16 scans per measurement. The molecular weight of the poly(amic acid) (PAA)\nprecursor of PI was determined using a TOSOH HLC-8320 gel permeation chromatography\n(GPC) system (Tokyo, Japan). Polystyrene (PS) was used as the calibration standard, and\nchromatography-grade DMAc containing lithium bromide (0.03 M) and phosphoric acid\n(0.03 M) was used as the eluent. The glass transition temperature (Tg) of the films was\nmeasured using a TA Instruments Q800 dynamic mechanical analyzer (DMA) (New Castle,\nDE, USA). The films were cut into rectangular strips (3.5 mm in width) using a cutter,\nand the test was conducted in dynamic tensile mode at a heating rate of 5 ◦C/min over a",
-      "page": 3,
-      "bbox": [
-        0.27882,
-        0.667927,
-        0.941616,
-        0.913639
-      ],
-      "bbox_pdf": [
-        165.97500610351562,
-        562.3209228515625,
-        560.5215454101562,
-        769.1832885742188
-      ],
-      "bbox_pixels": [
-        414.94,
-        1405.8,
-        1401.3,
-        1922.96
-      ],
-      "image": "pdf_pages/page_03.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\n5 of 17",
+      "type": "figure",
+      "content": "Scheme 1",
+      "bbox_method": "manual region checked against rendered PDF",
       "page": 5,
       "bbox": [
-        0.059584,
-        0.042646,
-        0.939858,
-        0.054643
+        0.278862,
+        0.124719,
+        0.94074,
+        0.200739
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        35.9029541015625,
-        559.4749755859375,
-        46.003108978271484
+        166,
+        105,
+        560,
+        169
       ],
       "bbox_pixels": [
-        88.67,
-        89.76,
-        1398.69,
-        115.01
+        415.0,
+        262.5,
+        1400.0,
+        422.5
       ],
       "image": "pdf_pages/page_05.png"
     },
@@ -1007,30 +450,6 @@
       "image": "pdf_pages/page_05.png"
     },
     {
-      "type": "caption",
-      "content": "Scheme 1. Synthetic route of PABA.",
-      "page": 5,
-      "bbox": [
-        0.279524,
-        0.202086,
-        0.518491,
-        0.212837
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        170.13436889648438,
-        308.64544677734375,
-        179.1856231689453
-      ],
-      "bbox_pixels": [
-        415.98,
-        425.34,
-        771.61,
-        447.96
-      ],
-      "image": "pdf_pages/page_05.png"
-    },
-    {
       "type": "paragraph",
       "content": "Synthesis of 4-Amino-N-{4-[(4-aminobenzoyl)amino]phenyl}benzamide (PABA). The\ndinitro compound (10.0 g, 18.4 mmol) was dissolved in DMF (100 mL), and 0.5 g of Pd/C\n(10 wt.%) was added as a catalyst (Scheme 1). The mixture was stirred under a hydrogen\natmosphere for 12 h, with the reaction progress monitored by TLC. Upon completion, the\nPd/C catalyst was removed by filtration from the solution. The filtrate was poured into an\nexcess amount of water, resulting in the precipitation of a white solid. The precipitate was\ncollected by filtration, recrystallized from a mixed solvent of PE and THF (1/10), and dried\nunder vacuum to obtain PABA (7.5 g, 84% yield). 1H NMR (600 MHz, DMSO-d6) δ 9.73\n(s, 2H, N-H), 7.72 (d, J = 1.2Hz, 4H, Ar-H), 7.67 (s, 4H, Ar-H), 6.60 (d, J = 0.6Hz, 4H, Ar-H),\n5.75 (s, 4H, NH2) ppm.",
       "page": 5,
@@ -1051,30 +470,6 @@
         483.19,
         1401.31,
         824.28
-      ],
-      "image": "pdf_pages/page_05.png"
-    },
-    {
-      "type": "title",
-      "content": "2.4. Preparation of Polyimide Films",
-      "page": 5,
-      "bbox": [
-        0.279524,
-        0.406222,
-        0.520122,
-        0.418055
-      ],
-      "bbox_pdf": [
-        166.39398193359375,
-        341.9939270019531,
-        309.6163330078125,
-        351.9565124511719
-      ],
-      "bbox_pixels": [
-        415.98,
-        854.98,
-        774.04,
-        879.89
       ],
       "image": "pdf_pages/page_05.png"
     },
@@ -1127,26 +522,148 @@
       "image": "pdf_pages/page_05.png"
     },
     {
-      "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\n6 of 17",
-      "page": 6,
+      "type": "title",
+      "content": "2.4. Preparation of Polyimide Films",
+      "page": 5,
       "bbox": [
-        0.059584,
-        0.042646,
-        0.939858,
-        0.054643
+        0.279524,
+        0.406222,
+        0.520122,
+        0.418055
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        35.9029541015625,
-        559.4749755859375,
-        46.003108978271484
+        166.39398193359375,
+        341.9939270019531,
+        309.6163330078125,
+        351.9565124511719
       ],
       "bbox_pixels": [
-        88.67,
-        89.76,
-        1398.69,
-        115.01
+        415.98,
+        854.98,
+        774.04,
+        879.89
+      ],
+      "image": "pdf_pages/page_05.png"
+    },
+    {
+      "type": "caption",
+      "content": "Scheme 1. Synthetic route of PABA.",
+      "page": 5,
+      "bbox": [
+        0.279524,
+        0.202086,
+        0.518491,
+        0.212837
+      ],
+      "bbox_pdf": [
+        166.3939971923828,
+        170.13436889648438,
+        308.64544677734375,
+        179.1856231689453
+      ],
+      "bbox_pixels": [
+        415.98,
+        425.34,
+        771.61,
+        447.96
+      ],
+      "image": "pdf_pages/page_05.png"
+    },
+    {
+      "type": "figure",
+      "content": "Figure 1",
+      "bbox_method": "manual region checked against rendered PDF",
+      "page": 6,
+      "bbox": [
+        0.278862,
+        0.320707,
+        0.930661,
+        0.50838
+      ],
+      "bbox_pdf": [
+        166,
+        270,
+        554,
+        428
+      ],
+      "bbox_pixels": [
+        415.0,
+        675.0,
+        1385.0,
+        1070.0
+      ],
+      "image": "pdf_pages/page_06.png"
+    },
+    {
+      "type": "figure",
+      "content": "Scheme 2",
+      "bbox_method": "manual region checked against rendered PDF",
+      "page": 6,
+      "bbox": [
+        0.278862,
+        0.688926,
+        0.774431,
+        0.906294
+      ],
+      "bbox_pdf": [
+        166,
+        580,
+        461,
+        763
+      ],
+      "bbox_pixels": [
+        415.0,
+        1450.0,
+        1152.5,
+        1907.5
+      ],
+      "image": "pdf_pages/page_06.png"
+    },
+    {
+      "type": "paragraph",
+      "content": "The chemical structures of PNBA and PABA were confirmed by 1H NMR spectroscopy.\nFigure 1a,b present the 1H NMR spectra of PNBA and PABA, respectively. In Figure 1a,\nthe singlet signal at 10.61 ppm corresponds to the proton signal of the amide bond in the\nPNBA structure (labeled as c). The three pairs of doublet signals appearing in the range of\n8.39–7.79 ppm are attributed to the aromatic protons of PNBA, corresponding to positions\na, b, and d. Similarly, in Figure 1b, the singlet peak at 9.73 ppm is assigned to the proton\nsignal of the amide bond in the diamine structure of PABA (labeled as d). The three sets of\nsignals in the range of 7.73–6.59 ppm correspond to the aromatic protons at positions c, e,\nand b in PABA, while the peak at 5.75 ppm is attributed to the protons of the two amino\ngroups. These results confirm the successful synthesis of the intermediate PNBA and the\ndiamine PABA, both with high yield and purity.",
+      "page": 6,
+      "bbox": [
+        0.279524,
+        0.125888,
+        0.942455,
+        0.305414
+      ],
+      "bbox_pdf": [
+        166.3939971923828,
+        105.98388671875,
+        561.0208740234375,
+        257.1250915527344
+      ],
+      "bbox_pixels": [
+        415.98,
+        264.96,
+        1402.55,
+        642.81
+      ],
+      "image": "pdf_pages/page_06.png"
+    },
+    {
+      "type": "paragraph",
+      "content": "A series of FPI films were prepared via thermal imidization by homopolymerizing six\ndiamine with 6FDA, as illustrated in Scheme 2. The molecular weights of the precursor\nPAA were determined by GPC, and the results are summarized in Table 1. The weight-\naveraged molecular weight (Mw) ranged from 9.2 × 104 to 15.2 × 104 g/mol, with a\npolydispersity index (PDI) of 1.9–2.4, indicating that all polymers possessed sufficiently\nhigh molecular weights and good molecular weight distributions, enabling the formation\nof tough FPI films.",
+      "page": 6,
+      "bbox": [
+        0.279022,
+        0.56434,
+        0.942298,
+        0.67537
+      ],
+      "bbox_pdf": [
+        166.09500122070312,
+        475.1123046875,
+        560.9275512695312,
+        568.5870361328125
+      ],
+      "bbox_pixels": [
+        415.24,
+        1187.78,
+        1402.32,
+        1421.47
       ],
       "image": "pdf_pages/page_06.png"
     },
@@ -1199,26 +716,26 @@
       "image": "pdf_pages/page_06.png"
     },
     {
-      "type": "paragraph",
-      "content": "The chemical structures of PNBA and PABA were confirmed by 1H NMR spectroscopy.\nFigure 1a,b present the 1H NMR spectra of PNBA and PABA, respectively. In Figure 1a,\nthe singlet signal at 10.61 ppm corresponds to the proton signal of the amide bond in the\nPNBA structure (labeled as c). The three pairs of doublet signals appearing in the range of\n8.39–7.79 ppm are attributed to the aromatic protons of PNBA, corresponding to positions\na, b, and d. Similarly, in Figure 1b, the singlet peak at 9.73 ppm is assigned to the proton\nsignal of the amide bond in the diamine structure of PABA (labeled as d). The three sets of\nsignals in the range of 7.73–6.59 ppm correspond to the aromatic protons at positions c, e,\nand b in PABA, while the peak at 5.75 ppm is attributed to the protons of the two amino\ngroups. These results confirm the successful synthesis of the intermediate PNBA and the\ndiamine PABA, both with high yield and purity.",
+      "type": "title",
+      "content": "3.2. Characterization of Polyimides",
       "page": 6,
       "bbox": [
         0.279524,
-        0.125888,
-        0.942455,
-        0.305414
+        0.543978,
+        0.517445,
+        0.555812
       ],
       "bbox_pdf": [
-        166.3939971923828,
-        105.98388671875,
-        561.0208740234375,
-        257.1250915527344
+        166.39398193359375,
+        457.9699401855469,
+        308.0223388671875,
+        467.9325256347656
       ],
       "bbox_pixels": [
         415.98,
-        264.96,
-        1402.55,
-        642.81
+        1144.92,
+        770.06,
+        1169.83
       ],
       "image": "pdf_pages/page_06.png"
     },
@@ -1247,54 +764,6 @@
       "image": "pdf_pages/page_06.png"
     },
     {
-      "type": "title",
-      "content": "3.2. Characterization of Polyimides",
-      "page": 6,
-      "bbox": [
-        0.279524,
-        0.543978,
-        0.517445,
-        0.555812
-      ],
-      "bbox_pdf": [
-        166.39398193359375,
-        457.9699401855469,
-        308.0223388671875,
-        467.9325256347656
-      ],
-      "bbox_pixels": [
-        415.98,
-        1144.92,
-        770.06,
-        1169.83
-      ],
-      "image": "pdf_pages/page_06.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "A series of FPI films were prepared via thermal imidization by homopolymerizing six\ndiamine with 6FDA, as illustrated in Scheme 2. The molecular weights of the precursor\nPAA were determined by GPC, and the results are summarized in Table 1. The weight-\naveraged molecular weight (Mw) ranged from 9.2 × 104 to 15.2 × 104 g/mol, with a\npolydispersity index (PDI) of 1.9–2.4, indicating that all polymers possessed sufficiently\nhigh molecular weights and good molecular weight distributions, enabling the formation\nof tough FPI films.",
-      "page": 6,
-      "bbox": [
-        0.279022,
-        0.56434,
-        0.942298,
-        0.67537
-      ],
-      "bbox_pdf": [
-        166.09500122070312,
-        475.1123046875,
-        560.9275512695312,
-        568.5870361328125
-      ],
-      "bbox_pixels": [
-        415.24,
-        1187.78,
-        1402.32,
-        1421.47
-      ],
-      "image": "pdf_pages/page_06.png"
-    },
-    {
       "type": "caption",
       "content": "Scheme 2. General synthesis procedure for FPIs.",
       "page": 6,
@@ -1319,242 +788,237 @@
       "image": "pdf_pages/page_06.png"
     },
     {
-      "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\n7 of 17",
-      "page": 7,
+      "type": "chemical_structure",
+      "page": 6,
+      "label": "6FDA",
+      "content": "6FDA",
+      "smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
       "bbox": [
-        0.059584,
-        0.042646,
-        0.939858,
-        0.054643
+        0.42501293447904553,
+        0.6901138983607237,
+        0.5409255529733307,
+        0.7304992211563599
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        35.9029541015625,
-        559.4749755859375,
-        46.003108978271484
+        253,
+        581,
+        322,
+        615
       ],
       "bbox_pixels": [
-        88.67,
-        89.76,
-        1398.69,
-        115.01
+        632.5,
+        1452.5,
+        805.0,
+        1537.5
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "ocsr_status": "not_run",
+      "smiles_provenance": "manual transcription; OCSR not run",
+      "bbox_method": "manual region checked against rendered PDF"
     },
     {
-      "type": "caption",
-      "content": "Table 1. Physical parameters of the FPIs.",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "DABA",
+      "smiles": "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.279027,
-        0.088282,
-        0.548962,
-        0.099033
+        0.594682,
+        0.738814,
+        0.776111,
+        0.764946
       ],
       "bbox_pdf": [
-        166.09800720214844,
-        74.32333374023438,
-        326.78387451171875,
-        83.37459564208984
+        354,
+        622,
+        462,
+        644
       ],
       "bbox_pixels": [
-        415.25,
-        185.81,
-        816.96,
-        208.44
+        885.0,
+        1555.0,
+        1155.0,
+        1610.0
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "DABA",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "paragraph",
-      "content": "Polymer\nMn (×104) a\nMw (×104) a\nPDI\nA (%)\nCA (◦)",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "PABA",
+      "smiles": "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.314535,
-        0.110342,
-        0.914678,
-        0.127282
+        0.594682,
+        0.766133,
+        0.776111,
+        0.797016
       ],
       "bbox_pdf": [
-        187.23500061035156,
-        92.89572143554688,
-        544.485595703125,
-        107.15780639648438
+        354,
+        645,
+        462,
+        671
       ],
       "bbox_pixels": [
-        468.09,
-        232.24,
-        1361.21,
-        267.89
+        885.0,
+        1612.5,
+        1155.0,
+        1677.5
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "PABA",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "paragraph",
-      "content": "DABA-6FDA\n8.0\n15.2\n1.9\n2.27\n89.5 ± 1.8\nPABA-6FDA\n5.3\n10.5\n2.0\n2.65\n88.4 ± 0.9\nAPAB-6FDA\n5.9\n11.2\n1.9\n0.98\n93.1 ± 1.7\nABHQ-6FDA\n4.8\n9.2\n1.9\n0.79\n96.1 ± 1.3\nODA-6FDA\n4.7\n9.8\n2.1\n1.62\n89.7 ± 1.5\nTPE-6FDA\n5.6\n13.4\n2.4\n1.94\n89.9 ± 1.3",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "APAB",
+      "smiles": "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.296845,
-        0.132383,
-        0.926844,
-        0.216525
+        0.594682,
+        0.795828,
+        0.776111,
+        0.82196
       ],
       "bbox_pdf": [
-        176.7049560546875,
-        111.45231628417969,
-        551.728271484375,
-        182.29017639160156
+        354,
+        670,
+        462,
+        692
       ],
       "bbox_pixels": [
-        441.76,
-        278.63,
-        1379.32,
-        455.73
+        885.0,
+        1675.0,
+        1155.0,
+        1730.0
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "APAB",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "paragraph",
-      "content": "a Molecular weight of the polymers; unit: g mol−1.",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "ABHQ",
+      "smiles": "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.279524,
-        0.219738,
-        0.578779,
-        0.232641
+        0.594682,
+        0.820772,
+        0.776111,
+        0.855219
       ],
       "bbox_pdf": [
-        166.3939971923828,
-        184.99497985839844,
-        344.53350830078125,
-        195.85809326171875
+        354,
+        691,
+        462,
+        720
       ],
       "bbox_pixels": [
-        415.98,
-        462.49,
-        861.33,
-        489.65
+        885.0,
+        1727.5,
+        1155.0,
+        1800.0
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "ABHQ",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "paragraph",
-      "content": "The chemical structures of the PI films were characterized by FT-IR spectroscopy, and\nthe corresponding infrared spectra are shown in Figure 2. The FT-IR spectra of DABA-\n6FDA and PABA-6FDA exhibit a broad absorption band in the range of 3241–3552 cm−1,\nattributed to the N-H stretching vibration of the amide bonds. The characteristic peaks at\n1784 cm−1, 1718 cm−1, and 721 cm−1 correspond to the asymmetric stretching, symmetric\nstretching, and bending vibrations of the C=O groups in the imide rings, respectively.\nAdditionally, the peaks around 1658 cm−1 in the spectra of DABA-6FDA and PABA-6FDA\nare assigned to the C=O stretching vibration of amide bonds. The absorption band near\n1374 cm−1 corresponds to the C-N stretching vibration of the imide rings. Furthermore,\nthe peaks at 1545 cm−1 and 1318 cm−1 are attributed to the coupled in-plane bending (II\nband) and out-of-plane bending (III band) vibrations of the C-N and N-H bonds in the\namide groups. For APAB-6FDA and ABHQ-6FDA, the peaks at 1296 cm−1 and 1065 cm−1",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "ODA",
+      "smiles": "Nc1ccc(Oc2ccc(N)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.278686,
-        0.254423,
-        0.942452,
-        0.448176
+        0.594682,
+        0.855219,
+        0.776111,
+        0.878975
       ],
       "bbox_pdf": [
-        165.89500427246094,
-        214.1959228515625,
-        561.0191040039062,
-        377.31463623046875
+        354,
+        720,
+        462,
+        740
       ],
       "bbox_pixels": [
-        414.74,
-        535.49,
-        1402.55,
-        943.29
+        885.0,
+        1800.0,
+        1155.0,
+        1850.0
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "ODA",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "paragraph",
-      "content": "correspond to the asymmetric stretching vibration of the C-O-C ether groups and the single-\nbond C-O stretching vibration, respectively. Similarly, for ODA-6FDA and TPE-6FDA,\nthe absorption peaks at 1295 cm−1 and 1089 cm−1 are assigned to the asymmetric and\nsymmetric stretching vibrations of the C-O-C ether groups, respectively. Apart from PABA-\n6FDA and DABA-6FDA, which inherently contain amide bonds, no residual amide bond\npeaks were observed around 1650 cm−1 in the spectra of the other polymers, indicating the\ncomplete imidization of the polymers. These results confirm the successful synthesis of the\ntarget FPI films with fully imidized structures.",
-      "page": 7,
+      "type": "chemical_structure",
+      "content": "TPE",
+      "smiles": "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
+      "ocsr_status": "not_run",
+      "page": 6,
       "bbox": [
-        0.279022,
-        0.452981,
-        0.942307,
-        0.580533
+        0.594682,
+        0.878975,
+        0.776111,
+        0.900355
       ],
       "bbox_pdf": [
-        166.09500122070312,
-        381.3603210449219,
-        560.9326782226562,
-        488.7451171875
+        354,
+        740,
+        462,
+        758
       ],
       "bbox_pixels": [
-        415.24,
-        953.4,
-        1402.33,
-        1221.86
+        885.0,
+        1850.0,
+        1155.0,
+        1895.0
       ],
-      "image": "pdf_pages/page_07.png"
+      "image": "pdf_pages/page_06.png",
+      "bbox_method": "manual region checked against rendered PDF",
+      "label": "TPE",
+      "recognition_model": "ocsr-smiles",
+      "recognition_model_executed": false,
+      "smiles_provenance": "manual transcription; OCSR not run"
     },
     {
-      "type": "caption",
-      "content": "Figure 2. FT-IR spectra of the FPI films.",
+      "type": "figure",
+      "content": "Figure 2 (6种含氟聚酰亚胺 FPI 薄膜的 FT-IR 傅里叶变换红外光谱图)",
       "page": 7,
       "bbox": [
-        0.279524,
-        0.851715,
-        0.540738,
-        0.862466
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        717.05029296875,
-        321.8883361816406,
-        726.1015625
+        0.285,
+        0.592,
+        0.875,
+        0.842
       ],
       "bbox_pixels": [
-        415.98,
-        1792.63,
-        804.72,
-        1815.25
-      ],
-      "image": "pdf_pages/page_07.png"
-    },
-    {
-      "type": "title",
-      "content": "3.3. Solubility and Water Absorption of FPIs",
-      "page": 7,
-      "bbox": [
-        0.279524,
-        0.875703,
-        0.582983,
-        0.887537
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        737.2459716796875,
-        347.035888671875,
-        747.2085571289062
-      ],
-      "bbox_pixels": [
-        415.98,
-        1843.11,
-        867.59,
-        1868.02
-      ],
-      "image": "pdf_pages/page_07.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "The solubility properties of polymers are critical for their processability and potential\napplications. The solubility data for the six synthesized FPIs with different functional",
-      "page": 7,
-      "bbox": [
-        0.279524,
-        0.896036,
-        0.93953,
-        0.924412
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        754.3641357421875,
-        559.2796630859375,
-        778.2531127929688
-      ],
-      "bbox_pixels": [
-        415.98,
-        1885.91,
-        1398.2,
-        1945.63
+        424.4,
+        1246.2,
+        1302.9,
+        1772.4
       ],
       "image": "pdf_pages/page_07.png"
     },
@@ -1641,457 +1105,163 @@
     },
     {
       "type": "paragraph",
-      "content": "Polymers 2025, 17, 1505\n14 of 17",
-      "page": 14,
+      "content": "The chemical structures of the PI films were characterized by FT-IR spectroscopy, and\nthe corresponding infrared spectra are shown in Figure 2. The FT-IR spectra of DABA-\n6FDA and PABA-6FDA exhibit a broad absorption band in the range of 3241–3552 cm−1,\nattributed to the N-H stretching vibration of the amide bonds. The characteristic peaks at\n1784 cm−1, 1718 cm−1, and 721 cm−1 correspond to the asymmetric stretching, symmetric\nstretching, and bending vibrations of the C=O groups in the imide rings, respectively.\nAdditionally, the peaks around 1658 cm−1 in the spectra of DABA-6FDA and PABA-6FDA\nare assigned to the C=O stretching vibration of amide bonds. The absorption band near\n1374 cm−1 corresponds to the C-N stretching vibration of the imide rings. Furthermore,\nthe peaks at 1545 cm−1 and 1318 cm−1 are attributed to the coupled in-plane bending (II\nband) and out-of-plane bending (III band) vibrations of the C-N and N-H bonds in the\namide groups. For APAB-6FDA and ABHQ-6FDA, the peaks at 1296 cm−1 and 1065 cm−1",
+      "page": 7,
       "bbox": [
-        0.059584,
-        0.042646,
-        0.939858,
-        0.054643
+        0.278686,
+        0.254423,
+        0.942452,
+        0.448176
       ],
       "bbox_pdf": [
-        35.46900177001953,
-        35.9029541015625,
-        559.4750366210938,
-        46.003108978271484
+        165.89500427246094,
+        214.1959228515625,
+        561.0191040039062,
+        377.31463623046875
       ],
       "bbox_pixels": [
-        88.67,
-        89.76,
-        1398.69,
-        115.01
+        414.74,
+        535.49,
+        1402.55,
+        943.29
       ],
-      "image": "pdf_pages/page_14.png"
+      "image": "pdf_pages/page_07.png"
     },
     {
       "type": "paragraph",
-      "content": "ester groups exhibiting inherent rigidity and aggregation orientation. These structural\ncharacteristics endow FPEsIs with superior thermal dimensional stability compared to\nFPEIs. Furthermore, the incremental incorporation of ester functionalities was observed to\ninduce a further reduction in the CTE of FPIs.",
-      "page": 14,
+      "content": "correspond to the asymmetric stretching vibration of the C-O-C ether groups and the single-\nbond C-O stretching vibration, respectively. Similarly, for ODA-6FDA and TPE-6FDA,\nthe absorption peaks at 1295 cm−1 and 1089 cm−1 are assigned to the asymmetric and\nsymmetric stretching vibrations of the C-O-C ether groups, respectively. Apart from PABA-\n6FDA and DABA-6FDA, which inherently contain amide bonds, no residual amide bond\npeaks were observed around 1650 cm−1 in the spectra of the other polymers, indicating the\ncomplete imidization of the polymers. These results confirm the successful synthesis of the\ntarget FPI films with fully imidized structures.",
+      "page": 7,
       "bbox": [
-        0.279524,
-        0.088623,
-        0.939519,
-        0.150171
+        0.279022,
+        0.452981,
+        0.942307,
+        0.580533
       ],
       "bbox_pdf": [
-        166.3939971923828,
-        74.61040496826172,
-        559.2730712890625,
-        126.42708587646484
-      ],
-      "bbox_pixels": [
-        415.98,
-        186.53,
-        1398.18,
-        316.07
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "caption",
-      "content": "Table 5. Thermal and mechanical performance of FPI films.",
-      "page": 14,
-      "bbox": [
-        0.279027,
-        0.165383,
-        0.673786,
-        0.176134
-      ],
-      "bbox_pdf": [
-        166.09799194335938,
-        139.23434448242188,
-        401.08837890625,
-        148.2855987548828
+        166.09500122070312,
+        381.3603210449219,
+        560.9326782226562,
+        488.7451171875
       ],
       "bbox_pixels": [
         415.24,
-        348.09,
-        1002.72,
-        370.71
+        953.4,
+        1402.33,
+        1221.86
       ],
-      "image": "pdf_pages/page_14.png"
+      "image": "pdf_pages/page_07.png"
     },
     {
       "type": "paragraph",
-      "content": "Polymers\nTg\n(◦C) a",
-      "page": 14,
-      "bbox": [
-        0.09118,
-        0.192929,
-        0.257185,
-        0.219116
-      ],
-      "bbox_pdf": [
-        54.277000427246094,
-        162.42526245117188,
-        153.09580993652344,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        135.69,
-        406.06,
-        382.74,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Td5%",
-      "page": 14,
-      "bbox": [
-        0.303691,
-        0.191177,
-        0.341247,
-        0.206893
-      ],
-      "bbox_pdf": [
-        180.77999877929688,
-        160.9501953125,
-        203.1359405517578,
-        174.1807861328125
-      ],
-      "bbox_pixels": [
-        451.95,
-        402.38,
-        507.84,
-        435.45
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "(◦C) b",
-      "page": 14,
-      "bbox": [
-        0.300613,
-        0.204469,
-        0.342639,
-        0.219442
-      ],
-      "bbox_pdf": [
-        178.94798278808594,
-        172.14071655273438,
-        203.96493530273438,
-        184.74575805664062
-      ],
-      "bbox_pixels": [
-        447.37,
-        430.35,
-        509.91,
-        461.86
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Td10%",
-      "page": 14,
-      "bbox": [
-        0.386086,
-        0.191177,
-        0.430002,
-        0.206893
-      ],
-      "bbox_pdf": [
-        229.82798767089844,
-        160.9501953125,
-        255.9697265625,
-        174.1807861328125
-      ],
-      "bbox_pixels": [
-        574.57,
-        402.38,
-        639.92,
-        435.45
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "(◦C) c",
-      "page": 14,
-      "bbox": [
-        0.386782,
-        0.204469,
-        0.427625,
-        0.219442
-      ],
-      "bbox_pdf": [
-        230.24197387695312,
-        172.14071655273438,
-        254.5547637939453,
-        184.74575805664062
-      ],
-      "bbox_pixels": [
-        575.6,
-        430.35,
-        636.39,
-        461.86
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "Rw\n(%) d",
-      "page": 14,
-      "bbox": [
-        0.474138,
-        0.192929,
-        0.51142,
-        0.219116
-      ],
-      "bbox_pdf": [
-        282.2429504394531,
-        162.42526245117188,
-        304.4357604980469,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        705.61,
-        406.06,
-        761.09,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "CTE\n(ppm/K) e",
-      "page": 14,
-      "bbox": [
-        0.547262,
-        0.193082,
-        0.621543,
-        0.219116
-      ],
-      "bbox_pdf": [
-        325.7719421386719,
-        162.5541534423828,
-        369.9897155761719,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        814.43,
-        406.39,
-        924.97,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "σ\n(MPa) f",
-      "page": 14,
-      "bbox": [
-        0.660675,
-        0.194184,
-        0.715569,
-        0.219116
-      ],
-      "bbox_pdf": [
-        393.2839050292969,
-        163.48182678222656,
-        425.96124267578125,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        983.21,
-        408.7,
-        1064.9,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "E\n(GPa) g",
-      "page": 14,
-      "bbox": [
-        0.764729,
-        0.192929,
-        0.818954,
-        0.219116
-      ],
-      "bbox_pdf": [
-        455.22491455078125,
-        162.42526245117188,
-        487.50372314453125,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        1138.06,
-        406.06,
-        1218.76,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "ε\n(%) h",
-      "page": 14,
-      "bbox": [
-        0.870873,
-        0.194184,
-        0.908155,
-        0.219116
-      ],
-      "bbox_pdf": [
-        518.409912109375,
-        163.48182678222656,
-        540.6027221679688,
-        184.47177124023438
-      ],
-      "bbox_pixels": [
-        1296.02,
-        408.7,
-        1351.51,
-        461.18
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "DABA-6FDA\n382\n471\n514\n52.7\n14.7\n219.4 ± 9.8\n3.1 ± 0.3\n16.7 ± 3.7\nPABA-6FDA\n388\n469\n503\n54.2\n11.2\n248.1 ± 11.2\n3.4 ± 0.3\n18.6 ± 4.5\nAPAB-6FDA\n337\n475\n514\n51.8\n37.5\n149.8 ± 9.5\n2.6 ± 0.4\n11.3 ± 1.8\nABHQ-6FDA\n344\n467\n495\n50.4\n32.3\n167.2 ± 7.4\n2.5 ± 0.3\n9.5 ± 1.6\nODA-6FDA\n320\n516\n539\n51.5\n49.5\n152.5 ± 6.8\n2.1 ± 0.1\n12.5 ± 1.8\nTPE-6FDA\n296\n489\n521\n50.2\n52.5\n161.6 ± 8.6\n2.3 ± 0.4\n14.3 ± 3.2",
-      "page": 14,
-      "bbox": [
-        0.077206,
-        0.226317,
-        0.926483,
-        0.31046
-      ],
-      "bbox_pdf": [
-        45.958984375,
-        190.5343475341797,
-        551.5133056640625,
-        261.3731994628906
-      ],
-      "bbox_pixels": [
-        114.9,
-        476.34,
-        1378.78,
-        653.43
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "a Tg: glass transition temperature tested by DMA. b Td5%: temperatures at 5% weight loss. c Td10%: temperatures\nat 10% weight loss. d Residual weight retention when heated to 800 ◦C in N2. e CTE: measured with TMA in the\ntemperature range of 50–200 ◦C. f Tensile strength. g Young’s moduli. h Elongation at break.",
-      "page": 14,
+      "content": "The solubility properties of polymers are critical for their processability and potential\napplications. The solubility data for the six synthesized FPIs with different functional",
+      "page": 7,
       "bbox": [
         0.279524,
-        0.316115,
-        0.939523,
-        0.353565
+        0.896036,
+        0.93953,
+        0.924412
       ],
       "bbox_pdf": [
         166.3939971923828,
-        266.1343078613281,
-        559.2752075195312,
-        297.6630859375
+        754.3641357421875,
+        559.2796630859375,
+        778.2531127929688
       ],
       "bbox_pixels": [
         415.98,
-        665.34,
-        1398.19,
-        744.16
+        1885.91,
+        1398.2,
+        1945.63
       ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "caption",
-      "content": "Figure 7. (a) DMA curve of FPI films; (b) TGA curve of FPI films; (c) TMA curve of FPI films.",
-      "page": 14,
-      "bbox": [
-        0.279524,
-        0.517425,
-        0.896963,
-        0.528177
-      ],
-      "bbox_pdf": [
-        166.3939971923828,
-        435.6153564453125,
-        533.9405517578125,
-        444.6666259765625
-      ],
-      "bbox_pixels": [
-        415.98,
-        1089.04,
-        1334.85,
-        1111.67
-      ],
-      "image": "pdf_pages/page_14.png"
-    },
-    {
-      "type": "paragraph",
-      "content": "To further investigate their mechanical performance, six FPI films containing different\nfunctional groups were evaluated using a universal testing machine, with the results sum-\nmarized in Table 5. Both the FPEsIs and FPEIs demonstrated good mechanical properties,\nwith ultimate tensile strengths of 149.8–167.2 MPa and 152.5–161.6 MPa, Young’s moduli of\n2.5–2.6 GPa and 2.1–2.3 GPa, and elongations at break of 9.5–11.3% and 12.5–14.3%, respec-\ntively. In contrast, the FPAIs exhibited significantly superior mechanical properties, owing\nto hydrogen bonding interactions that enhance intermolecular forces within the PI matrix.\nThese films achieved remarkably higher ultimate tensile strengths of 219.4–248.1 MPa,\nYoung’s moduli of 3.1–3.4 GPa, and elongations at break of 16.7–18.6%. Overall, the incor-\nporation of amide groups into the PI backbone is more effective in enhancing mechanical\nperformance than that of ether or ester groups.",
-      "page": 14,
-      "bbox": [
-        0.27882,
-        0.544958,
-        0.942452,
-        0.722156
-      ],
-      "bbox_pdf": [
-        165.97500610351562,
-        458.7948913574219,
-        561.0189208984375,
-        607.97607421875
-      ],
-      "bbox_pixels": [
-        414.94,
-        1146.99,
-        1402.55,
-        1519.94
-      ],
-      "image": "pdf_pages/page_14.png"
+      "image": "pdf_pages/page_07.png"
     },
     {
       "type": "title",
-      "content": "4. Conclusions",
-      "page": 14,
+      "content": "3.3. Solubility and Water Absorption of FPIs",
+      "page": 7,
       "bbox": [
         0.279524,
-        0.739234,
-        0.414585,
-        0.753434
+        0.875703,
+        0.582983,
+        0.887537
       ],
       "bbox_pdf": [
         166.3939971923828,
-        622.353759765625,
-        246.79270935058594,
-        634.3089599609375
+        737.2459716796875,
+        347.035888671875,
+        747.2085571289062
       ],
       "bbox_pixels": [
         415.98,
-        1555.88,
-        616.98,
-        1585.77
+        1843.11,
+        867.59,
+        1868.02
       ],
-      "image": "pdf_pages/page_14.png"
+      "image": "pdf_pages/page_07.png"
     },
     {
-      "type": "paragraph",
-      "content": "This study first synthesized a diamine monomer (PABA) and then selected five com-\nmercial diamines for homopolymerization with 6FDA dianhydride via thermal imidization,\nproducing six FPI films (FPAIs, FPEsIs, and FPEIs) containing distinct functional groups.\nThe systematic characterization of the dielectric, optical, thermal, and mechanical prop-\nerties revealed that the FPAIs exhibited the highest Dk and Df across both high- and\nlow-frequency ranges. In contrast, the FPEsIs and FPEIs demonstrated ultra-low-dielectric\nperformance, particularly achieving a Df as low as ~0.002 at high frequencies, with Dk\nvalues ranging from 2.8 to 3.3, alongside excellent dielectric humidity stability, underscor-\ning their significant application potential in 5G/6G communication systems. Regarding\noptical performance, the FPEsI films displayed optimal colorless transparency, with a",
-      "page": 14,
+      "type": "caption",
+      "content": "Table 1. Physical parameters of the FPIs.",
+      "page": 7,
       "bbox": [
-        0.279005,
-        0.761139,
-        0.942455,
-        0.921917
+        0.279027,
+        0.088282,
+        0.548962,
+        0.099033
       ],
       "bbox_pdf": [
-        166.0850067138672,
-        640.795654296875,
-        561.0206298828125,
-        776.153076171875
+        166.09800720214844,
+        74.32333374023438,
+        326.78387451171875,
+        83.37459564208984
       ],
       "bbox_pixels": [
-        415.21,
-        1601.99,
-        1402.55,
-        1940.38
+        415.25,
+        185.81,
+        816.96,
+        208.44
+      ],
+      "image": "pdf_pages/page_07.png"
+    },
+    {
+      "type": "caption",
+      "content": "Figure 2. FT-IR spectra of the FPI films.",
+      "page": 7,
+      "bbox": [
+        0.279524,
+        0.851715,
+        0.540738,
+        0.862466
+      ],
+      "bbox_pdf": [
+        166.3939971923828,
+        717.05029296875,
+        321.8883361816406,
+        726.1015625
+      ],
+      "bbox_pixels": [
+        415.98,
+        1792.63,
+        804.72,
+        1815.25
+      ],
+      "image": "pdf_pages/page_07.png"
+    },
+    {
+      "type": "figure",
+      "content": "Figure 7 ((a) DMA tan δ 曲线; (b) TGA 热重曲线; (c) TMA 热膨胀曲线)",
+      "page": 14,
+      "bbox": [
+        0.275,
+        0.372,
+        0.935,
+        0.508
+      ],
+      "bbox_pixels": [
+        409.5,
+        783.1,
+        1392.2,
+        1069.3
       ],
       "image": "pdf_pages/page_14.png"
     },
@@ -2287,296 +1457,172 @@
       "content_provenance": "Manually corrected against PDF Table 5; raw extraction retained."
     },
     {
-      "type": "figure",
-      "content": "Scheme 1",
-      "bbox_method": "manual region checked against rendered PDF",
-      "page": 5,
+      "type": "paragraph",
+      "content": "ester groups exhibiting inherent rigidity and aggregation orientation. These structural\ncharacteristics endow FPEsIs with superior thermal dimensional stability compared to\nFPEIs. Furthermore, the incremental incorporation of ester functionalities was observed to\ninduce a further reduction in the CTE of FPIs.",
+      "page": 14,
       "bbox": [
-        0.278862,
-        0.124719,
-        0.94074,
-        0.200739
+        0.279524,
+        0.088623,
+        0.939519,
+        0.150171
       ],
       "bbox_pdf": [
-        166,
-        105,
-        560,
-        169
+        166.3939971923828,
+        74.61040496826172,
+        559.2730712890625,
+        126.42708587646484
       ],
       "bbox_pixels": [
-        415.0,
-        262.5,
-        1400.0,
-        422.5
+        415.98,
+        186.53,
+        1398.18,
+        316.07
       ],
-      "image": "pdf_pages/page_05.png"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "figure",
-      "content": "Scheme 2",
-      "bbox_method": "manual region checked against rendered PDF",
-      "page": 6,
+      "type": "paragraph",
+      "content": "a Tg: glass transition temperature tested by DMA. b Td5%: temperatures at 5% weight loss. c Td10%: temperatures\nat 10% weight loss. d Residual weight retention when heated to 800 ◦C in N2. e CTE: measured with TMA in the\ntemperature range of 50–200 ◦C. f Tensile strength. g Young’s moduli. h Elongation at break.",
+      "page": 14,
       "bbox": [
-        0.278862,
-        0.688926,
-        0.774431,
-        0.906294
+        0.279524,
+        0.316115,
+        0.939523,
+        0.353565
       ],
       "bbox_pdf": [
-        166,
-        580,
-        461,
-        763
+        166.3939971923828,
+        266.1343078613281,
+        559.2752075195312,
+        297.6630859375
       ],
       "bbox_pixels": [
-        415.0,
-        1450.0,
-        1152.5,
-        1907.5
+        415.98,
+        665.34,
+        1398.19,
+        744.16
       ],
-      "image": "pdf_pages/page_06.png"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "figure",
-      "content": "Figure 1",
-      "bbox_method": "manual region checked against rendered PDF",
-      "page": 6,
+      "type": "paragraph",
+      "content": "To further investigate their mechanical performance, six FPI films containing different\nfunctional groups were evaluated using a universal testing machine, with the results sum-\nmarized in Table 5. Both the FPEsIs and FPEIs demonstrated good mechanical properties,\nwith ultimate tensile strengths of 149.8–167.2 MPa and 152.5–161.6 MPa, Young’s moduli of\n2.5–2.6 GPa and 2.1–2.3 GPa, and elongations at break of 9.5–11.3% and 12.5–14.3%, respec-\ntively. In contrast, the FPAIs exhibited significantly superior mechanical properties, owing\nto hydrogen bonding interactions that enhance intermolecular forces within the PI matrix.\nThese films achieved remarkably higher ultimate tensile strengths of 219.4–248.1 MPa,\nYoung’s moduli of 3.1–3.4 GPa, and elongations at break of 16.7–18.6%. Overall, the incor-\nporation of amide groups into the PI backbone is more effective in enhancing mechanical\nperformance than that of ether or ester groups.",
+      "page": 14,
       "bbox": [
-        0.278862,
-        0.320707,
-        0.930661,
-        0.50838
+        0.27882,
+        0.544958,
+        0.942452,
+        0.722156
       ],
       "bbox_pdf": [
-        166,
-        270,
-        554,
-        428
+        165.97500610351562,
+        458.7948913574219,
+        561.0189208984375,
+        607.97607421875
       ],
       "bbox_pixels": [
-        415.0,
-        675.0,
-        1385.0,
-        1070.0
+        414.94,
+        1146.99,
+        1402.55,
+        1519.94
       ],
-      "image": "pdf_pages/page_06.png"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "chemical_structure",
-      "content": "DABA",
-      "smiles": "Nc1ccc(C(=O)Nc2ccc(N)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
+      "type": "paragraph",
+      "content": "This study first synthesized a diamine monomer (PABA) and then selected five com-\nmercial diamines for homopolymerization with 6FDA dianhydride via thermal imidization,\nproducing six FPI films (FPAIs, FPEsIs, and FPEIs) containing distinct functional groups.\nThe systematic characterization of the dielectric, optical, thermal, and mechanical prop-\nerties revealed that the FPAIs exhibited the highest Dk and Df across both high- and\nlow-frequency ranges. In contrast, the FPEsIs and FPEIs demonstrated ultra-low-dielectric\nperformance, particularly achieving a Df as low as ~0.002 at high frequencies, with Dk\nvalues ranging from 2.8 to 3.3, alongside excellent dielectric humidity stability, underscor-\ning their significant application potential in 5G/6G communication systems. Regarding\noptical performance, the FPEsI films displayed optimal colorless transparency, with a",
+      "page": 14,
       "bbox": [
-        0.594682,
-        0.738814,
-        0.776111,
-        0.764946
+        0.279005,
+        0.761139,
+        0.942455,
+        0.921917
       ],
       "bbox_pdf": [
-        354,
-        622,
-        462,
-        644
+        166.0850067138672,
+        640.795654296875,
+        561.0206298828125,
+        776.153076171875
       ],
       "bbox_pixels": [
-        885.0,
-        1555.0,
-        1155.0,
-        1610.0
+        415.21,
+        1601.99,
+        1402.55,
+        1940.38
       ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "DABA",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "chemical_structure",
-      "content": "PABA",
-      "smiles": "Nc1ccc(C(=O)Nc2ccc(NC(=O)c3ccc(N)cc3)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
+      "type": "title",
+      "content": "4. Conclusions",
+      "page": 14,
       "bbox": [
-        0.594682,
-        0.766133,
-        0.776111,
-        0.797016
+        0.279524,
+        0.739234,
+        0.414585,
+        0.753434
       ],
       "bbox_pdf": [
-        354,
-        645,
-        462,
-        671
+        166.3939971923828,
+        622.353759765625,
+        246.79270935058594,
+        634.3089599609375
       ],
       "bbox_pixels": [
-        885.0,
-        1612.5,
-        1155.0,
-        1677.5
+        415.98,
+        1555.88,
+        616.98,
+        1585.77
       ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "PABA",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "chemical_structure",
-      "content": "APAB",
-      "smiles": "Nc1ccc(C(=O)Oc2ccc(N)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
+      "type": "caption",
+      "content": "Table 5. Thermal and mechanical performance of FPI films.",
+      "page": 14,
       "bbox": [
-        0.594682,
-        0.795828,
-        0.776111,
-        0.82196
+        0.279027,
+        0.165383,
+        0.673786,
+        0.176134
       ],
       "bbox_pdf": [
-        354,
-        670,
-        462,
-        692
+        166.09799194335938,
+        139.23434448242188,
+        401.08837890625,
+        148.2855987548828
       ],
       "bbox_pixels": [
-        885.0,
-        1675.0,
-        1155.0,
-        1730.0
+        415.24,
+        348.09,
+        1002.72,
+        370.71
       ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "APAB",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
+      "image": "pdf_pages/page_14.png"
     },
     {
-      "type": "chemical_structure",
-      "content": "ABHQ",
-      "smiles": "Nc1ccc(C(=O)Oc2ccc(OC(=O)c3ccc(N)cc3)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
+      "type": "caption",
+      "content": "Figure 7. (a) DMA curve of FPI films; (b) TGA curve of FPI films; (c) TMA curve of FPI films.",
+      "page": 14,
       "bbox": [
-        0.594682,
-        0.820772,
-        0.776111,
-        0.855219
+        0.279524,
+        0.517425,
+        0.896963,
+        0.528177
       ],
       "bbox_pdf": [
-        354,
-        691,
-        462,
-        720
+        166.3939971923828,
+        435.6153564453125,
+        533.9405517578125,
+        444.6666259765625
       ],
       "bbox_pixels": [
-        885.0,
-        1727.5,
-        1155.0,
-        1800.0
+        415.98,
+        1089.04,
+        1334.85,
+        1111.67
       ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "ABHQ",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
-    },
-    {
-      "type": "chemical_structure",
-      "content": "ODA",
-      "smiles": "Nc1ccc(Oc2ccc(N)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
-      "bbox": [
-        0.594682,
-        0.855219,
-        0.776111,
-        0.878975
-      ],
-      "bbox_pdf": [
-        354,
-        720,
-        462,
-        740
-      ],
-      "bbox_pixels": [
-        885.0,
-        1800.0,
-        1155.0,
-        1850.0
-      ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "ODA",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
-    },
-    {
-      "type": "chemical_structure",
-      "content": "TPE",
-      "smiles": "Nc1ccc(Oc2ccc(Oc3ccc(N)cc3)cc2)cc1",
-      "ocsr_status": "not_run",
-      "page": 6,
-      "bbox": [
-        0.594682,
-        0.878975,
-        0.776111,
-        0.900355
-      ],
-      "bbox_pdf": [
-        354,
-        740,
-        462,
-        758
-      ],
-      "bbox_pixels": [
-        885.0,
-        1850.0,
-        1155.0,
-        1895.0
-      ],
-      "image": "pdf_pages/page_06.png",
-      "bbox_method": "manual region checked against rendered PDF",
-      "label": "TPE",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "smiles_provenance": "manual transcription; OCSR not run"
-    },
-    {
-      "type": "chemical_structure",
-      "page": 6,
-      "label": "6FDA",
-      "content": "6FDA",
-      "smiles": "O=C1OC(=O)c2cc(C(c3ccc4c(c3)C(=O)OC4=O)(C(F)(F)F)C(F)(F)F)ccc12",
-      "bbox": [
-        0.42501293447904553,
-        0.6901138983607237,
-        0.5409255529733307,
-        0.7304992211563599
-      ],
-      "bbox_pdf": [
-        253,
-        581,
-        322,
-        615
-      ],
-      "bbox_pixels": [
-        632.5,
-        1452.5,
-        805.0,
-        1537.5
-      ],
-      "image": "pdf_pages/page_06.png",
-      "recognition_model": "ocsr-smiles",
-      "recognition_model_executed": false,
-      "ocsr_status": "not_run",
-      "smiles_provenance": "manual transcription; OCSR not run",
-      "bbox_method": "manual region checked against rendered PDF"
+      "image": "pdf_pages/page_14.png"
     }
   ]
 }
