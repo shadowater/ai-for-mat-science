@@ -1,0 +1,48 @@
+/* Keep the source and its inspection panel in the same viewport. */
+body { padding: 10px; }
+.container { max-width: none; }
+.topnav { padding: 8px 14px; margin-bottom: 8px; gap: 6px; }
+.mode-banner { padding: 10px 14px; margin-bottom: 10px; }
+.mode-banner h1 { font-size: 18px !important; }
+.mode-banner > div > p { display: none; }
+.big-mode-tabs { margin-top: 8px; }
+.big-tab { padding: 7px 12px; }
+.split-workbench { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; }
+.split-workbench > section { min-width: 0; }
+.pdf-viewer { position: static; padding: 12px; display: flex; flex-direction: column; }
+.pdf-toolbar { gap: 6px; margin-bottom: 6px; padding-bottom: 6px; }
+.page-btn { padding: 4px 7px; }
+.layer-toggles { gap: 4px; margin-bottom: 6px; }
+.pdf-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pdf-controls button { padding: 3px 10px; }
+.pdf-stage-wrap { flex: 1; min-height: 0; max-height: none; overflow: auto; overflow-anchor: none; scroll-behavior: auto; }
+.pdf-page-container { width: 150%; aspect-ratio: 1489 / 2105; background: white; }
+.inspector-column { overflow: auto; scroll-behavior: auto; }
+.inspector-column > .card { min-height: 100%; padding: 14px; }
+.pdf-viewer > .muted { font-size: 11px !important; }
+@media (min-width: 1001px) {
+  body { height: 100dvh; overflow: hidden; }
+  .container { height: 100%; display: flex; flex-direction: column; }
+  .topnav, .mode-banner { flex: none; }
+  .split-workbench { flex: 1; min-height: 0; align-items: stretch; }
+  .pdf-viewer, .inspector-column { height: 100%; min-height: 0; }
+}
+@media (max-width: 1000px) {
+  .split-workbench { grid-template-columns: minmax(0, 1fr); }
+  .pdf-viewer { height: 70dvh; min-height: 420px; }
+  .inspector-column { overflow: visible; }
+}
+
+/* Keep selected text readable under the outline. */
+.bbox-rect.selected { fill-opacity: .08 !important; }
+.bbox-pulse { fill-opacity: .05 !important; }
+.parsed-table th, .parsed-table td { white-space: nowrap; padding: 6px 8px; }
+
+/* Compare the unmodified paper image with the editable molecular structure. */
+#ketcherModal .modal-dialog { max-width: 1440px; width: 96vw; }
+.modal-compare-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: stretch; }
+.modal-source-panel { padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: #f8fbfc; min-width: 0; }
+.modal-source-image { display: flex; align-items: center; justify-content: center; min-height: 230px; background: white; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+#modalSourceCanvas { width: 100%; height: auto; }
+#modalKetcherIframe { height: min(560px, 65dvh) !important; min-height: 430px; }
+@media(max-width:800px) { .modal-compare-grid { grid-template-columns: minmax(0,1fr); } }
