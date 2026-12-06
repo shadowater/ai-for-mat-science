@@ -14,4 +14,8 @@
 
 ## 单元 B：科研绘图与图像组合
 
-当前为大纲阶段，见 [Readmd.md](Readmd.md)。与单元 A 不存在数据或完成顺序依赖。
+**[进入科研绘图教学包](plotting/README.md)**
+
+已提供 Nature 化学材料图例、作者 Source Data 重绘、Matplotlib 多图型示例、带结构与峰对应标注的 NMR 自动绘图、讲义、练习、课件、参考图册和交互工作台。最后简要介绍 Seaborn 与 Agent 调用 Origin。
+
+在 `lesson04/plotting` 目录运行 `python -m http.server 8005 --bind 127.0.0.1`，打开 `http://localhost:8005/reader/`。与单元 A 不存在数据或完成顺序依赖。

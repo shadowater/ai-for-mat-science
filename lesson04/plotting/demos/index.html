@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科研绘图工作台</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div><small>AI FOR MATERIALS SCIENCE · LESSON 04 B</small><h1>科研绘图工作台</h1><p>先拆解图的要素，再让 Agent 完成可重复运行的绘图。</p></div><a href="../reader/">阅读讲义 ↗</a></header>
+<main><section><h2>01 · 图的要素与外观</h2><p>以下实时预览使用作者 Source Data；网页由 Canvas 绘制，最终图由随课 Matplotlib 脚本生成。</p><div class="layout"><div><canvas id="chart" width="900" height="540" aria-label="PAA-PP 应力应变曲线"></canvas><p id="provenance"></p></div><aside>
+<label>线宽 <input id="width" type="range" min="1" max="5" step=".5" value="2"><output id="widthValue">2</output></label>
+<label>字号 <input id="font" type="range" min="12" max="24" value="16"><output id="fontValue">16</output></label>
+<label>配色 <select id="palette"><option value="color">分组颜色</option><option value="gray">灰度 + 线型</option></select></label>
+<label><input type="checkbox" id="legend" checked> 显示图例</label><label><input type="checkbox" id="units" checked> 显示单位</label>
+<div id="parts"></div><p id="explain" aria-live="polite">点击图的要素，查看它对应的 Matplotlib 操作。</p><button id="download">导出绘图需求 JSON</button><button id="reset">恢复默认</button></aside></div></section>
+<section><h2>02 · 图型与论文参考</h2><label>选择图型 <select id="gallery"></select></label><p id="caption"></p><div class="compare"><figure><figcaption>随课脚本已生成的结果</figcaption><img id="result" alt="绘图示例"></figure><figure><figcaption id="refCaption">论文原图</figcaption><a id="referenceLink" target="_blank" rel="noopener"><img id="reference" alt="论文参考图"></a></figure></div></section>
+<section><h2>03 · 分子与峰标签</h2><p>以下 3 个谱是教学模拟。结构与峰的标签来自同一份映射表，点击表行查看相应质子群。</p><label>分子 <select id="molecule"></select></label><img id="nmr" class="nmr" alt="分子结构与 NMR 峰对应"><div class="table-wrap"><table><thead><tr><th>标签</th><th>Atom-map ID</th><th>δ / ppm</th><th>质子数</th><th>裂分</th></tr></thead><tbody id="mapping"></tbody></table></div><p id="groupInfo" aria-live="polite"></p><a id="nmrVector">下载组合图 SVG</a></section>
+<footer>数据、参考图与适用范围：<a href="../reader/?doc=sources">来源说明</a> · <a href="../reader/?doc=exercise">学生任务单</a></footer></main><script src="app.js"></script></body></html>

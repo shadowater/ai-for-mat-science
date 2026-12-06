@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "source_curve_points_compared": 1329,
+  "property_values_compared": 35,
+  "nmr": [
+    {
+      "id": "ethyl-acetate",
+      "integrated_areas": [
+        2.998235794591879,
+        1.9992116273435472,
+        2.997398356868422
+      ],
+      "expected_nH": [
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "ethanol",
+      "integrated_areas": [
+        2.9972868820657412,
+        1.9991759750302323,
+        0.9995036749831164
+      ],
+      "expected_nH": [
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "id": "acetone",
+      "integrated_areas": [
+        5.996627896344293
+      ],
+      "expected_nH": [
+        6
+      ]
+    }
+  ],
+  "imported_csv_roundtrip": true,
+  "invalid_map_rejected": true,
+  "nonmonotonic_ppm_rejected": true,
+  "reference_hashes": 12,
+  "origin": "syntax only; no installed Origin session tested"
+}

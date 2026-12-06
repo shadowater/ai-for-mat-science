@@ -1,0 +1,5 @@
+Lute 1.7.3, B3log / 88250, Mulan PSL v2.
+Unmodified copy from lesson03/reader/vendor/lute.min.js.
+Upstream: https://github.com/88250/lute
+SHA256: e61544294ff21b9294b6321f2ccae5fe22b6d5cfe3f073b1a3d62223f326b8b8
+License retained as LUTE-LICENSE. No runtime CDN requests.

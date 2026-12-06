@@ -1,0 +1,6741 @@
+{
+  "kind": "publisher_source_data",
+  "doi": "10.1038/s41586-024-07564-0",
+  "source": "references/glassy-source-fig1.xlsx",
+  "sha256": "96981ec7bd77d2487b2d54facfa6c0a1cb0ea8ac1d5d591ab4de976aed28d90d",
+  "sheets": [
+    "Fig. 1b",
+    "Fig. 1c"
+  ],
+  "policy": "Preserve row order and negative values; omit only empty XY pairs. Error columns are STDEV; replicate count not inferred.",
+  "curves": [
+    {
+      "concentration_M": 5,
+      "source_columns": [
+        "A",
+        "B"
+      ],
+      "points": [
+        {
+          "strain": 1e-05,
+          "stress_MPa": -0.00401,
+          "source_row": 3
+        },
+        {
+          "strain": 0.00929,
+          "stress_MPa": 1.26161,
+          "source_row": 4
+        },
+        {
+          "strain": 0.01993,
+          "stress_MPa": 2.51489,
+          "source_row": 5
+        },
+        {
+          "strain": 0.03408,
+          "stress_MPa": 2.92465,
+          "source_row": 6
+        },
+        {
+          "strain": 0.04804,
+          "stress_MPa": 3.19527,
+          "source_row": 7
+        },
+        {
+          "strain": 0.06196,
+          "stress_MPa": 3.35512,
+          "source_row": 8
+        },
+        {
+          "strain": 0.07581,
+          "stress_MPa": 3.42907,
+          "source_row": 9
+        },
+        {
+          "strain": 0.08969,
+          "stress_MPa": 3.47369,
+          "source_row": 10
+        },
+        {
+          "strain": 0.10363,
+          "stress_MPa": 3.52185,
+          "source_row": 11
+        },
+        {
+          "strain": 0.11745,
+          "stress_MPa": 3.52838,
+          "source_row": 12
+        },
+        {
+          "strain": 0.13139,
+          "stress_MPa": 3.54482,
+          "source_row": 13
+        },
+        {
+          "strain": 0.14529,
+          "stress_MPa": 3.55128,
+          "source_row": 14
+        },
+        {
+          "strain": 0.15918,
+          "stress_MPa": 3.5422,
+          "source_row": 15
+        },
+        {
+          "strain": 0.17307,
+          "stress_MPa": 3.53608,
+          "source_row": 16
+        },
+        {
+          "strain": 0.18692,
+          "stress_MPa": 3.51737,
+          "source_row": 17
+        },
+        {
+          "strain": 0.20084,
+          "stress_MPa": 3.516,
+          "source_row": 18
+        },
+        {
+          "strain": 0.21469,
+          "stress_MPa": 3.47903,
+          "source_row": 19
+        },
+        {
+          "strain": 0.22864,
+          "stress_MPa": 3.47523,
+          "source_row": 20
+        },
+        {
+          "strain": 0.24249,
+          "stress_MPa": 3.45409,
+          "source_row": 21
+        },
+        {
+          "strain": 0.25639,
+          "stress_MPa": 3.45147,
+          "source_row": 22
+        },
+        {
+          "strain": 0.27031,
+          "stress_MPa": 3.44412,
+          "source_row": 23
+        },
+        {
+          "strain": 0.28416,
+          "stress_MPa": 3.42262,
+          "source_row": 24
+        },
+        {
+          "strain": 0.29804,
+          "stress_MPa": 3.398,
+          "source_row": 25
+        },
+        {
+          "strain": 0.31191,
+          "stress_MPa": 3.37892,
+          "source_row": 26
+        },
+        {
+          "strain": 0.32586,
+          "stress_MPa": 3.36858,
+          "source_row": 27
+        },
+        {
+          "strain": 0.33974,
+          "stress_MPa": 3.34596,
+          "source_row": 28
+        },
+        {
+          "strain": 0.35363,
+          "stress_MPa": 3.32817,
+          "source_row": 29
+        },
+        {
+          "strain": 0.36751,
+          "stress_MPa": 3.31511,
+          "source_row": 30
+        },
+        {
+          "strain": 0.38143,
+          "stress_MPa": 3.30228,
+          "source_row": 31
+        },
+        {
+          "strain": 0.39531,
+          "stress_MPa": 3.29306,
+          "source_row": 32
+        },
+        {
+          "strain": 0.40918,
+          "stress_MPa": 3.27752,
+          "source_row": 33
+        },
+        {
+          "strain": 0.42305,
+          "stress_MPa": 3.26069,
+          "source_row": 34
+        },
+        {
+          "strain": 0.43692,
+          "stress_MPa": 3.24295,
+          "source_row": 35
+        },
+        {
+          "strain": 0.45087,
+          "stress_MPa": 3.23595,
+          "source_row": 36
+        },
+        {
+          "strain": 0.46468,
+          "stress_MPa": 3.20286,
+          "source_row": 37
+        },
+        {
+          "strain": 0.47862,
+          "stress_MPa": 3.2012,
+          "source_row": 38
+        },
+        {
+          "strain": 0.49249,
+          "stress_MPa": 3.18736,
+          "source_row": 39
+        },
+        {
+          "strain": 0.50646,
+          "stress_MPa": 3.18493,
+          "source_row": 40
+        },
+        {
+          "strain": 0.52028,
+          "stress_MPa": 3.16698,
+          "source_row": 41
+        },
+        {
+          "strain": 0.53413,
+          "stress_MPa": 3.14854,
+          "source_row": 42
+        },
+        {
+          "strain": 0.54807,
+          "stress_MPa": 3.14109,
+          "source_row": 43
+        },
+        {
+          "strain": 0.56195,
+          "stress_MPa": 3.1285,
+          "source_row": 44
+        },
+        {
+          "strain": 0.57583,
+          "stress_MPa": 3.11429,
+          "source_row": 45
+        },
+        {
+          "strain": 0.58968,
+          "stress_MPa": 3.0991,
+          "source_row": 46
+        },
+        {
+          "strain": 0.60367,
+          "stress_MPa": 3.09713,
+          "source_row": 47
+        },
+        {
+          "strain": 0.61753,
+          "stress_MPa": 3.08463,
+          "source_row": 48
+        },
+        {
+          "strain": 0.63138,
+          "stress_MPa": 3.07525,
+          "source_row": 49
+        },
+        {
+          "strain": 0.64529,
+          "stress_MPa": 3.07388,
+          "source_row": 50
+        },
+        {
+          "strain": 0.65917,
+          "stress_MPa": 3.05778,
+          "source_row": 51
+        },
+        {
+          "strain": 0.67311,
+          "stress_MPa": 3.05432,
+          "source_row": 52
+        },
+        {
+          "strain": 0.68684,
+          "stress_MPa": 3.02774,
+          "source_row": 53
+        },
+        {
+          "strain": 0.70082,
+          "stress_MPa": 3.028,
+          "source_row": 54
+        },
+        {
+          "strain": 0.71471,
+          "stress_MPa": 3.01862,
+          "source_row": 55
+        },
+        {
+          "strain": 0.72861,
+          "stress_MPa": 3.01203,
+          "source_row": 56
+        },
+        {
+          "strain": 0.74249,
+          "stress_MPa": 3.007,
+          "source_row": 57
+        },
+        {
+          "strain": 0.75642,
+          "stress_MPa": 3.00084,
+          "source_row": 58
+        },
+        {
+          "strain": 0.7703,
+          "stress_MPa": 2.98799,
+          "source_row": 59
+        },
+        {
+          "strain": 0.78414,
+          "stress_MPa": 2.9837,
+          "source_row": 60
+        },
+        {
+          "strain": 0.79805,
+          "stress_MPa": 2.98573,
+          "source_row": 61
+        },
+        {
+          "strain": 0.81199,
+          "stress_MPa": 2.97295,
+          "source_row": 62
+        },
+        {
+          "strain": 0.82584,
+          "stress_MPa": 2.96765,
+          "source_row": 63
+        },
+        {
+          "strain": 0.83971,
+          "stress_MPa": 2.96588,
+          "source_row": 64
+        },
+        {
+          "strain": 0.85366,
+          "stress_MPa": 2.96663,
+          "source_row": 65
+        },
+        {
+          "strain": 0.86755,
+          "stress_MPa": 2.96199,
+          "source_row": 66
+        },
+        {
+          "strain": 0.8814,
+          "stress_MPa": 2.95436,
+          "source_row": 67
+        },
+        {
+          "strain": 0.89531,
+          "stress_MPa": 2.95174,
+          "source_row": 68
+        },
+        {
+          "strain": 0.90917,
+          "stress_MPa": 2.94701,
+          "source_row": 69
+        },
+        {
+          "strain": 0.92313,
+          "stress_MPa": 2.94495,
+          "source_row": 70
+        },
+        {
+          "strain": 0.9369,
+          "stress_MPa": 2.92838,
+          "source_row": 71
+        },
+        {
+          "strain": 0.95086,
+          "stress_MPa": 2.93557,
+          "source_row": 72
+        },
+        {
+          "strain": 0.96471,
+          "stress_MPa": 2.9288,
+          "source_row": 73
+        },
+        {
+          "strain": 0.97873,
+          "stress_MPa": 2.93194,
+          "source_row": 74
+        },
+        {
+          "strain": 0.9925,
+          "stress_MPa": 2.92421,
+          "source_row": 75
+        },
+        {
+          "strain": 1.00641,
+          "stress_MPa": 2.92872,
+          "source_row": 76
+        },
+        {
+          "strain": 1.02029,
+          "stress_MPa": 2.92148,
+          "source_row": 77
+        },
+        {
+          "strain": 1.03419,
+          "stress_MPa": 2.921,
+          "source_row": 78
+        },
+        {
+          "strain": 1.04805,
+          "stress_MPa": 2.92141,
+          "source_row": 79
+        },
+        {
+          "strain": 1.0619,
+          "stress_MPa": 2.91672,
+          "source_row": 80
+        },
+        {
+          "strain": 1.07584,
+          "stress_MPa": 2.91813,
+          "source_row": 81
+        },
+        {
+          "strain": 1.08968,
+          "stress_MPa": 2.91904,
+          "source_row": 82
+        },
+        {
+          "strain": 1.10364,
+          "stress_MPa": 2.92197,
+          "source_row": 83
+        },
+        {
+          "strain": 1.11752,
+          "stress_MPa": 2.91726,
+          "source_row": 84
+        },
+        {
+          "strain": 1.13141,
+          "stress_MPa": 2.9168,
+          "source_row": 85
+        },
+        {
+          "strain": 1.14534,
+          "stress_MPa": 2.91924,
+          "source_row": 86
+        },
+        {
+          "strain": 1.15916,
+          "stress_MPa": 2.92094,
+          "source_row": 87
+        },
+        {
+          "strain": 1.17306,
+          "stress_MPa": 2.92314,
+          "source_row": 88
+        },
+        {
+          "strain": 1.18687,
+          "stress_MPa": 2.91223,
+          "source_row": 89
+        },
+        {
+          "strain": 1.20084,
+          "stress_MPa": 2.9203,
+          "source_row": 90
+        },
+        {
+          "strain": 1.21471,
+          "stress_MPa": 2.9215,
+          "source_row": 91
+        },
+        {
+          "strain": 1.22861,
+          "stress_MPa": 2.92089,
+          "source_row": 92
+        },
+        {
+          "strain": 1.24249,
+          "stress_MPa": 2.92559,
+          "source_row": 93
+        },
+        {
+          "strain": 1.25644,
+          "stress_MPa": 2.93402,
+          "source_row": 94
+        },
+        {
+          "strain": 1.27029,
+          "stress_MPa": 2.93264,
+          "source_row": 95
+        },
+        {
+          "strain": 1.28416,
+          "stress_MPa": 2.93032,
+          "source_row": 96
+        },
+        {
+          "strain": 1.29806,
+          "stress_MPa": 2.93845,
+          "source_row": 97
+        },
+        {
+          "strain": 1.31191,
+          "stress_MPa": 2.93576,
+          "source_row": 98
+        },
+        {
+          "strain": 1.32583,
+          "stress_MPa": 2.94188,
+          "source_row": 99
+        },
+        {
+          "strain": 1.33974,
+          "stress_MPa": 2.94423,
+          "source_row": 100
+        },
+        {
+          "strain": 1.35362,
+          "stress_MPa": 2.94798,
+          "source_row": 101
+        },
+        {
+          "strain": 1.36751,
+          "stress_MPa": 2.95156,
+          "source_row": 102
+        },
+        {
+          "strain": 1.38139,
+          "stress_MPa": 2.96464,
+          "source_row": 103
+        },
+        {
+          "strain": 1.39533,
+          "stress_MPa": 2.96619,
+          "source_row": 104
+        },
+        {
+          "strain": 1.40916,
+          "stress_MPa": 2.96252,
+          "source_row": 105
+        },
+        {
+          "strain": 1.42308,
+          "stress_MPa": 2.96906,
+          "source_row": 106
+        },
+        {
+          "strain": 1.43686,
+          "stress_MPa": 2.96842,
+          "source_row": 107
+        },
+        {
+          "strain": 1.45078,
+          "stress_MPa": 2.97042,
+          "source_row": 108
+        },
+        {
+          "strain": 1.4647,
+          "stress_MPa": 2.97876,
+          "source_row": 109
+        },
+        {
+          "strain": 1.47861,
+          "stress_MPa": 2.98331,
+          "source_row": 110
+        },
+        {
+          "strain": 1.49251,
+          "stress_MPa": 2.97942,
+          "source_row": 111
+        },
+        {
+          "strain": 1.50647,
+          "stress_MPa": 2.99258,
+          "source_row": 112
+        },
+        {
+          "strain": 1.52027,
+          "stress_MPa": 2.99723,
+          "source_row": 113
+        },
+        {
+          "strain": 1.53412,
+          "stress_MPa": 2.99723,
+          "source_row": 114
+        },
+        {
+          "strain": 1.54807,
+          "stress_MPa": 3.00162,
+          "source_row": 115
+        },
+        {
+          "strain": 1.56189,
+          "stress_MPa": 3.00523,
+          "source_row": 116
+        },
+        {
+          "strain": 1.57585,
+          "stress_MPa": 3.0096,
+          "source_row": 117
+        },
+        {
+          "strain": 1.5897,
+          "stress_MPa": 3.01269,
+          "source_row": 118
+        },
+        {
+          "strain": 1.60358,
+          "stress_MPa": 3.02613,
+          "source_row": 119
+        },
+        {
+          "strain": 1.61753,
+          "stress_MPa": 3.03665,
+          "source_row": 120
+        },
+        {
+          "strain": 1.63138,
+          "stress_MPa": 3.04182,
+          "source_row": 121
+        },
+        {
+          "strain": 1.64529,
+          "stress_MPa": 3.04816,
+          "source_row": 122
+        },
+        {
+          "strain": 1.65916,
+          "stress_MPa": 3.04594,
+          "source_row": 123
+        },
+        {
+          "strain": 1.67303,
+          "stress_MPa": 3.04929,
+          "source_row": 124
+        },
+        {
+          "strain": 1.68689,
+          "stress_MPa": 3.05842,
+          "source_row": 125
+        },
+        {
+          "strain": 1.70085,
+          "stress_MPa": 3.06877,
+          "source_row": 126
+        },
+        {
+          "strain": 1.71464,
+          "stress_MPa": 3.07184,
+          "source_row": 127
+        },
+        {
+          "strain": 1.72864,
+          "stress_MPa": 3.08576,
+          "source_row": 128
+        },
+        {
+          "strain": 1.7425,
+          "stress_MPa": 3.0913,
+          "source_row": 129
+        },
+        {
+          "strain": 1.7564,
+          "stress_MPa": 3.09533,
+          "source_row": 130
+        },
+        {
+          "strain": 1.77029,
+          "stress_MPa": 3.10401,
+          "source_row": 131
+        },
+        {
+          "strain": 1.78416,
+          "stress_MPa": 3.11285,
+          "source_row": 132
+        },
+        {
+          "strain": 1.79806,
+          "stress_MPa": 3.11894,
+          "source_row": 133
+        },
+        {
+          "strain": 1.81191,
+          "stress_MPa": 3.13526,
+          "source_row": 134
+        },
+        {
+          "strain": 1.82583,
+          "stress_MPa": 3.14847,
+          "source_row": 135
+        },
+        {
+          "strain": 1.83969,
+          "stress_MPa": 3.14748,
+          "source_row": 136
+        },
+        {
+          "strain": 1.85364,
+          "stress_MPa": 3.16444,
+          "source_row": 137
+        },
+        {
+          "strain": 1.86753,
+          "stress_MPa": 3.17387,
+          "source_row": 138
+        },
+        {
+          "strain": 1.88139,
+          "stress_MPa": 3.17656,
+          "source_row": 139
+        },
+        {
+          "strain": 1.89528,
+          "stress_MPa": 3.1892,
+          "source_row": 140
+        },
+        {
+          "strain": 1.90922,
+          "stress_MPa": 3.20252,
+          "source_row": 141
+        },
+        {
+          "strain": 1.92304,
+          "stress_MPa": 3.20726,
+          "source_row": 142
+        },
+        {
+          "strain": 1.93687,
+          "stress_MPa": 3.22308,
+          "source_row": 143
+        },
+        {
+          "strain": 1.95085,
+          "stress_MPa": 3.24074,
+          "source_row": 144
+        },
+        {
+          "strain": 1.96479,
+          "stress_MPa": 3.2446,
+          "source_row": 145
+        },
+        {
+          "strain": 1.97863,
+          "stress_MPa": 3.25169,
+          "source_row": 146
+        },
+        {
+          "strain": 1.99247,
+          "stress_MPa": 3.26178,
+          "source_row": 147
+        },
+        {
+          "strain": 2.00643,
+          "stress_MPa": 3.27341,
+          "source_row": 148
+        },
+        {
+          "strain": 2.02031,
+          "stress_MPa": 3.28962,
+          "source_row": 149
+        },
+        {
+          "strain": 2.03416,
+          "stress_MPa": 3.29936,
+          "source_row": 150
+        },
+        {
+          "strain": 2.04806,
+          "stress_MPa": 3.29592,
+          "source_row": 151
+        },
+        {
+          "strain": 2.06194,
+          "stress_MPa": 3.30863,
+          "source_row": 152
+        },
+        {
+          "strain": 2.07582,
+          "stress_MPa": 3.32726,
+          "source_row": 153
+        },
+        {
+          "strain": 2.08971,
+          "stress_MPa": 3.33225,
+          "source_row": 154
+        },
+        {
+          "strain": 2.10361,
+          "stress_MPa": 3.34832,
+          "source_row": 155
+        },
+        {
+          "strain": 2.11748,
+          "stress_MPa": 3.36178,
+          "source_row": 156
+        },
+        {
+          "strain": 2.13139,
+          "stress_MPa": 3.3653,
+          "source_row": 157
+        },
+        {
+          "strain": 2.14531,
+          "stress_MPa": 3.37891,
+          "source_row": 158
+        },
+        {
+          "strain": 2.15916,
+          "stress_MPa": 3.39077,
+          "source_row": 159
+        },
+        {
+          "strain": 2.17306,
+          "stress_MPa": 3.39531,
+          "source_row": 160
+        },
+        {
+          "strain": 2.18693,
+          "stress_MPa": 3.40224,
+          "source_row": 161
+        },
+        {
+          "strain": 2.20084,
+          "stress_MPa": 3.41775,
+          "source_row": 162
+        },
+        {
+          "strain": 2.21469,
+          "stress_MPa": 3.42318,
+          "source_row": 163
+        },
+        {
+          "strain": 2.22863,
+          "stress_MPa": 3.44733,
+          "source_row": 164
+        },
+        {
+          "strain": 2.24254,
+          "stress_MPa": 3.46673,
+          "source_row": 165
+        },
+        {
+          "strain": 2.25641,
+          "stress_MPa": 3.4727,
+          "source_row": 166
+        },
+        {
+          "strain": 2.27028,
+          "stress_MPa": 3.48703,
+          "source_row": 167
+        },
+        {
+          "strain": 2.28414,
+          "stress_MPa": 3.49544,
+          "source_row": 168
+        },
+        {
+          "strain": 2.29807,
+          "stress_MPa": 3.50726,
+          "source_row": 169
+        },
+        {
+          "strain": 2.31193,
+          "stress_MPa": 3.51637,
+          "source_row": 170
+        },
+        {
+          "strain": 2.32585,
+          "stress_MPa": 3.53475,
+          "source_row": 171
+        },
+        {
+          "strain": 2.33969,
+          "stress_MPa": 3.54452,
+          "source_row": 172
+        },
+        {
+          "strain": 2.35363,
+          "stress_MPa": 3.56216,
+          "source_row": 173
+        },
+        {
+          "strain": 2.3675,
+          "stress_MPa": 3.57876,
+          "source_row": 174
+        },
+        {
+          "strain": 2.38139,
+          "stress_MPa": 3.58974,
+          "source_row": 175
+        },
+        {
+          "strain": 2.39532,
+          "stress_MPa": 3.6032,
+          "source_row": 176
+        },
+        {
+          "strain": 2.40918,
+          "stress_MPa": 3.6174,
+          "source_row": 177
+        },
+        {
+          "strain": 2.42304,
+          "stress_MPa": 3.63228,
+          "source_row": 178
+        },
+        {
+          "strain": 2.43689,
+          "stress_MPa": 3.64105,
+          "source_row": 179
+        },
+        {
+          "strain": 2.45087,
+          "stress_MPa": 3.66828,
+          "source_row": 180
+        },
+        {
+          "strain": 2.46473,
+          "stress_MPa": 3.68057,
+          "source_row": 181
+        },
+        {
+          "strain": 2.47852,
+          "stress_MPa": 3.68773,
+          "source_row": 182
+        },
+        {
+          "strain": 2.49252,
+          "stress_MPa": 3.7106,
+          "source_row": 183
+        },
+        {
+          "strain": 2.50639,
+          "stress_MPa": 3.73114,
+          "source_row": 184
+        },
+        {
+          "strain": 2.52029,
+          "stress_MPa": 3.73906,
+          "source_row": 185
+        },
+        {
+          "strain": 2.53418,
+          "stress_MPa": 3.75075,
+          "source_row": 186
+        },
+        {
+          "strain": 2.54806,
+          "stress_MPa": 3.7736,
+          "source_row": 187
+        },
+        {
+          "strain": 2.56191,
+          "stress_MPa": 3.7809,
+          "source_row": 188
+        },
+        {
+          "strain": 2.57585,
+          "stress_MPa": 3.79723,
+          "source_row": 189
+        },
+        {
+          "strain": 2.58975,
+          "stress_MPa": 3.8169,
+          "source_row": 190
+        },
+        {
+          "strain": 2.60366,
+          "stress_MPa": 3.82754,
+          "source_row": 191
+        },
+        {
+          "strain": 2.61753,
+          "stress_MPa": 3.85055,
+          "source_row": 192
+        },
+        {
+          "strain": 2.63141,
+          "stress_MPa": 3.8662,
+          "source_row": 193
+        },
+        {
+          "strain": 2.64528,
+          "stress_MPa": 3.87358,
+          "source_row": 194
+        },
+        {
+          "strain": 2.65915,
+          "stress_MPa": 3.89048,
+          "source_row": 195
+        },
+        {
+          "strain": 2.67309,
+          "stress_MPa": 3.91397,
+          "source_row": 196
+        },
+        {
+          "strain": 2.68688,
+          "stress_MPa": 3.91382,
+          "source_row": 197
+        },
+        {
+          "strain": 2.70095,
+          "stress_MPa": 3.93764,
+          "source_row": 198
+        },
+        {
+          "strain": 2.71472,
+          "stress_MPa": 3.96126,
+          "source_row": 199
+        },
+        {
+          "strain": 2.72864,
+          "stress_MPa": 3.97097,
+          "source_row": 200
+        },
+        {
+          "strain": 2.74248,
+          "stress_MPa": 3.98306,
+          "source_row": 201
+        },
+        {
+          "strain": 2.75646,
+          "stress_MPa": 4.00631,
+          "source_row": 202
+        },
+        {
+          "strain": 2.77028,
+          "stress_MPa": 4.02034,
+          "source_row": 203
+        },
+        {
+          "strain": 2.78412,
+          "stress_MPa": 4.03103,
+          "source_row": 204
+        },
+        {
+          "strain": 2.79805,
+          "stress_MPa": 4.05546,
+          "source_row": 205
+        },
+        {
+          "strain": 2.81198,
+          "stress_MPa": 4.06673,
+          "source_row": 206
+        },
+        {
+          "strain": 2.82584,
+          "stress_MPa": 4.07607,
+          "source_row": 207
+        },
+        {
+          "strain": 2.83969,
+          "stress_MPa": 4.09116,
+          "source_row": 208
+        },
+        {
+          "strain": 2.85364,
+          "stress_MPa": 4.11282,
+          "source_row": 209
+        },
+        {
+          "strain": 2.86745,
+          "stress_MPa": 4.12648,
+          "source_row": 210
+        },
+        {
+          "strain": 2.88137,
+          "stress_MPa": 4.14885,
+          "source_row": 211
+        },
+        {
+          "strain": 2.89528,
+          "stress_MPa": 4.16787,
+          "source_row": 212
+        },
+        {
+          "strain": 2.90919,
+          "stress_MPa": 4.17449,
+          "source_row": 213
+        },
+        {
+          "strain": 2.92309,
+          "stress_MPa": 4.20114,
+          "source_row": 214
+        },
+        {
+          "strain": 2.93688,
+          "stress_MPa": 4.20928,
+          "source_row": 215
+        },
+        {
+          "strain": 2.95084,
+          "stress_MPa": 4.22859,
+          "source_row": 216
+        },
+        {
+          "strain": 2.96472,
+          "stress_MPa": 4.24989,
+          "source_row": 217
+        },
+        {
+          "strain": 2.97871,
+          "stress_MPa": 4.26849,
+          "source_row": 218
+        },
+        {
+          "strain": 2.99249,
+          "stress_MPa": 4.27315,
+          "source_row": 219
+        },
+        {
+          "strain": 3.00642,
+          "stress_MPa": 4.29872,
+          "source_row": 220
+        },
+        {
+          "strain": 3.02029,
+          "stress_MPa": 4.31774,
+          "source_row": 221
+        },
+        {
+          "strain": 3.03417,
+          "stress_MPa": 4.3277,
+          "source_row": 222
+        },
+        {
+          "strain": 3.04806,
+          "stress_MPa": 4.35019,
+          "source_row": 223
+        },
+        {
+          "strain": 3.06191,
+          "stress_MPa": 4.36389,
+          "source_row": 224
+        },
+        {
+          "strain": 3.07585,
+          "stress_MPa": 4.37003,
+          "source_row": 225
+        },
+        {
+          "strain": 3.08962,
+          "stress_MPa": 4.38871,
+          "source_row": 226
+        },
+        {
+          "strain": 3.10363,
+          "stress_MPa": 4.41955,
+          "source_row": 227
+        },
+        {
+          "strain": 3.11753,
+          "stress_MPa": 4.43074,
+          "source_row": 228
+        },
+        {
+          "strain": 3.13142,
+          "stress_MPa": 4.45229,
+          "source_row": 229
+        },
+        {
+          "strain": 3.14531,
+          "stress_MPa": 4.47066,
+          "source_row": 230
+        },
+        {
+          "strain": 3.1592,
+          "stress_MPa": 4.48124,
+          "source_row": 231
+        },
+        {
+          "strain": 3.17303,
+          "stress_MPa": 4.49841,
+          "source_row": 232
+        },
+        {
+          "strain": 3.1869,
+          "stress_MPa": 4.52016,
+          "source_row": 233
+        },
+        {
+          "strain": 3.20081,
+          "stress_MPa": 4.53292,
+          "source_row": 234
+        },
+        {
+          "strain": 3.21471,
+          "stress_MPa": 4.55165,
+          "source_row": 235
+        },
+        {
+          "strain": 3.22857,
+          "stress_MPa": 4.56994,
+          "source_row": 236
+        },
+        {
+          "strain": 3.2425,
+          "stress_MPa": 4.58216,
+          "source_row": 237
+        },
+        {
+          "strain": 3.2564,
+          "stress_MPa": 4.6063,
+          "source_row": 238
+        },
+        {
+          "strain": 3.27033,
+          "stress_MPa": 4.6284,
+          "source_row": 239
+        },
+        {
+          "strain": 3.28413,
+          "stress_MPa": 4.64049,
+          "source_row": 240
+        },
+        {
+          "strain": 3.29804,
+          "stress_MPa": 4.65303,
+          "source_row": 241
+        },
+        {
+          "strain": 3.31193,
+          "stress_MPa": 4.67407,
+          "source_row": 242
+        },
+        {
+          "strain": 3.32585,
+          "stress_MPa": 4.69273,
+          "source_row": 243
+        },
+        {
+          "strain": 3.33965,
+          "stress_MPa": 4.70537,
+          "source_row": 244
+        },
+        {
+          "strain": 3.35364,
+          "stress_MPa": 4.72903,
+          "source_row": 245
+        },
+        {
+          "strain": 3.36754,
+          "stress_MPa": 4.74738,
+          "source_row": 246
+        },
+        {
+          "strain": 3.38146,
+          "stress_MPa": 4.75529,
+          "source_row": 247
+        },
+        {
+          "strain": 3.39529,
+          "stress_MPa": 4.77924,
+          "source_row": 248
+        },
+        {
+          "strain": 3.40916,
+          "stress_MPa": 4.79522,
+          "source_row": 249
+        },
+        {
+          "strain": 3.4231,
+          "stress_MPa": 4.80952,
+          "source_row": 250
+        },
+        {
+          "strain": 3.4369,
+          "stress_MPa": 4.83423,
+          "source_row": 251
+        },
+        {
+          "strain": 3.45083,
+          "stress_MPa": 4.84968,
+          "source_row": 252
+        },
+        {
+          "strain": 3.4647,
+          "stress_MPa": 4.86201,
+          "source_row": 253
+        },
+        {
+          "strain": 3.47864,
+          "stress_MPa": 4.88481,
+          "source_row": 254
+        },
+        {
+          "strain": 3.49248,
+          "stress_MPa": 4.89976,
+          "source_row": 255
+        },
+        {
+          "strain": 3.50639,
+          "stress_MPa": 4.91929,
+          "source_row": 256
+        },
+        {
+          "strain": 3.52031,
+          "stress_MPa": 4.94615,
+          "source_row": 257
+        },
+        {
+          "strain": 3.53414,
+          "stress_MPa": 4.96694,
+          "source_row": 258
+        },
+        {
+          "strain": 3.54806,
+          "stress_MPa": 4.98101,
+          "source_row": 259
+        },
+        {
+          "strain": 3.56193,
+          "stress_MPa": 5.00378,
+          "source_row": 260
+        },
+        {
+          "strain": 3.57586,
+          "stress_MPa": 5.02822,
+          "source_row": 261
+        },
+        {
+          "strain": 3.58968,
+          "stress_MPa": 5.04975,
+          "source_row": 262
+        },
+        {
+          "strain": 3.60354,
+          "stress_MPa": 5.07563,
+          "source_row": 263
+        },
+        {
+          "strain": 3.61749,
+          "stress_MPa": 5.10214,
+          "source_row": 264
+        },
+        {
+          "strain": 3.63139,
+          "stress_MPa": 5.1159,
+          "source_row": 265
+        },
+        {
+          "strain": 3.64532,
+          "stress_MPa": 5.1381,
+          "source_row": 266
+        },
+        {
+          "strain": 3.65918,
+          "stress_MPa": 5.16029,
+          "source_row": 267
+        },
+        {
+          "strain": 3.67301,
+          "stress_MPa": 5.17223,
+          "source_row": 268
+        },
+        {
+          "strain": 3.68689,
+          "stress_MPa": 5.19544,
+          "source_row": 269
+        },
+        {
+          "strain": 3.70085,
+          "stress_MPa": 5.22408,
+          "source_row": 270
+        },
+        {
+          "strain": 3.71478,
+          "stress_MPa": 5.24076,
+          "source_row": 271
+        },
+        {
+          "strain": 3.72857,
+          "stress_MPa": 5.25737,
+          "source_row": 272
+        },
+        {
+          "strain": 3.74251,
+          "stress_MPa": 5.2797,
+          "source_row": 273
+        },
+        {
+          "strain": 3.75642,
+          "stress_MPa": 5.30163,
+          "source_row": 274
+        },
+        {
+          "strain": 3.77031,
+          "stress_MPa": 5.31994,
+          "source_row": 275
+        },
+        {
+          "strain": 3.78416,
+          "stress_MPa": 5.34877,
+          "source_row": 276
+        },
+        {
+          "strain": 3.79805,
+          "stress_MPa": 5.36375,
+          "source_row": 277
+        },
+        {
+          "strain": 3.81191,
+          "stress_MPa": 5.37253,
+          "source_row": 278
+        },
+        {
+          "strain": 3.82586,
+          "stress_MPa": 5.40709,
+          "source_row": 279
+        },
+        {
+          "strain": 3.83969,
+          "stress_MPa": 5.41723,
+          "source_row": 280
+        },
+        {
+          "strain": 3.85364,
+          "stress_MPa": 5.44215,
+          "source_row": 281
+        },
+        {
+          "strain": 3.86751,
+          "stress_MPa": 5.46383,
+          "source_row": 282
+        },
+        {
+          "strain": 3.88143,
+          "stress_MPa": 5.47401,
+          "source_row": 283
+        },
+        {
+          "strain": 3.8953,
+          "stress_MPa": 5.48705,
+          "source_row": 284
+        },
+        {
+          "strain": 3.90916,
+          "stress_MPa": 5.51797,
+          "source_row": 285
+        },
+        {
+          "strain": 3.92307,
+          "stress_MPa": 5.54209,
+          "source_row": 286
+        },
+        {
+          "strain": 3.93698,
+          "stress_MPa": 5.55577,
+          "source_row": 287
+        },
+        {
+          "strain": 3.95085,
+          "stress_MPa": 5.58279,
+          "source_row": 288
+        },
+        {
+          "strain": 3.96468,
+          "stress_MPa": 5.59712,
+          "source_row": 289
+        },
+        {
+          "strain": 3.97865,
+          "stress_MPa": 5.61549,
+          "source_row": 290
+        },
+        {
+          "strain": 3.9925,
+          "stress_MPa": 5.6465,
+          "source_row": 291
+        },
+        {
+          "strain": 4.0064,
+          "stress_MPa": 5.65886,
+          "source_row": 292
+        },
+        {
+          "strain": 4.02029,
+          "stress_MPa": 5.67557,
+          "source_row": 293
+        },
+        {
+          "strain": 4.03413,
+          "stress_MPa": 5.69837,
+          "source_row": 294
+        },
+        {
+          "strain": 4.04805,
+          "stress_MPa": 5.72128,
+          "source_row": 295
+        },
+        {
+          "strain": 4.06191,
+          "stress_MPa": 5.73319,
+          "source_row": 296
+        },
+        {
+          "strain": 4.07582,
+          "stress_MPa": 5.76315,
+          "source_row": 297
+        },
+        {
+          "strain": 4.08968,
+          "stress_MPa": 5.78176,
+          "source_row": 298
+        },
+        {
+          "strain": 4.10366,
+          "stress_MPa": 5.80584,
+          "source_row": 299
+        },
+        {
+          "strain": 4.11752,
+          "stress_MPa": 5.82344,
+          "source_row": 300
+        },
+        {
+          "strain": 4.13141,
+          "stress_MPa": 5.84458,
+          "source_row": 301
+        },
+        {
+          "strain": 4.14531,
+          "stress_MPa": 5.85445,
+          "source_row": 302
+        },
+        {
+          "strain": 4.15916,
+          "stress_MPa": 5.87737,
+          "source_row": 303
+        },
+        {
+          "strain": 4.17303,
+          "stress_MPa": 5.90205,
+          "source_row": 304
+        },
+        {
+          "strain": 4.18686,
+          "stress_MPa": 5.92007,
+          "source_row": 305
+        },
+        {
+          "strain": 4.20086,
+          "stress_MPa": 5.94642,
+          "source_row": 306
+        },
+        {
+          "strain": 4.21474,
+          "stress_MPa": 5.96867,
+          "source_row": 307
+        },
+        {
+          "strain": 4.22859,
+          "stress_MPa": 5.98141,
+          "source_row": 308
+        },
+        {
+          "strain": 4.24246,
+          "stress_MPa": 6.00907,
+          "source_row": 309
+        },
+        {
+          "strain": 4.25641,
+          "stress_MPa": 6.03564,
+          "source_row": 310
+        },
+        {
+          "strain": 4.27034,
+          "stress_MPa": 6.04993,
+          "source_row": 311
+        },
+        {
+          "strain": 4.28419,
+          "stress_MPa": 6.06936,
+          "source_row": 312
+        },
+        {
+          "strain": 4.29806,
+          "stress_MPa": 6.09007,
+          "source_row": 313
+        },
+        {
+          "strain": 4.31194,
+          "stress_MPa": 6.11433,
+          "source_row": 314
+        },
+        {
+          "strain": 4.32584,
+          "stress_MPa": 6.1314,
+          "source_row": 315
+        },
+        {
+          "strain": 4.33971,
+          "stress_MPa": 6.16112,
+          "source_row": 316
+        },
+        {
+          "strain": 4.35362,
+          "stress_MPa": 6.17956,
+          "source_row": 317
+        },
+        {
+          "strain": 4.36753,
+          "stress_MPa": 6.19635,
+          "source_row": 318
+        },
+        {
+          "strain": 4.38143,
+          "stress_MPa": 6.22573,
+          "source_row": 319
+        },
+        {
+          "strain": 4.39531,
+          "stress_MPa": 6.23972,
+          "source_row": 320
+        },
+        {
+          "strain": 4.40916,
+          "stress_MPa": 6.26187,
+          "source_row": 321
+        },
+        {
+          "strain": 4.42305,
+          "stress_MPa": 6.2929,
+          "source_row": 322
+        },
+        {
+          "strain": 4.43684,
+          "stress_MPa": 6.30608,
+          "source_row": 323
+        },
+        {
+          "strain": 4.45086,
+          "stress_MPa": 6.32349,
+          "source_row": 324
+        },
+        {
+          "strain": 4.46471,
+          "stress_MPa": 6.35626,
+          "source_row": 325
+        },
+        {
+          "strain": 4.4786,
+          "stress_MPa": 6.37145,
+          "source_row": 326
+        },
+        {
+          "strain": 4.49249,
+          "stress_MPa": 6.38566,
+          "source_row": 327
+        },
+        {
+          "strain": 4.50643,
+          "stress_MPa": 6.41835,
+          "source_row": 328
+        },
+        {
+          "strain": 4.52023,
+          "stress_MPa": 6.44041,
+          "source_row": 329
+        },
+        {
+          "strain": 4.53414,
+          "stress_MPa": 6.46056,
+          "source_row": 330
+        },
+        {
+          "strain": 4.54807,
+          "stress_MPa": 6.48156,
+          "source_row": 331
+        },
+        {
+          "strain": 4.56196,
+          "stress_MPa": 6.50423,
+          "source_row": 332
+        },
+        {
+          "strain": 4.57583,
+          "stress_MPa": 6.51762,
+          "source_row": 333
+        },
+        {
+          "strain": 4.58968,
+          "stress_MPa": 6.55184,
+          "source_row": 334
+        },
+        {
+          "strain": 4.60363,
+          "stress_MPa": 6.57745,
+          "source_row": 335
+        },
+        {
+          "strain": 4.61757,
+          "stress_MPa": 6.59234,
+          "source_row": 336
+        },
+        {
+          "strain": 4.6314,
+          "stress_MPa": 6.61726,
+          "source_row": 337
+        },
+        {
+          "strain": 4.6453,
+          "stress_MPa": 6.64155,
+          "source_row": 338
+        },
+        {
+          "strain": 4.65919,
+          "stress_MPa": 6.65228,
+          "source_row": 339
+        },
+        {
+          "strain": 4.67306,
+          "stress_MPa": 6.67067,
+          "source_row": 340
+        },
+        {
+          "strain": 4.68689,
+          "stress_MPa": 6.69413,
+          "source_row": 341
+        },
+        {
+          "strain": 4.70082,
+          "stress_MPa": 6.71575,
+          "source_row": 342
+        },
+        {
+          "strain": 4.71473,
+          "stress_MPa": 6.7469,
+          "source_row": 343
+        },
+        {
+          "strain": 4.72863,
+          "stress_MPa": 6.77051,
+          "source_row": 344
+        },
+        {
+          "strain": 4.74251,
+          "stress_MPa": 6.78244,
+          "source_row": 345
+        },
+        {
+          "strain": 4.75641,
+          "stress_MPa": 6.81095,
+          "source_row": 346
+        },
+        {
+          "strain": 4.77031,
+          "stress_MPa": 6.83218,
+          "source_row": 347
+        },
+        {
+          "strain": 4.78419,
+          "stress_MPa": 6.84922,
+          "source_row": 348
+        },
+        {
+          "strain": 4.79806,
+          "stress_MPa": 6.87008,
+          "source_row": 349
+        },
+        {
+          "strain": 4.81193,
+          "stress_MPa": 6.90306,
+          "source_row": 350
+        },
+        {
+          "strain": 4.82586,
+          "stress_MPa": 6.92381,
+          "source_row": 351
+        },
+        {
+          "strain": 4.83969,
+          "stress_MPa": 6.93888,
+          "source_row": 352
+        },
+        {
+          "strain": 4.85361,
+          "stress_MPa": 6.96381,
+          "source_row": 353
+        },
+        {
+          "strain": 4.86754,
+          "stress_MPa": 6.98298,
+          "source_row": 354
+        },
+        {
+          "strain": 4.88142,
+          "stress_MPa": 7.00476,
+          "source_row": 355
+        },
+        {
+          "strain": 4.89534,
+          "stress_MPa": 7.03596,
+          "source_row": 356
+        },
+        {
+          "strain": 4.9091,
+          "stress_MPa": 7.04962,
+          "source_row": 357
+        },
+        {
+          "strain": 4.92309,
+          "stress_MPa": 7.06877,
+          "source_row": 358
+        },
+        {
+          "strain": 4.93689,
+          "stress_MPa": 7.08987,
+          "source_row": 359
+        },
+        {
+          "strain": 4.95089,
+          "stress_MPa": 7.1119,
+          "source_row": 360
+        },
+        {
+          "strain": 4.96469,
+          "stress_MPa": 7.12319,
+          "source_row": 361
+        },
+        {
+          "strain": 4.97862,
+          "stress_MPa": 7.15658,
+          "source_row": 362
+        },
+        {
+          "strain": 4.99249,
+          "stress_MPa": 7.17317,
+          "source_row": 363
+        },
+        {
+          "strain": 5.00641,
+          "stress_MPa": 7.19209,
+          "source_row": 364
+        },
+        {
+          "strain": 5.0203,
+          "stress_MPa": 7.22225,
+          "source_row": 365
+        },
+        {
+          "strain": 5.03415,
+          "stress_MPa": 7.23485,
+          "source_row": 366
+        },
+        {
+          "strain": 5.04807,
+          "stress_MPa": 7.25424,
+          "source_row": 367
+        },
+        {
+          "strain": 5.06189,
+          "stress_MPa": 7.27888,
+          "source_row": 368
+        },
+        {
+          "strain": 5.07586,
+          "stress_MPa": 7.29508,
+          "source_row": 369
+        },
+        {
+          "strain": 5.08971,
+          "stress_MPa": 7.31028,
+          "source_row": 370
+        },
+        {
+          "strain": 5.10363,
+          "stress_MPa": 7.33353,
+          "source_row": 371
+        },
+        {
+          "strain": 5.11757,
+          "stress_MPa": 7.35792,
+          "source_row": 372
+        },
+        {
+          "strain": 5.13143,
+          "stress_MPa": 7.37348,
+          "source_row": 373
+        },
+        {
+          "strain": 5.14528,
+          "stress_MPa": 7.39824,
+          "source_row": 374
+        },
+        {
+          "strain": 5.15915,
+          "stress_MPa": 7.41922,
+          "source_row": 375
+        },
+        {
+          "strain": 5.17306,
+          "stress_MPa": 7.43003,
+          "source_row": 376
+        },
+        {
+          "strain": 5.18687,
+          "stress_MPa": 7.44597,
+          "source_row": 377
+        },
+        {
+          "strain": 5.20087,
+          "stress_MPa": 7.46744,
+          "source_row": 378
+        },
+        {
+          "strain": 5.21473,
+          "stress_MPa": 7.4829,
+          "source_row": 379
+        },
+        {
+          "strain": 5.22863,
+          "stress_MPa": 7.50463,
+          "source_row": 380
+        },
+        {
+          "strain": 5.24254,
+          "stress_MPa": 7.52927,
+          "source_row": 381
+        },
+        {
+          "strain": 5.25641,
+          "stress_MPa": 7.54264,
+          "source_row": 382
+        },
+        {
+          "strain": 5.27031,
+          "stress_MPa": 7.55778,
+          "source_row": 383
+        },
+        {
+          "strain": 5.28412,
+          "stress_MPa": 7.58232,
+          "source_row": 384
+        },
+        {
+          "strain": 5.29808,
+          "stress_MPa": 7.59552,
+          "source_row": 385
+        },
+        {
+          "strain": 5.31189,
+          "stress_MPa": 7.61489,
+          "source_row": 386
+        },
+        {
+          "strain": 5.32584,
+          "stress_MPa": 7.64066,
+          "source_row": 387
+        },
+        {
+          "strain": 5.33968,
+          "stress_MPa": 7.65374,
+          "source_row": 388
+        },
+        {
+          "strain": 5.35362,
+          "stress_MPa": 7.67279,
+          "source_row": 389
+        },
+        {
+          "strain": 5.36752,
+          "stress_MPa": 7.7008,
+          "source_row": 390
+        },
+        {
+          "strain": 5.38141,
+          "stress_MPa": 7.71559,
+          "source_row": 391
+        },
+        {
+          "strain": 5.39528,
+          "stress_MPa": 7.72684,
+          "source_row": 392
+        },
+        {
+          "strain": 5.40916,
+          "stress_MPa": 7.74681,
+          "source_row": 393
+        },
+        {
+          "strain": 5.42306,
+          "stress_MPa": 7.76591,
+          "source_row": 394
+        },
+        {
+          "strain": 5.43689,
+          "stress_MPa": 7.78709,
+          "source_row": 395
+        },
+        {
+          "strain": 5.45089,
+          "stress_MPa": 7.81402,
+          "source_row": 396
+        },
+        {
+          "strain": 5.4647,
+          "stress_MPa": 7.82796,
+          "source_row": 397
+        },
+        {
+          "strain": 5.47864,
+          "stress_MPa": 7.84705,
+          "source_row": 398
+        },
+        {
+          "strain": 5.4925,
+          "stress_MPa": 7.87117,
+          "source_row": 399
+        },
+        {
+          "strain": 5.50647,
+          "stress_MPa": 7.88972,
+          "source_row": 400
+        },
+        {
+          "strain": 5.52028,
+          "stress_MPa": 7.90315,
+          "source_row": 401
+        },
+        {
+          "strain": 5.53414,
+          "stress_MPa": 7.92586,
+          "source_row": 402
+        },
+        {
+          "strain": 5.54806,
+          "stress_MPa": 7.93723,
+          "source_row": 403
+        },
+        {
+          "strain": 5.56194,
+          "stress_MPa": 7.95884,
+          "source_row": 404
+        },
+        {
+          "strain": 5.57585,
+          "stress_MPa": 7.98734,
+          "source_row": 405
+        },
+        {
+          "strain": 5.58968,
+          "stress_MPa": 8.00191,
+          "source_row": 406
+        },
+        {
+          "strain": 5.60362,
+          "stress_MPa": 8.02006,
+          "source_row": 407
+        },
+        {
+          "strain": 5.61754,
+          "stress_MPa": 8.04817,
+          "source_row": 408
+        },
+        {
+          "strain": 5.63142,
+          "stress_MPa": 8.06339,
+          "source_row": 409
+        },
+        {
+          "strain": 5.64531,
+          "stress_MPa": 8.07584,
+          "source_row": 410
+        },
+        {
+          "strain": 5.65919,
+          "stress_MPa": 8.09196,
+          "source_row": 411
+        },
+        {
+          "strain": 5.673,
+          "stress_MPa": 8.11284,
+          "source_row": 412
+        },
+        {
+          "strain": 5.68688,
+          "stress_MPa": 8.13197,
+          "source_row": 413
+        },
+        {
+          "strain": 5.70082,
+          "stress_MPa": 8.15473,
+          "source_row": 414
+        },
+        {
+          "strain": 5.71471,
+          "stress_MPa": 8.17634,
+          "source_row": 415
+        },
+        {
+          "strain": 5.72867,
+          "stress_MPa": 8.19245,
+          "source_row": 416
+        },
+        {
+          "strain": 5.74247,
+          "stress_MPa": 8.20855,
+          "source_row": 417
+        },
+        {
+          "strain": 5.75641,
+          "stress_MPa": 8.23272,
+          "source_row": 418
+        },
+        {
+          "strain": 5.77031,
+          "stress_MPa": 8.25035,
+          "source_row": 419
+        },
+        {
+          "strain": 5.78416,
+          "stress_MPa": 8.27203,
+          "source_row": 420
+        },
+        {
+          "strain": 5.79803,
+          "stress_MPa": 8.29512,
+          "source_row": 421
+        },
+        {
+          "strain": 5.81189,
+          "stress_MPa": 8.31242,
+          "source_row": 422
+        },
+        {
+          "strain": 5.82585,
+          "stress_MPa": 8.33015,
+          "source_row": 423
+        },
+        {
+          "strain": 5.83971,
+          "stress_MPa": 8.3573,
+          "source_row": 424
+        },
+        {
+          "strain": 5.85362,
+          "stress_MPa": 8.37018,
+          "source_row": 425
+        },
+        {
+          "strain": 5.86753,
+          "stress_MPa": 8.38813,
+          "source_row": 426
+        },
+        {
+          "strain": 5.88141,
+          "stress_MPa": 8.41082,
+          "source_row": 427
+        },
+        {
+          "strain": 5.89523,
+          "stress_MPa": 8.4239,
+          "source_row": 428
+        },
+        {
+          "strain": 5.90916,
+          "stress_MPa": 8.43813,
+          "source_row": 429
+        },
+        {
+          "strain": 5.92305,
+          "stress_MPa": 8.46743,
+          "source_row": 430
+        },
+        {
+          "strain": 5.9369,
+          "stress_MPa": 8.47814,
+          "source_row": 431
+        },
+        {
+          "strain": 5.9509,
+          "stress_MPa": 8.49798,
+          "source_row": 432
+        },
+        {
+          "strain": 5.9647,
+          "stress_MPa": 8.52314,
+          "source_row": 433
+        },
+        {
+          "strain": 5.9786,
+          "stress_MPa": 8.53642,
+          "source_row": 434
+        },
+        {
+          "strain": 5.99253,
+          "stress_MPa": 8.55545,
+          "source_row": 435
+        },
+        {
+          "strain": 6.00641,
+          "stress_MPa": 8.57868,
+          "source_row": 436
+        },
+        {
+          "strain": 6.02033,
+          "stress_MPa": 8.59516,
+          "source_row": 437
+        },
+        {
+          "strain": 6.03416,
+          "stress_MPa": 8.61123,
+          "source_row": 438
+        },
+        {
+          "strain": 6.04809,
+          "stress_MPa": 8.63367,
+          "source_row": 439
+        },
+        {
+          "strain": 6.06192,
+          "stress_MPa": 8.64432,
+          "source_row": 440
+        },
+        {
+          "strain": 6.07587,
+          "stress_MPa": 8.66203,
+          "source_row": 441
+        },
+        {
+          "strain": 6.08972,
+          "stress_MPa": 8.68616,
+          "source_row": 442
+        },
+        {
+          "strain": 6.10362,
+          "stress_MPa": 8.70534,
+          "source_row": 443
+        },
+        {
+          "strain": 6.11753,
+          "stress_MPa": 8.71852,
+          "source_row": 444
+        },
+        {
+          "strain": 6.13141,
+          "stress_MPa": 8.73595,
+          "source_row": 445
+        },
+        {
+          "strain": 6.14529,
+          "stress_MPa": 8.75137,
+          "source_row": 446
+        },
+        {
+          "strain": 6.15918,
+          "stress_MPa": 8.76309,
+          "source_row": 447
+        },
+        {
+          "strain": 6.17301,
+          "stress_MPa": 8.78307,
+          "source_row": 448
+        },
+        {
+          "strain": 6.1869,
+          "stress_MPa": 8.80211,
+          "source_row": 449
+        },
+        {
+          "strain": 6.20084,
+          "stress_MPa": 8.81627,
+          "source_row": 450
+        },
+        {
+          "strain": 6.21469,
+          "stress_MPa": 8.83363,
+          "source_row": 451
+        },
+        {
+          "strain": 6.22864,
+          "stress_MPa": 8.853,
+          "source_row": 452
+        },
+        {
+          "strain": 6.24256,
+          "stress_MPa": 8.86445,
+          "source_row": 453
+        },
+        {
+          "strain": 6.25642,
+          "stress_MPa": 8.88823,
+          "source_row": 454
+        },
+        {
+          "strain": 6.27028,
+          "stress_MPa": 8.90386,
+          "source_row": 455
+        },
+        {
+          "strain": 6.28415,
+          "stress_MPa": 8.92071,
+          "source_row": 456
+        },
+        {
+          "strain": 6.29814,
+          "stress_MPa": 8.9416,
+          "source_row": 457
+        },
+        {
+          "strain": 6.31191,
+          "stress_MPa": 8.96103,
+          "source_row": 458
+        },
+        {
+          "strain": 6.32583,
+          "stress_MPa": 8.97423,
+          "source_row": 459
+        },
+        {
+          "strain": 6.33969,
+          "stress_MPa": 8.99571,
+          "source_row": 460
+        },
+        {
+          "strain": 6.35366,
+          "stress_MPa": 9.01294,
+          "source_row": 461
+        },
+        {
+          "strain": 6.3675,
+          "stress_MPa": 9.02807,
+          "source_row": 462
+        },
+        {
+          "strain": 6.38144,
+          "stress_MPa": 9.04322,
+          "source_row": 463
+        },
+        {
+          "strain": 6.39532,
+          "stress_MPa": 9.06914,
+          "source_row": 464
+        },
+        {
+          "strain": 6.4092,
+          "stress_MPa": 9.08352,
+          "source_row": 465
+        },
+        {
+          "strain": 6.42307,
+          "stress_MPa": 9.09546,
+          "source_row": 466
+        },
+        {
+          "strain": 6.43684,
+          "stress_MPa": 9.11485,
+          "source_row": 467
+        },
+        {
+          "strain": 6.45088,
+          "stress_MPa": 9.12577,
+          "source_row": 468
+        },
+        {
+          "strain": 6.46484,
+          "stress_MPa": 9.14491,
+          "source_row": 469
+        },
+        {
+          "strain": 6.47862,
+          "stress_MPa": 9.16778,
+          "source_row": 470
+        },
+        {
+          "strain": 6.4925,
+          "stress_MPa": 9.17951,
+          "source_row": 471
+        },
+        {
+          "strain": 6.50641,
+          "stress_MPa": 9.19523,
+          "source_row": 472
+        },
+        {
+          "strain": 6.52036,
+          "stress_MPa": 9.2099,
+          "source_row": 473
+        },
+        {
+          "strain": 6.53412,
+          "stress_MPa": 9.21883,
+          "source_row": 474
+        },
+        {
+          "strain": 6.54805,
+          "stress_MPa": 9.23621,
+          "source_row": 475
+        },
+        {
+          "strain": 6.56192,
+          "stress_MPa": 9.2576,
+          "source_row": 476
+        },
+        {
+          "strain": 6.57591,
+          "stress_MPa": 9.27389,
+          "source_row": 477
+        },
+        {
+          "strain": 6.58964,
+          "stress_MPa": 9.27911,
+          "source_row": 478
+        },
+        {
+          "strain": 6.60362,
+          "stress_MPa": 9.30359,
+          "source_row": 479
+        },
+        {
+          "strain": 6.61753,
+          "stress_MPa": 9.32043,
+          "source_row": 480
+        },
+        {
+          "strain": 6.63141,
+          "stress_MPa": 9.33616,
+          "source_row": 481
+        },
+        {
+          "strain": 6.64528,
+          "stress_MPa": 9.35246,
+          "source_row": 482
+        },
+        {
+          "strain": 6.65916,
+          "stress_MPa": 9.36936,
+          "source_row": 483
+        },
+        {
+          "strain": 6.67306,
+          "stress_MPa": 9.38498,
+          "source_row": 484
+        },
+        {
+          "strain": 6.68686,
+          "stress_MPa": 9.40479,
+          "source_row": 485
+        },
+        {
+          "strain": 6.70083,
+          "stress_MPa": 9.42553,
+          "source_row": 486
+        },
+        {
+          "strain": 6.71473,
+          "stress_MPa": 9.4461,
+          "source_row": 487
+        },
+        {
+          "strain": 6.72348,
+          "stress_MPa": 8.004,
+          "source_row": 488
+        },
+        {
+          "strain": 6.72418,
+          "stress_MPa": 6.72969,
+          "source_row": 489
+        },
+        {
+          "strain": 6.72474,
+          "stress_MPa": 5.65104,
+          "source_row": 490
+        }
+      ]
+    },
+    {
+      "concentration_M": 5.5,
+      "source_columns": [
+        "C",
+        "D"
+      ],
+      "points": [
+        {
+          "strain": 1e-05,
+          "stress_MPa": 0.14231,
+          "source_row": 3
+        },
+        {
+          "strain": 0.00518,
+          "stress_MPa": 1.39559,
+          "source_row": 4
+        },
+        {
+          "strain": 0.00794,
+          "stress_MPa": 2.71037,
+          "source_row": 5
+        },
+        {
+          "strain": 0.01008,
+          "stress_MPa": 4.08476,
+          "source_row": 6
+        },
+        {
+          "strain": 0.01195,
+          "stress_MPa": 5.4412,
+          "source_row": 7
+        },
+        {
+          "strain": 0.01392,
+          "stress_MPa": 6.73197,
+          "source_row": 8
+        },
+        {
+          "strain": 0.01727,
+          "stress_MPa": 8.02381,
+          "source_row": 9
+        },
+        {
+          "strain": 0.02133,
+          "stress_MPa": 9.31861,
+          "source_row": 10
+        },
+        {
+          "strain": 0.02436,
+          "stress_MPa": 10.57242,
+          "source_row": 11
+        },
+        {
+          "strain": 0.02735,
+          "stress_MPa": 11.86378,
+          "source_row": 12
+        },
+        {
+          "strain": 0.03067,
+          "stress_MPa": 13.1267,
+          "source_row": 13
+        },
+        {
+          "strain": 0.03481,
+          "stress_MPa": 14.41632,
+          "source_row": 14
+        },
+        {
+          "strain": 0.03905,
+          "stress_MPa": 15.68481,
+          "source_row": 15
+        },
+        {
+          "strain": 0.043,
+          "stress_MPa": 16.96141,
+          "source_row": 16
+        },
+        {
+          "strain": 0.04728,
+          "stress_MPa": 18.23896,
+          "source_row": 17
+        },
+        {
+          "strain": 0.05193,
+          "stress_MPa": 19.49636,
+          "source_row": 18
+        },
+        {
+          "strain": 0.05775,
+          "stress_MPa": 20.77222,
+          "source_row": 19
+        },
+        {
+          "strain": 0.06503,
+          "stress_MPa": 22.03039,
+          "source_row": 20
+        },
+        {
+          "strain": 0.07587,
+          "stress_MPa": 23.28144,
+          "source_row": 21
+        },
+        {
+          "strain": 0.08976,
+          "stress_MPa": 23.98097,
+          "source_row": 22
+        },
+        {
+          "strain": 0.10367,
+          "stress_MPa": 24.01242,
+          "source_row": 23
+        },
+        {
+          "strain": 0.11749,
+          "stress_MPa": 23.56881,
+          "source_row": 24
+        },
+        {
+          "strain": 0.13135,
+          "stress_MPa": 22.97766,
+          "source_row": 25
+        },
+        {
+          "strain": 0.14528,
+          "stress_MPa": 22.32246,
+          "source_row": 26
+        },
+        {
+          "strain": 0.15919,
+          "stress_MPa": 21.64401,
+          "source_row": 27
+        },
+        {
+          "strain": 0.1731,
+          "stress_MPa": 20.99923,
+          "source_row": 28
+        },
+        {
+          "strain": 0.18694,
+          "stress_MPa": 20.39759,
+          "source_row": 29
+        },
+        {
+          "strain": 0.20083,
+          "stress_MPa": 19.91562,
+          "source_row": 30
+        },
+        {
+          "strain": 0.21472,
+          "stress_MPa": 19.41165,
+          "source_row": 31
+        },
+        {
+          "strain": 0.22864,
+          "stress_MPa": 18.99103,
+          "source_row": 32
+        },
+        {
+          "strain": 0.24249,
+          "stress_MPa": 18.55215,
+          "source_row": 33
+        },
+        {
+          "strain": 0.25635,
+          "stress_MPa": 18.17686,
+          "source_row": 34
+        },
+        {
+          "strain": 0.27026,
+          "stress_MPa": 17.84373,
+          "source_row": 35
+        },
+        {
+          "strain": 0.28413,
+          "stress_MPa": 17.49726,
+          "source_row": 36
+        },
+        {
+          "strain": 0.29816,
+          "stress_MPa": 17.25001,
+          "source_row": 37
+        },
+        {
+          "strain": 0.31199,
+          "stress_MPa": 16.89758,
+          "source_row": 38
+        },
+        {
+          "strain": 0.32587,
+          "stress_MPa": 16.654,
+          "source_row": 39
+        },
+        {
+          "strain": 0.33963,
+          "stress_MPa": 16.36905,
+          "source_row": 40
+        },
+        {
+          "strain": 0.35361,
+          "stress_MPa": 16.19486,
+          "source_row": 41
+        },
+        {
+          "strain": 0.36752,
+          "stress_MPa": 15.95005,
+          "source_row": 42
+        },
+        {
+          "strain": 0.38134,
+          "stress_MPa": 15.69235,
+          "source_row": 43
+        },
+        {
+          "strain": 0.39532,
+          "stress_MPa": 15.5163,
+          "source_row": 44
+        },
+        {
+          "strain": 0.40914,
+          "stress_MPa": 15.28891,
+          "source_row": 45
+        },
+        {
+          "strain": 0.42305,
+          "stress_MPa": 15.1132,
+          "source_row": 46
+        },
+        {
+          "strain": 0.43694,
+          "stress_MPa": 14.9211,
+          "source_row": 47
+        },
+        {
+          "strain": 0.45079,
+          "stress_MPa": 14.75301,
+          "source_row": 48
+        },
+        {
+          "strain": 0.4647,
+          "stress_MPa": 14.57958,
+          "source_row": 49
+        },
+        {
+          "strain": 0.47859,
+          "stress_MPa": 14.42683,
+          "source_row": 50
+        },
+        {
+          "strain": 0.49249,
+          "stress_MPa": 14.29093,
+          "source_row": 51
+        },
+        {
+          "strain": 0.50643,
+          "stress_MPa": 14.15983,
+          "source_row": 52
+        },
+        {
+          "strain": 0.52027,
+          "stress_MPa": 14.00269,
+          "source_row": 53
+        },
+        {
+          "strain": 0.53414,
+          "stress_MPa": 13.86583,
+          "source_row": 54
+        },
+        {
+          "strain": 0.5481,
+          "stress_MPa": 13.76467,
+          "source_row": 55
+        },
+        {
+          "strain": 0.56205,
+          "stress_MPa": 13.66636,
+          "source_row": 56
+        },
+        {
+          "strain": 0.57587,
+          "stress_MPa": 13.51934,
+          "source_row": 57
+        },
+        {
+          "strain": 0.58971,
+          "stress_MPa": 13.39512,
+          "source_row": 58
+        },
+        {
+          "strain": 0.60361,
+          "stress_MPa": 13.30598,
+          "source_row": 59
+        },
+        {
+          "strain": 0.61753,
+          "stress_MPa": 13.21489,
+          "source_row": 60
+        },
+        {
+          "strain": 0.63131,
+          "stress_MPa": 13.07814,
+          "source_row": 61
+        },
+        {
+          "strain": 0.64527,
+          "stress_MPa": 13.01804,
+          "source_row": 62
+        },
+        {
+          "strain": 0.65915,
+          "stress_MPa": 12.92361,
+          "source_row": 63
+        },
+        {
+          "strain": 0.67309,
+          "stress_MPa": 12.84296,
+          "source_row": 64
+        },
+        {
+          "strain": 0.68692,
+          "stress_MPa": 12.739,
+          "source_row": 65
+        },
+        {
+          "strain": 0.70086,
+          "stress_MPa": 12.7008,
+          "source_row": 66
+        },
+        {
+          "strain": 0.71476,
+          "stress_MPa": 12.61961,
+          "source_row": 67
+        },
+        {
+          "strain": 0.72868,
+          "stress_MPa": 12.54303,
+          "source_row": 68
+        },
+        {
+          "strain": 0.7425,
+          "stress_MPa": 12.45555,
+          "source_row": 69
+        },
+        {
+          "strain": 0.75636,
+          "stress_MPa": 12.40041,
+          "source_row": 70
+        },
+        {
+          "strain": 0.77028,
+          "stress_MPa": 12.34572,
+          "source_row": 71
+        },
+        {
+          "strain": 0.7841,
+          "stress_MPa": 12.26476,
+          "source_row": 72
+        },
+        {
+          "strain": 0.79807,
+          "stress_MPa": 12.23322,
+          "source_row": 73
+        },
+        {
+          "strain": 0.81197,
+          "stress_MPa": 12.17613,
+          "source_row": 74
+        },
+        {
+          "strain": 0.82585,
+          "stress_MPa": 12.12404,
+          "source_row": 75
+        },
+        {
+          "strain": 0.83975,
+          "stress_MPa": 12.0779,
+          "source_row": 76
+        },
+        {
+          "strain": 0.85364,
+          "stress_MPa": 12.04563,
+          "source_row": 77
+        },
+        {
+          "strain": 0.86752,
+          "stress_MPa": 12.00255,
+          "source_row": 78
+        },
+        {
+          "strain": 0.88133,
+          "stress_MPa": 11.94353,
+          "source_row": 79
+        },
+        {
+          "strain": 0.89527,
+          "stress_MPa": 11.92378,
+          "source_row": 80
+        },
+        {
+          "strain": 0.90921,
+          "stress_MPa": 11.89653,
+          "source_row": 81
+        },
+        {
+          "strain": 0.92309,
+          "stress_MPa": 11.86119,
+          "source_row": 82
+        },
+        {
+          "strain": 0.93694,
+          "stress_MPa": 11.8197,
+          "source_row": 83
+        },
+        {
+          "strain": 0.95086,
+          "stress_MPa": 11.81786,
+          "source_row": 84
+        },
+        {
+          "strain": 0.96479,
+          "stress_MPa": 11.79012,
+          "source_row": 85
+        },
+        {
+          "strain": 0.97861,
+          "stress_MPa": 11.7598,
+          "source_row": 86
+        },
+        {
+          "strain": 0.99251,
+          "stress_MPa": 11.75888,
+          "source_row": 87
+        },
+        {
+          "strain": 1.00638,
+          "stress_MPa": 11.73896,
+          "source_row": 88
+        },
+        {
+          "strain": 1.0203,
+          "stress_MPa": 11.72261,
+          "source_row": 89
+        },
+        {
+          "strain": 1.03414,
+          "stress_MPa": 11.70359,
+          "source_row": 90
+        },
+        {
+          "strain": 1.04809,
+          "stress_MPa": 11.7089,
+          "source_row": 91
+        },
+        {
+          "strain": 1.06197,
+          "stress_MPa": 11.69324,
+          "source_row": 92
+        },
+        {
+          "strain": 1.07583,
+          "stress_MPa": 11.67797,
+          "source_row": 93
+        },
+        {
+          "strain": 1.08975,
+          "stress_MPa": 11.67279,
+          "source_row": 94
+        },
+        {
+          "strain": 1.10362,
+          "stress_MPa": 11.67493,
+          "source_row": 95
+        },
+        {
+          "strain": 1.11751,
+          "stress_MPa": 11.671,
+          "source_row": 96
+        },
+        {
+          "strain": 1.13135,
+          "stress_MPa": 11.6628,
+          "source_row": 97
+        },
+        {
+          "strain": 1.14533,
+          "stress_MPa": 11.67116,
+          "source_row": 98
+        },
+        {
+          "strain": 1.15916,
+          "stress_MPa": 11.65627,
+          "source_row": 99
+        },
+        {
+          "strain": 1.17307,
+          "stress_MPa": 11.67306,
+          "source_row": 100
+        },
+        {
+          "strain": 1.18693,
+          "stress_MPa": 11.6606,
+          "source_row": 101
+        },
+        {
+          "strain": 1.20099,
+          "stress_MPa": 11.69011,
+          "source_row": 102
+        },
+        {
+          "strain": 1.21476,
+          "stress_MPa": 11.6693,
+          "source_row": 103
+        },
+        {
+          "strain": 1.22859,
+          "stress_MPa": 11.67148,
+          "source_row": 104
+        },
+        {
+          "strain": 1.24249,
+          "stress_MPa": 11.68836,
+          "source_row": 105
+        },
+        {
+          "strain": 1.25639,
+          "stress_MPa": 11.70861,
+          "source_row": 106
+        },
+        {
+          "strain": 1.27027,
+          "stress_MPa": 11.70964,
+          "source_row": 107
+        },
+        {
+          "strain": 1.28413,
+          "stress_MPa": 11.70955,
+          "source_row": 108
+        },
+        {
+          "strain": 1.29808,
+          "stress_MPa": 11.73589,
+          "source_row": 109
+        },
+        {
+          "strain": 1.31196,
+          "stress_MPa": 11.74154,
+          "source_row": 110
+        },
+        {
+          "strain": 1.32583,
+          "stress_MPa": 11.73811,
+          "source_row": 111
+        },
+        {
+          "strain": 1.33973,
+          "stress_MPa": 11.76609,
+          "source_row": 112
+        },
+        {
+          "strain": 1.35362,
+          "stress_MPa": 11.78362,
+          "source_row": 113
+        },
+        {
+          "strain": 1.36754,
+          "stress_MPa": 11.79735,
+          "source_row": 114
+        },
+        {
+          "strain": 1.38133,
+          "stress_MPa": 11.78908,
+          "source_row": 115
+        },
+        {
+          "strain": 1.39528,
+          "stress_MPa": 11.81917,
+          "source_row": 116
+        },
+        {
+          "strain": 1.40917,
+          "stress_MPa": 11.82133,
+          "source_row": 117
+        },
+        {
+          "strain": 1.42309,
+          "stress_MPa": 11.84054,
+          "source_row": 118
+        },
+        {
+          "strain": 1.43698,
+          "stress_MPa": 11.84343,
+          "source_row": 119
+        },
+        {
+          "strain": 1.45081,
+          "stress_MPa": 11.84848,
+          "source_row": 120
+        },
+        {
+          "strain": 1.46476,
+          "stress_MPa": 11.87722,
+          "source_row": 121
+        },
+        {
+          "strain": 1.47858,
+          "stress_MPa": 11.88455,
+          "source_row": 122
+        },
+        {
+          "strain": 1.49255,
+          "stress_MPa": 11.9101,
+          "source_row": 123
+        },
+        {
+          "strain": 1.50634,
+          "stress_MPa": 11.9148,
+          "source_row": 124
+        },
+        {
+          "strain": 1.52028,
+          "stress_MPa": 11.94264,
+          "source_row": 125
+        },
+        {
+          "strain": 1.53409,
+          "stress_MPa": 11.94142,
+          "source_row": 126
+        },
+        {
+          "strain": 1.54814,
+          "stress_MPa": 11.9919,
+          "source_row": 127
+        },
+        {
+          "strain": 1.56197,
+          "stress_MPa": 11.99428,
+          "source_row": 128
+        },
+        {
+          "strain": 1.57585,
+          "stress_MPa": 12.01186,
+          "source_row": 129
+        },
+        {
+          "strain": 1.58974,
+          "stress_MPa": 12.03319,
+          "source_row": 130
+        },
+        {
+          "strain": 1.60367,
+          "stress_MPa": 12.07212,
+          "source_row": 131
+        },
+        {
+          "strain": 1.61751,
+          "stress_MPa": 12.07041,
+          "source_row": 132
+        },
+        {
+          "strain": 1.63133,
+          "stress_MPa": 12.09046,
+          "source_row": 133
+        },
+        {
+          "strain": 1.64528,
+          "stress_MPa": 12.13572,
+          "source_row": 134
+        },
+        {
+          "strain": 1.65914,
+          "stress_MPa": 12.15453,
+          "source_row": 135
+        },
+        {
+          "strain": 1.67309,
+          "stress_MPa": 12.17111,
+          "source_row": 136
+        },
+        {
+          "strain": 1.68693,
+          "stress_MPa": 12.1819,
+          "source_row": 137
+        },
+        {
+          "strain": 1.70086,
+          "stress_MPa": 12.22043,
+          "source_row": 138
+        },
+        {
+          "strain": 1.71473,
+          "stress_MPa": 12.24339,
+          "source_row": 139
+        },
+        {
+          "strain": 1.72858,
+          "stress_MPa": 12.26322,
+          "source_row": 140
+        },
+        {
+          "strain": 1.74248,
+          "stress_MPa": 12.29246,
+          "source_row": 141
+        },
+        {
+          "strain": 1.75637,
+          "stress_MPa": 12.32144,
+          "source_row": 142
+        },
+        {
+          "strain": 1.77026,
+          "stress_MPa": 12.34804,
+          "source_row": 143
+        },
+        {
+          "strain": 1.78411,
+          "stress_MPa": 12.37193,
+          "source_row": 144
+        },
+        {
+          "strain": 1.79809,
+          "stress_MPa": 12.41015,
+          "source_row": 145
+        },
+        {
+          "strain": 1.81199,
+          "stress_MPa": 12.44014,
+          "source_row": 146
+        },
+        {
+          "strain": 1.82584,
+          "stress_MPa": 12.46673,
+          "source_row": 147
+        },
+        {
+          "strain": 1.83974,
+          "stress_MPa": 12.49289,
+          "source_row": 148
+        },
+        {
+          "strain": 1.85363,
+          "stress_MPa": 12.53039,
+          "source_row": 149
+        },
+        {
+          "strain": 1.86751,
+          "stress_MPa": 12.55203,
+          "source_row": 150
+        },
+        {
+          "strain": 1.88134,
+          "stress_MPa": 12.57804,
+          "source_row": 151
+        },
+        {
+          "strain": 1.89527,
+          "stress_MPa": 12.62276,
+          "source_row": 152
+        },
+        {
+          "strain": 1.90914,
+          "stress_MPa": 12.64654,
+          "source_row": 153
+        },
+        {
+          "strain": 1.92307,
+          "stress_MPa": 12.67948,
+          "source_row": 154
+        },
+        {
+          "strain": 1.93696,
+          "stress_MPa": 12.7213,
+          "source_row": 155
+        },
+        {
+          "strain": 1.95084,
+          "stress_MPa": 12.76952,
+          "source_row": 156
+        },
+        {
+          "strain": 1.96474,
+          "stress_MPa": 12.80258,
+          "source_row": 157
+        },
+        {
+          "strain": 1.97859,
+          "stress_MPa": 12.84004,
+          "source_row": 158
+        },
+        {
+          "strain": 1.99254,
+          "stress_MPa": 12.8866,
+          "source_row": 159
+        },
+        {
+          "strain": 2.00636,
+          "stress_MPa": 12.9111,
+          "source_row": 160
+        },
+        {
+          "strain": 2.02028,
+          "stress_MPa": 12.96231,
+          "source_row": 161
+        },
+        {
+          "strain": 2.03413,
+          "stress_MPa": 12.9979,
+          "source_row": 162
+        },
+        {
+          "strain": 2.04814,
+          "stress_MPa": 13.04401,
+          "source_row": 163
+        },
+        {
+          "strain": 2.06196,
+          "stress_MPa": 13.08207,
+          "source_row": 164
+        },
+        {
+          "strain": 2.07585,
+          "stress_MPa": 13.12859,
+          "source_row": 165
+        },
+        {
+          "strain": 2.08973,
+          "stress_MPa": 13.16379,
+          "source_row": 166
+        },
+        {
+          "strain": 2.10368,
+          "stress_MPa": 13.22392,
+          "source_row": 167
+        },
+        {
+          "strain": 2.11752,
+          "stress_MPa": 13.26249,
+          "source_row": 168
+        },
+        {
+          "strain": 2.13131,
+          "stress_MPa": 13.29731,
+          "source_row": 169
+        },
+        {
+          "strain": 2.14529,
+          "stress_MPa": 13.36238,
+          "source_row": 170
+        },
+        {
+          "strain": 2.15926,
+          "stress_MPa": 13.41203,
+          "source_row": 171
+        },
+        {
+          "strain": 2.17302,
+          "stress_MPa": 13.44067,
+          "source_row": 172
+        },
+        {
+          "strain": 2.18692,
+          "stress_MPa": 13.4915,
+          "source_row": 173
+        },
+        {
+          "strain": 2.20084,
+          "stress_MPa": 13.54213,
+          "source_row": 174
+        },
+        {
+          "strain": 2.21483,
+          "stress_MPa": 13.58487,
+          "source_row": 175
+        },
+        {
+          "strain": 2.22861,
+          "stress_MPa": 13.61374,
+          "source_row": 176
+        },
+        {
+          "strain": 2.24251,
+          "stress_MPa": 13.66429,
+          "source_row": 177
+        },
+        {
+          "strain": 2.25637,
+          "stress_MPa": 13.70558,
+          "source_row": 178
+        },
+        {
+          "strain": 2.27029,
+          "stress_MPa": 13.73704,
+          "source_row": 179
+        },
+        {
+          "strain": 2.28411,
+          "stress_MPa": 13.76375,
+          "source_row": 180
+        },
+        {
+          "strain": 2.29806,
+          "stress_MPa": 13.8119,
+          "source_row": 181
+        },
+        {
+          "strain": 2.31199,
+          "stress_MPa": 13.84686,
+          "source_row": 182
+        },
+        {
+          "strain": 2.32586,
+          "stress_MPa": 13.8836,
+          "source_row": 183
+        },
+        {
+          "strain": 2.33982,
+          "stress_MPa": 13.91941,
+          "source_row": 184
+        },
+        {
+          "strain": 2.35359,
+          "stress_MPa": 13.94924,
+          "source_row": 185
+        },
+        {
+          "strain": 2.36753,
+          "stress_MPa": 14.00369,
+          "source_row": 186
+        },
+        {
+          "strain": 2.38133,
+          "stress_MPa": 14.03202,
+          "source_row": 187
+        },
+        {
+          "strain": 2.3953,
+          "stress_MPa": 14.0762,
+          "source_row": 188
+        },
+        {
+          "strain": 2.40917,
+          "stress_MPa": 14.11649,
+          "source_row": 189
+        },
+        {
+          "strain": 2.42307,
+          "stress_MPa": 14.15535,
+          "source_row": 190
+        },
+        {
+          "strain": 2.43692,
+          "stress_MPa": 14.17507,
+          "source_row": 191
+        },
+        {
+          "strain": 2.45088,
+          "stress_MPa": 14.23505,
+          "source_row": 192
+        },
+        {
+          "strain": 2.46473,
+          "stress_MPa": 14.26615,
+          "source_row": 193
+        },
+        {
+          "strain": 2.47857,
+          "stress_MPa": 14.30633,
+          "source_row": 194
+        },
+        {
+          "strain": 2.49251,
+          "stress_MPa": 14.35192,
+          "source_row": 195
+        },
+        {
+          "strain": 2.5064,
+          "stress_MPa": 14.392,
+          "source_row": 196
+        },
+        {
+          "strain": 2.52027,
+          "stress_MPa": 14.41967,
+          "source_row": 197
+        },
+        {
+          "strain": 2.53411,
+          "stress_MPa": 14.46183,
+          "source_row": 198
+        },
+        {
+          "strain": 2.54809,
+          "stress_MPa": 14.5168,
+          "source_row": 199
+        },
+        {
+          "strain": 2.56203,
+          "stress_MPa": 14.54865,
+          "source_row": 200
+        },
+        {
+          "strain": 2.57585,
+          "stress_MPa": 14.58299,
+          "source_row": 201
+        },
+        {
+          "strain": 2.58974,
+          "stress_MPa": 14.62868,
+          "source_row": 202
+        },
+        {
+          "strain": 2.60361,
+          "stress_MPa": 14.65981,
+          "source_row": 203
+        },
+        {
+          "strain": 2.61756,
+          "stress_MPa": 14.71264,
+          "source_row": 204
+        },
+        {
+          "strain": 2.63134,
+          "stress_MPa": 14.73445,
+          "source_row": 205
+        },
+        {
+          "strain": 2.64528,
+          "stress_MPa": 14.78044,
+          "source_row": 206
+        },
+        {
+          "strain": 2.65917,
+          "stress_MPa": 14.81939,
+          "source_row": 207
+        },
+        {
+          "strain": 2.67306,
+          "stress_MPa": 14.84764,
+          "source_row": 208
+        },
+        {
+          "strain": 2.68693,
+          "stress_MPa": 14.87363,
+          "source_row": 209
+        },
+        {
+          "strain": 2.70085,
+          "stress_MPa": 14.92506,
+          "source_row": 210
+        },
+        {
+          "strain": 2.71478,
+          "stress_MPa": 14.96376,
+          "source_row": 211
+        },
+        {
+          "strain": 2.72857,
+          "stress_MPa": 14.99048,
+          "source_row": 212
+        },
+        {
+          "strain": 2.74251,
+          "stress_MPa": 15.03601,
+          "source_row": 213
+        },
+        {
+          "strain": 2.75632,
+          "stress_MPa": 15.07643,
+          "source_row": 214
+        },
+        {
+          "strain": 2.77029,
+          "stress_MPa": 15.129,
+          "source_row": 215
+        },
+        {
+          "strain": 2.78413,
+          "stress_MPa": 15.16792,
+          "source_row": 216
+        },
+        {
+          "strain": 2.79809,
+          "stress_MPa": 15.22835,
+          "source_row": 217
+        },
+        {
+          "strain": 2.81198,
+          "stress_MPa": 15.26765,
+          "source_row": 218
+        },
+        {
+          "strain": 2.82588,
+          "stress_MPa": 15.31351,
+          "source_row": 219
+        },
+        {
+          "strain": 2.83972,
+          "stress_MPa": 15.36345,
+          "source_row": 220
+        },
+        {
+          "strain": 2.85363,
+          "stress_MPa": 15.41648,
+          "source_row": 221
+        },
+        {
+          "strain": 2.86751,
+          "stress_MPa": 15.46065,
+          "source_row": 222
+        },
+        {
+          "strain": 2.88133,
+          "stress_MPa": 15.5103,
+          "source_row": 223
+        },
+        {
+          "strain": 2.8953,
+          "stress_MPa": 15.55908,
+          "source_row": 224
+        },
+        {
+          "strain": 2.90913,
+          "stress_MPa": 15.59871,
+          "source_row": 225
+        },
+        {
+          "strain": 2.92307,
+          "stress_MPa": 15.65391,
+          "source_row": 226
+        },
+        {
+          "strain": 2.93693,
+          "stress_MPa": 15.68426,
+          "source_row": 227
+        },
+        {
+          "strain": 2.95086,
+          "stress_MPa": 15.73658,
+          "source_row": 228
+        },
+        {
+          "strain": 2.96477,
+          "stress_MPa": 15.78771,
+          "source_row": 229
+        },
+        {
+          "strain": 2.97858,
+          "stress_MPa": 15.82105,
+          "source_row": 230
+        },
+        {
+          "strain": 2.99251,
+          "stress_MPa": 15.86305,
+          "source_row": 231
+        },
+        {
+          "strain": 3.00638,
+          "stress_MPa": 15.91716,
+          "source_row": 232
+        },
+        {
+          "strain": 3.02028,
+          "stress_MPa": 15.95573,
+          "source_row": 233
+        },
+        {
+          "strain": 3.03413,
+          "stress_MPa": 15.98243,
+          "source_row": 234
+        },
+        {
+          "strain": 3.04807,
+          "stress_MPa": 16.0442,
+          "source_row": 235
+        },
+        {
+          "strain": 3.06201,
+          "stress_MPa": 16.07592,
+          "source_row": 236
+        },
+        {
+          "strain": 3.07586,
+          "stress_MPa": 16.10509,
+          "source_row": 237
+        },
+        {
+          "strain": 3.08973,
+          "stress_MPa": 16.14142,
+          "source_row": 238
+        },
+        {
+          "strain": 3.10364,
+          "stress_MPa": 16.1823,
+          "source_row": 239
+        },
+        {
+          "strain": 3.11755,
+          "stress_MPa": 16.20847,
+          "source_row": 240
+        },
+        {
+          "strain": 3.1313,
+          "stress_MPa": 16.22786,
+          "source_row": 241
+        },
+        {
+          "strain": 3.14528,
+          "stress_MPa": 16.27034,
+          "source_row": 242
+        },
+        {
+          "strain": 3.15916,
+          "stress_MPa": 16.30611,
+          "source_row": 243
+        },
+        {
+          "strain": 3.17308,
+          "stress_MPa": 16.34619,
+          "source_row": 244
+        },
+        {
+          "strain": 3.18695,
+          "stress_MPa": 16.37244,
+          "source_row": 245
+        },
+        {
+          "strain": 3.20086,
+          "stress_MPa": 16.40106,
+          "source_row": 246
+        },
+        {
+          "strain": 3.21473,
+          "stress_MPa": 16.44573,
+          "source_row": 247
+        },
+        {
+          "strain": 3.22859,
+          "stress_MPa": 16.47758,
+          "source_row": 248
+        },
+        {
+          "strain": 3.24254,
+          "stress_MPa": 16.51146,
+          "source_row": 249
+        },
+        {
+          "strain": 3.25636,
+          "stress_MPa": 16.53756,
+          "source_row": 250
+        },
+        {
+          "strain": 3.27027,
+          "stress_MPa": 16.57665,
+          "source_row": 251
+        },
+        {
+          "strain": 3.28415,
+          "stress_MPa": 16.60848,
+          "source_row": 252
+        },
+        {
+          "strain": 3.29806,
+          "stress_MPa": 16.64784,
+          "source_row": 253
+        },
+        {
+          "strain": 3.31197,
+          "stress_MPa": 16.67516,
+          "source_row": 254
+        },
+        {
+          "strain": 3.32586,
+          "stress_MPa": 16.69977,
+          "source_row": 255
+        },
+        {
+          "strain": 3.33973,
+          "stress_MPa": 16.73546,
+          "source_row": 256
+        },
+        {
+          "strain": 3.35361,
+          "stress_MPa": 16.77845,
+          "source_row": 257
+        },
+        {
+          "strain": 3.36751,
+          "stress_MPa": 16.80371,
+          "source_row": 258
+        },
+        {
+          "strain": 3.38134,
+          "stress_MPa": 16.82818,
+          "source_row": 259
+        },
+        {
+          "strain": 3.3953,
+          "stress_MPa": 16.87322,
+          "source_row": 260
+        },
+        {
+          "strain": 3.40914,
+          "stress_MPa": 16.9028,
+          "source_row": 261
+        },
+        {
+          "strain": 3.42305,
+          "stress_MPa": 16.93878,
+          "source_row": 262
+        },
+        {
+          "strain": 3.43693,
+          "stress_MPa": 16.96661,
+          "source_row": 263
+        },
+        {
+          "strain": 3.45085,
+          "stress_MPa": 17.00337,
+          "source_row": 264
+        },
+        {
+          "strain": 3.46474,
+          "stress_MPa": 17.02704,
+          "source_row": 265
+        },
+        {
+          "strain": 3.47859,
+          "stress_MPa": 17.05745,
+          "source_row": 266
+        },
+        {
+          "strain": 3.49251,
+          "stress_MPa": 17.08752,
+          "source_row": 267
+        },
+        {
+          "strain": 3.50637,
+          "stress_MPa": 17.11428,
+          "source_row": 268
+        },
+        {
+          "strain": 3.52029,
+          "stress_MPa": 17.15426,
+          "source_row": 269
+        },
+        {
+          "strain": 3.53413,
+          "stress_MPa": 17.17144,
+          "source_row": 270
+        },
+        {
+          "strain": 3.54807,
+          "stress_MPa": 17.21626,
+          "source_row": 271
+        },
+        {
+          "strain": 3.56198,
+          "stress_MPa": 17.25988,
+          "source_row": 272
+        },
+        {
+          "strain": 3.57589,
+          "stress_MPa": 17.28624,
+          "source_row": 273
+        },
+        {
+          "strain": 3.58974,
+          "stress_MPa": 17.31778,
+          "source_row": 274
+        },
+        {
+          "strain": 3.60363,
+          "stress_MPa": 17.37105,
+          "source_row": 275
+        },
+        {
+          "strain": 3.61753,
+          "stress_MPa": 17.40865,
+          "source_row": 276
+        },
+        {
+          "strain": 3.63136,
+          "stress_MPa": 17.44957,
+          "source_row": 277
+        },
+        {
+          "strain": 3.64529,
+          "stress_MPa": 17.50323,
+          "source_row": 278
+        },
+        {
+          "strain": 3.65916,
+          "stress_MPa": 17.54383,
+          "source_row": 279
+        },
+        {
+          "strain": 3.67306,
+          "stress_MPa": 17.58818,
+          "source_row": 280
+        },
+        {
+          "strain": 3.68696,
+          "stress_MPa": 17.64628,
+          "source_row": 281
+        },
+        {
+          "strain": 3.70087,
+          "stress_MPa": 17.68633,
+          "source_row": 282
+        },
+        {
+          "strain": 3.71474,
+          "stress_MPa": 17.73493,
+          "source_row": 283
+        },
+        {
+          "strain": 3.72858,
+          "stress_MPa": 17.7884,
+          "source_row": 284
+        },
+        {
+          "strain": 3.74259,
+          "stress_MPa": 17.84941,
+          "source_row": 285
+        },
+        {
+          "strain": 3.75636,
+          "stress_MPa": 17.89042,
+          "source_row": 286
+        },
+        {
+          "strain": 3.77026,
+          "stress_MPa": 17.94722,
+          "source_row": 287
+        },
+        {
+          "strain": 3.78411,
+          "stress_MPa": 17.98793,
+          "source_row": 288
+        },
+        {
+          "strain": 3.79808,
+          "stress_MPa": 18.03944,
+          "source_row": 289
+        },
+        {
+          "strain": 3.81199,
+          "stress_MPa": 18.09128,
+          "source_row": 290
+        },
+        {
+          "strain": 3.82585,
+          "stress_MPa": 18.13756,
+          "source_row": 291
+        },
+        {
+          "strain": 3.83974,
+          "stress_MPa": 18.17682,
+          "source_row": 292
+        },
+        {
+          "strain": 3.85363,
+          "stress_MPa": 18.23728,
+          "source_row": 293
+        },
+        {
+          "strain": 3.86751,
+          "stress_MPa": 18.28118,
+          "source_row": 294
+        },
+        {
+          "strain": 3.88128,
+          "stress_MPa": 18.31192,
+          "source_row": 295
+        },
+        {
+          "strain": 3.8953,
+          "stress_MPa": 18.3708,
+          "source_row": 296
+        },
+        {
+          "strain": 3.90918,
+          "stress_MPa": 18.4109,
+          "source_row": 297
+        },
+        {
+          "strain": 3.92308,
+          "stress_MPa": 18.45117,
+          "source_row": 298
+        },
+        {
+          "strain": 3.93693,
+          "stress_MPa": 18.49257,
+          "source_row": 299
+        },
+        {
+          "strain": 3.95084,
+          "stress_MPa": 18.54639,
+          "source_row": 300
+        },
+        {
+          "strain": 3.96477,
+          "stress_MPa": 18.58454,
+          "source_row": 301
+        },
+        {
+          "strain": 3.97869,
+          "stress_MPa": 18.6222,
+          "source_row": 302
+        },
+        {
+          "strain": 3.99251,
+          "stress_MPa": 18.67158,
+          "source_row": 303
+        },
+        {
+          "strain": 4.00638,
+          "stress_MPa": 18.70907,
+          "source_row": 304
+        },
+        {
+          "strain": 4.02031,
+          "stress_MPa": 18.75644,
+          "source_row": 305
+        },
+        {
+          "strain": 4.03414,
+          "stress_MPa": 18.79516,
+          "source_row": 306
+        },
+        {
+          "strain": 4.04805,
+          "stress_MPa": 18.83296,
+          "source_row": 307
+        },
+        {
+          "strain": 4.06198,
+          "stress_MPa": 18.88324,
+          "source_row": 308
+        },
+        {
+          "strain": 4.07578,
+          "stress_MPa": 18.9315,
+          "source_row": 309
+        },
+        {
+          "strain": 4.08973,
+          "stress_MPa": 18.97629,
+          "source_row": 310
+        },
+        {
+          "strain": 4.10363,
+          "stress_MPa": 19.02042,
+          "source_row": 311
+        },
+        {
+          "strain": 4.11752,
+          "stress_MPa": 19.08294,
+          "source_row": 312
+        },
+        {
+          "strain": 4.13138,
+          "stress_MPa": 19.12042,
+          "source_row": 313
+        },
+        {
+          "strain": 4.14525,
+          "stress_MPa": 19.17445,
+          "source_row": 314
+        },
+        {
+          "strain": 4.15914,
+          "stress_MPa": 19.23472,
+          "source_row": 315
+        },
+        {
+          "strain": 4.17305,
+          "stress_MPa": 19.27865,
+          "source_row": 316
+        },
+        {
+          "strain": 4.18697,
+          "stress_MPa": 19.33178,
+          "source_row": 317
+        },
+        {
+          "strain": 4.20086,
+          "stress_MPa": 19.3915,
+          "source_row": 318
+        },
+        {
+          "strain": 4.21476,
+          "stress_MPa": 19.44395,
+          "source_row": 319
+        },
+        {
+          "strain": 4.2286,
+          "stress_MPa": 19.50014,
+          "source_row": 320
+        },
+        {
+          "strain": 4.24254,
+          "stress_MPa": 19.56822,
+          "source_row": 321
+        },
+        {
+          "strain": 4.25636,
+          "stress_MPa": 19.61452,
+          "source_row": 322
+        },
+        {
+          "strain": 4.27028,
+          "stress_MPa": 19.66992,
+          "source_row": 323
+        },
+        {
+          "strain": 4.28411,
+          "stress_MPa": 19.73147,
+          "source_row": 324
+        },
+        {
+          "strain": 4.29811,
+          "stress_MPa": 19.8027,
+          "source_row": 325
+        },
+        {
+          "strain": 4.31197,
+          "stress_MPa": 19.85583,
+          "source_row": 326
+        },
+        {
+          "strain": 4.32586,
+          "stress_MPa": 19.92179,
+          "source_row": 327
+        },
+        {
+          "strain": 4.33973,
+          "stress_MPa": 19.97379,
+          "source_row": 328
+        },
+        {
+          "strain": 4.35363,
+          "stress_MPa": 20.03307,
+          "source_row": 329
+        },
+        {
+          "strain": 4.36752,
+          "stress_MPa": 20.0896,
+          "source_row": 330
+        },
+        {
+          "strain": 4.38134,
+          "stress_MPa": 20.14036,
+          "source_row": 331
+        },
+        {
+          "strain": 4.39529,
+          "stress_MPa": 20.19302,
+          "source_row": 332
+        },
+        {
+          "strain": 4.40919,
+          "stress_MPa": 20.25802,
+          "source_row": 333
+        },
+        {
+          "strain": 4.42306,
+          "stress_MPa": 20.30782,
+          "source_row": 334
+        },
+        {
+          "strain": 4.43692,
+          "stress_MPa": 20.35749,
+          "source_row": 335
+        },
+        {
+          "strain": 4.45084,
+          "stress_MPa": 20.41784,
+          "source_row": 336
+        },
+        {
+          "strain": 4.4648,
+          "stress_MPa": 20.47574,
+          "source_row": 337
+        },
+        {
+          "strain": 4.47859,
+          "stress_MPa": 20.51263,
+          "source_row": 338
+        },
+        {
+          "strain": 4.49251,
+          "stress_MPa": 20.5648,
+          "source_row": 339
+        },
+        {
+          "strain": 4.50636,
+          "stress_MPa": 20.61288,
+          "source_row": 340
+        },
+        {
+          "strain": 4.52031,
+          "stress_MPa": 20.65847,
+          "source_row": 341
+        },
+        {
+          "strain": 4.53409,
+          "stress_MPa": 20.69388,
+          "source_row": 342
+        },
+        {
+          "strain": 4.54806,
+          "stress_MPa": 20.7547,
+          "source_row": 343
+        },
+        {
+          "strain": 4.56195,
+          "stress_MPa": 20.78847,
+          "source_row": 344
+        },
+        {
+          "strain": 4.57586,
+          "stress_MPa": 20.83407,
+          "source_row": 345
+        },
+        {
+          "strain": 4.58972,
+          "stress_MPa": 20.87114,
+          "source_row": 346
+        },
+        {
+          "strain": 4.60361,
+          "stress_MPa": 20.91176,
+          "source_row": 347
+        },
+        {
+          "strain": 4.61751,
+          "stress_MPa": 20.96142,
+          "source_row": 348
+        },
+        {
+          "strain": 4.63133,
+          "stress_MPa": 20.99781,
+          "source_row": 349
+        },
+        {
+          "strain": 4.64529,
+          "stress_MPa": 21.03316,
+          "source_row": 350
+        },
+        {
+          "strain": 4.65916,
+          "stress_MPa": 21.06946,
+          "source_row": 351
+        },
+        {
+          "strain": 4.67308,
+          "stress_MPa": 21.11992,
+          "source_row": 352
+        },
+        {
+          "strain": 4.68693,
+          "stress_MPa": 21.15207,
+          "source_row": 353
+        },
+        {
+          "strain": 4.70086,
+          "stress_MPa": 21.20408,
+          "source_row": 354
+        },
+        {
+          "strain": 4.71474,
+          "stress_MPa": 21.24298,
+          "source_row": 355
+        },
+        {
+          "strain": 4.7286,
+          "stress_MPa": 21.27612,
+          "source_row": 356
+        },
+        {
+          "strain": 4.74253,
+          "stress_MPa": 21.31675,
+          "source_row": 357
+        },
+        {
+          "strain": 4.75642,
+          "stress_MPa": 21.36327,
+          "source_row": 358
+        },
+        {
+          "strain": 4.77028,
+          "stress_MPa": 21.38539,
+          "source_row": 359
+        },
+        {
+          "strain": 4.78413,
+          "stress_MPa": 21.41814,
+          "source_row": 360
+        },
+        {
+          "strain": 4.79809,
+          "stress_MPa": 21.47477,
+          "source_row": 361
+        },
+        {
+          "strain": 4.81205,
+          "stress_MPa": 21.51107,
+          "source_row": 362
+        },
+        {
+          "strain": 4.82586,
+          "stress_MPa": 21.54491,
+          "source_row": 363
+        },
+        {
+          "strain": 4.83973,
+          "stress_MPa": 21.59676,
+          "source_row": 364
+        },
+        {
+          "strain": 4.85363,
+          "stress_MPa": 21.64547,
+          "source_row": 365
+        },
+        {
+          "strain": 4.8676,
+          "stress_MPa": 21.69688,
+          "source_row": 366
+        },
+        {
+          "strain": 4.88134,
+          "stress_MPa": 21.73544,
+          "source_row": 367
+        },
+        {
+          "strain": 4.89529,
+          "stress_MPa": 21.78245,
+          "source_row": 368
+        },
+        {
+          "strain": 4.90916,
+          "stress_MPa": 21.82332,
+          "source_row": 369
+        },
+        {
+          "strain": 4.92314,
+          "stress_MPa": 21.87224,
+          "source_row": 370
+        },
+        {
+          "strain": 4.93693,
+          "stress_MPa": 21.90335,
+          "source_row": 371
+        },
+        {
+          "strain": 4.95084,
+          "stress_MPa": 21.953,
+          "source_row": 372
+        },
+        {
+          "strain": 4.96476,
+          "stress_MPa": 21.99396,
+          "source_row": 373
+        },
+        {
+          "strain": 4.97861,
+          "stress_MPa": 22.03603,
+          "source_row": 374
+        },
+        {
+          "strain": 4.99248,
+          "stress_MPa": 22.0724,
+          "source_row": 375
+        },
+        {
+          "strain": 5.00634,
+          "stress_MPa": 22.11764,
+          "source_row": 376
+        },
+        {
+          "strain": 5.02031,
+          "stress_MPa": 22.16703,
+          "source_row": 377
+        },
+        {
+          "strain": 5.02309,
+          "stress_MPa": 20.65766,
+          "source_row": 378
+        },
+        {
+          "strain": 5.02351,
+          "stress_MPa": 19.28306,
+          "source_row": 379
+        },
+        {
+          "strain": 5.02394,
+          "stress_MPa": 17.67441,
+          "source_row": 380
+        },
+        {
+          "strain": 5.02437,
+          "stress_MPa": 15.93684,
+          "source_row": 381
+        },
+        {
+          "strain": 5.02479,
+          "stress_MPa": 14.15598,
+          "source_row": 382
+        },
+        {
+          "strain": 5.02508,
+          "stress_MPa": 12.97747,
+          "source_row": 383
+        }
+      ]
+    },
+    {
+      "concentration_M": 6,
+      "source_columns": [
+        "E",
+        "F"
+      ],
+      "points": [
+        {
+          "strain": 0.0,
+          "stress_MPa": 0.75091,
+          "source_row": 3
+        },
+        {
+          "strain": 0.00483,
+          "stress_MPa": 1.87039,
+          "source_row": 4
+        },
+        {
+          "strain": 0.00744,
+          "stress_MPa": 3.02799,
+          "source_row": 5
+        },
+        {
+          "strain": 0.00928,
+          "stress_MPa": 4.15319,
+          "source_row": 6
+        },
+        {
+          "strain": 0.01092,
+          "stress_MPa": 5.38919,
+          "source_row": 7
+        },
+        {
+          "strain": 0.0124,
+          "stress_MPa": 6.62582,
+          "source_row": 8
+        },
+        {
+          "strain": 0.01373,
+          "stress_MPa": 7.78754,
+          "source_row": 9
+        },
+        {
+          "strain": 0.01516,
+          "stress_MPa": 8.94034,
+          "source_row": 10
+        },
+        {
+          "strain": 0.01688,
+          "stress_MPa": 10.14261,
+          "source_row": 11
+        },
+        {
+          "strain": 0.01876,
+          "stress_MPa": 11.28615,
+          "source_row": 12
+        },
+        {
+          "strain": 0.02084,
+          "stress_MPa": 12.40896,
+          "source_row": 13
+        },
+        {
+          "strain": 0.02317,
+          "stress_MPa": 13.56665,
+          "source_row": 14
+        },
+        {
+          "strain": 0.0259,
+          "stress_MPa": 14.68709,
+          "source_row": 15
+        },
+        {
+          "strain": 0.02873,
+          "stress_MPa": 15.85021,
+          "source_row": 16
+        },
+        {
+          "strain": 0.03141,
+          "stress_MPa": 17.01165,
+          "source_row": 17
+        },
+        {
+          "strain": 0.03423,
+          "stress_MPa": 18.14402,
+          "source_row": 18
+        },
+        {
+          "strain": 0.03756,
+          "stress_MPa": 19.30042,
+          "source_row": 19
+        },
+        {
+          "strain": 0.04069,
+          "stress_MPa": 20.41829,
+          "source_row": 20
+        },
+        {
+          "strain": 0.04349,
+          "stress_MPa": 21.5377,
+          "source_row": 21
+        },
+        {
+          "strain": 0.04604,
+          "stress_MPa": 22.69921,
+          "source_row": 22
+        },
+        {
+          "strain": 0.04844,
+          "stress_MPa": 23.85676,
+          "source_row": 23
+        },
+        {
+          "strain": 0.05081,
+          "stress_MPa": 24.97567,
+          "source_row": 24
+        },
+        {
+          "strain": 0.05348,
+          "stress_MPa": 26.1157,
+          "source_row": 25
+        },
+        {
+          "strain": 0.05631,
+          "stress_MPa": 27.27848,
+          "source_row": 26
+        },
+        {
+          "strain": 0.05894,
+          "stress_MPa": 28.39948,
+          "source_row": 27
+        },
+        {
+          "strain": 0.06168,
+          "stress_MPa": 29.54515,
+          "source_row": 28
+        },
+        {
+          "strain": 0.06454,
+          "stress_MPa": 30.69032,
+          "source_row": 29
+        },
+        {
+          "strain": 0.06761,
+          "stress_MPa": 31.85376,
+          "source_row": 30
+        },
+        {
+          "strain": 0.07069,
+          "stress_MPa": 33.00051,
+          "source_row": 31
+        },
+        {
+          "strain": 0.07376,
+          "stress_MPa": 34.13176,
+          "source_row": 32
+        },
+        {
+          "strain": 0.07693,
+          "stress_MPa": 35.27073,
+          "source_row": 33
+        },
+        {
+          "strain": 0.08026,
+          "stress_MPa": 36.38465,
+          "source_row": 34
+        },
+        {
+          "strain": 0.08376,
+          "stress_MPa": 37.51247,
+          "source_row": 35
+        },
+        {
+          "strain": 0.08734,
+          "stress_MPa": 38.63987,
+          "source_row": 36
+        },
+        {
+          "strain": 0.09118,
+          "stress_MPa": 39.75589,
+          "source_row": 37
+        },
+        {
+          "strain": 0.0954,
+          "stress_MPa": 40.90018,
+          "source_row": 38
+        },
+        {
+          "strain": 0.09957,
+          "stress_MPa": 42.0215,
+          "source_row": 39
+        },
+        {
+          "strain": 0.10418,
+          "stress_MPa": 43.14449,
+          "source_row": 40
+        },
+        {
+          "strain": 0.10916,
+          "stress_MPa": 44.26512,
+          "source_row": 41
+        },
+        {
+          "strain": 0.11527,
+          "stress_MPa": 45.39264,
+          "source_row": 42
+        },
+        {
+          "strain": 0.12157,
+          "stress_MPa": 46.50618,
+          "source_row": 43
+        },
+        {
+          "strain": 0.13126,
+          "stress_MPa": 47.62564,
+          "source_row": 44
+        },
+        {
+          "strain": 0.14509,
+          "stress_MPa": 48.3969,
+          "source_row": 45
+        },
+        {
+          "strain": 0.15905,
+          "stress_MPa": 48.18798,
+          "source_row": 46
+        },
+        {
+          "strain": 0.1717,
+          "stress_MPa": 47.06288,
+          "source_row": 47
+        },
+        {
+          "strain": 0.18061,
+          "stress_MPa": 45.95042,
+          "source_row": 48
+        },
+        {
+          "strain": 0.18801,
+          "stress_MPa": 44.83151,
+          "source_row": 49
+        },
+        {
+          "strain": 0.19526,
+          "stress_MPa": 43.71085,
+          "source_row": 50
+        },
+        {
+          "strain": 0.20335,
+          "stress_MPa": 42.59886,
+          "source_row": 51
+        },
+        {
+          "strain": 0.21101,
+          "stress_MPa": 41.47031,
+          "source_row": 52
+        },
+        {
+          "strain": 0.21889,
+          "stress_MPa": 40.34238,
+          "source_row": 53
+        },
+        {
+          "strain": 0.22763,
+          "stress_MPa": 39.22364,
+          "source_row": 54
+        },
+        {
+          "strain": 0.23711,
+          "stress_MPa": 38.10683,
+          "source_row": 55
+        },
+        {
+          "strain": 0.24662,
+          "stress_MPa": 36.99437,
+          "source_row": 56
+        },
+        {
+          "strain": 0.25849,
+          "stress_MPa": 35.8742,
+          "source_row": 57
+        },
+        {
+          "strain": 0.27014,
+          "stress_MPa": 34.75256,
+          "source_row": 58
+        },
+        {
+          "strain": 0.28274,
+          "stress_MPa": 33.62995,
+          "source_row": 59
+        },
+        {
+          "strain": 0.29622,
+          "stress_MPa": 32.51022,
+          "source_row": 60
+        },
+        {
+          "strain": 0.31014,
+          "stress_MPa": 31.45232,
+          "source_row": 61
+        },
+        {
+          "strain": 0.32404,
+          "stress_MPa": 30.41189,
+          "source_row": 62
+        },
+        {
+          "strain": 0.3379,
+          "stress_MPa": 29.4282,
+          "source_row": 63
+        },
+        {
+          "strain": 0.35178,
+          "stress_MPa": 28.55015,
+          "source_row": 64
+        },
+        {
+          "strain": 0.36567,
+          "stress_MPa": 27.78734,
+          "source_row": 65
+        },
+        {
+          "strain": 0.37958,
+          "stress_MPa": 27.14692,
+          "source_row": 66
+        },
+        {
+          "strain": 0.39344,
+          "stress_MPa": 26.60557,
+          "source_row": 67
+        },
+        {
+          "strain": 0.40741,
+          "stress_MPa": 26.1996,
+          "source_row": 68
+        },
+        {
+          "strain": 0.42124,
+          "stress_MPa": 25.85408,
+          "source_row": 69
+        },
+        {
+          "strain": 0.43517,
+          "stress_MPa": 25.61897,
+          "source_row": 70
+        },
+        {
+          "strain": 0.44899,
+          "stress_MPa": 25.36512,
+          "source_row": 71
+        },
+        {
+          "strain": 0.46293,
+          "stress_MPa": 25.21803,
+          "source_row": 72
+        },
+        {
+          "strain": 0.47682,
+          "stress_MPa": 25.06392,
+          "source_row": 73
+        },
+        {
+          "strain": 0.49064,
+          "stress_MPa": 24.91686,
+          "source_row": 74
+        },
+        {
+          "strain": 0.50458,
+          "stress_MPa": 24.8494,
+          "source_row": 75
+        },
+        {
+          "strain": 0.51844,
+          "stress_MPa": 24.74723,
+          "source_row": 76
+        },
+        {
+          "strain": 0.53238,
+          "stress_MPa": 24.71395,
+          "source_row": 77
+        },
+        {
+          "strain": 0.54623,
+          "stress_MPa": 24.65705,
+          "source_row": 78
+        },
+        {
+          "strain": 0.56004,
+          "stress_MPa": 24.6376,
+          "source_row": 79
+        },
+        {
+          "strain": 0.57402,
+          "stress_MPa": 24.64187,
+          "source_row": 80
+        },
+        {
+          "strain": 0.58789,
+          "stress_MPa": 24.61905,
+          "source_row": 81
+        },
+        {
+          "strain": 0.60178,
+          "stress_MPa": 24.61484,
+          "source_row": 82
+        },
+        {
+          "strain": 0.61569,
+          "stress_MPa": 24.62153,
+          "source_row": 83
+        },
+        {
+          "strain": 0.62959,
+          "stress_MPa": 24.59846,
+          "source_row": 84
+        },
+        {
+          "strain": 0.64343,
+          "stress_MPa": 24.59409,
+          "source_row": 85
+        },
+        {
+          "strain": 0.65737,
+          "stress_MPa": 24.61629,
+          "source_row": 86
+        },
+        {
+          "strain": 0.67134,
+          "stress_MPa": 24.60567,
+          "source_row": 87
+        },
+        {
+          "strain": 0.68516,
+          "stress_MPa": 24.62884,
+          "source_row": 88
+        },
+        {
+          "strain": 0.69902,
+          "stress_MPa": 24.65092,
+          "source_row": 89
+        },
+        {
+          "strain": 0.71291,
+          "stress_MPa": 24.69426,
+          "source_row": 90
+        },
+        {
+          "strain": 0.72681,
+          "stress_MPa": 24.72622,
+          "source_row": 91
+        },
+        {
+          "strain": 0.74064,
+          "stress_MPa": 24.73482,
+          "source_row": 92
+        },
+        {
+          "strain": 0.75459,
+          "stress_MPa": 24.77748,
+          "source_row": 93
+        },
+        {
+          "strain": 0.76844,
+          "stress_MPa": 24.80606,
+          "source_row": 94
+        },
+        {
+          "strain": 0.78238,
+          "stress_MPa": 24.85985,
+          "source_row": 95
+        },
+        {
+          "strain": 0.79634,
+          "stress_MPa": 24.89515,
+          "source_row": 96
+        },
+        {
+          "strain": 0.81015,
+          "stress_MPa": 24.94168,
+          "source_row": 97
+        },
+        {
+          "strain": 0.82406,
+          "stress_MPa": 24.99562,
+          "source_row": 98
+        },
+        {
+          "strain": 0.83791,
+          "stress_MPa": 25.03748,
+          "source_row": 99
+        },
+        {
+          "strain": 0.85183,
+          "stress_MPa": 25.05851,
+          "source_row": 100
+        },
+        {
+          "strain": 0.86565,
+          "stress_MPa": 25.08418,
+          "source_row": 101
+        },
+        {
+          "strain": 0.87958,
+          "stress_MPa": 25.11057,
+          "source_row": 102
+        },
+        {
+          "strain": 0.89343,
+          "stress_MPa": 25.11071,
+          "source_row": 103
+        },
+        {
+          "strain": 0.90739,
+          "stress_MPa": 25.14891,
+          "source_row": 104
+        },
+        {
+          "strain": 0.92126,
+          "stress_MPa": 25.16497,
+          "source_row": 105
+        },
+        {
+          "strain": 0.93514,
+          "stress_MPa": 25.1958,
+          "source_row": 106
+        },
+        {
+          "strain": 0.94907,
+          "stress_MPa": 25.21968,
+          "source_row": 107
+        },
+        {
+          "strain": 0.9629,
+          "stress_MPa": 25.24182,
+          "source_row": 108
+        },
+        {
+          "strain": 0.97684,
+          "stress_MPa": 25.26992,
+          "source_row": 109
+        },
+        {
+          "strain": 0.99066,
+          "stress_MPa": 25.25605,
+          "source_row": 110
+        },
+        {
+          "strain": 1.00459,
+          "stress_MPa": 25.27781,
+          "source_row": 111
+        },
+        {
+          "strain": 1.01846,
+          "stress_MPa": 25.27119,
+          "source_row": 112
+        },
+        {
+          "strain": 1.03238,
+          "stress_MPa": 25.26855,
+          "source_row": 113
+        },
+        {
+          "strain": 1.04625,
+          "stress_MPa": 25.23818,
+          "source_row": 114
+        },
+        {
+          "strain": 1.06014,
+          "stress_MPa": 25.23848,
+          "source_row": 115
+        },
+        {
+          "strain": 1.07403,
+          "stress_MPa": 25.24064,
+          "source_row": 116
+        },
+        {
+          "strain": 1.0879,
+          "stress_MPa": 25.22054,
+          "source_row": 117
+        },
+        {
+          "strain": 1.10181,
+          "stress_MPa": 25.21407,
+          "source_row": 118
+        },
+        {
+          "strain": 1.11566,
+          "stress_MPa": 25.20158,
+          "source_row": 119
+        },
+        {
+          "strain": 1.12956,
+          "stress_MPa": 25.18672,
+          "source_row": 120
+        },
+        {
+          "strain": 1.14344,
+          "stress_MPa": 25.16592,
+          "source_row": 121
+        },
+        {
+          "strain": 1.15733,
+          "stress_MPa": 25.16785,
+          "source_row": 122
+        },
+        {
+          "strain": 1.17126,
+          "stress_MPa": 25.15979,
+          "source_row": 123
+        },
+        {
+          "strain": 1.18518,
+          "stress_MPa": 25.14398,
+          "source_row": 124
+        },
+        {
+          "strain": 1.19913,
+          "stress_MPa": 25.13122,
+          "source_row": 125
+        },
+        {
+          "strain": 1.21289,
+          "stress_MPa": 25.09017,
+          "source_row": 126
+        },
+        {
+          "strain": 1.22681,
+          "stress_MPa": 25.06792,
+          "source_row": 127
+        },
+        {
+          "strain": 1.24064,
+          "stress_MPa": 25.03727,
+          "source_row": 128
+        },
+        {
+          "strain": 1.25466,
+          "stress_MPa": 25.03504,
+          "source_row": 129
+        },
+        {
+          "strain": 1.26844,
+          "stress_MPa": 24.97407,
+          "source_row": 130
+        },
+        {
+          "strain": 1.28237,
+          "stress_MPa": 24.95121,
+          "source_row": 131
+        },
+        {
+          "strain": 1.29627,
+          "stress_MPa": 24.89914,
+          "source_row": 132
+        },
+        {
+          "strain": 1.31025,
+          "stress_MPa": 24.87193,
+          "source_row": 133
+        },
+        {
+          "strain": 1.32401,
+          "stress_MPa": 24.80758,
+          "source_row": 134
+        },
+        {
+          "strain": 1.3379,
+          "stress_MPa": 24.77536,
+          "source_row": 135
+        },
+        {
+          "strain": 1.3518,
+          "stress_MPa": 24.72358,
+          "source_row": 136
+        },
+        {
+          "strain": 1.36568,
+          "stress_MPa": 24.68506,
+          "source_row": 137
+        },
+        {
+          "strain": 1.37957,
+          "stress_MPa": 24.64922,
+          "source_row": 138
+        },
+        {
+          "strain": 1.39341,
+          "stress_MPa": 24.60968,
+          "source_row": 139
+        },
+        {
+          "strain": 1.40739,
+          "stress_MPa": 24.61167,
+          "source_row": 140
+        },
+        {
+          "strain": 1.42129,
+          "stress_MPa": 24.57877,
+          "source_row": 141
+        },
+        {
+          "strain": 1.43512,
+          "stress_MPa": 24.54436,
+          "source_row": 142
+        },
+        {
+          "strain": 1.44906,
+          "stress_MPa": 24.54326,
+          "source_row": 143
+        },
+        {
+          "strain": 1.46293,
+          "stress_MPa": 24.54165,
+          "source_row": 144
+        },
+        {
+          "strain": 1.47686,
+          "stress_MPa": 24.5368,
+          "source_row": 145
+        },
+        {
+          "strain": 1.49062,
+          "stress_MPa": 24.51337,
+          "source_row": 146
+        },
+        {
+          "strain": 1.5046,
+          "stress_MPa": 24.5397,
+          "source_row": 147
+        },
+        {
+          "strain": 1.51846,
+          "stress_MPa": 24.53822,
+          "source_row": 148
+        },
+        {
+          "strain": 1.53241,
+          "stress_MPa": 24.54839,
+          "source_row": 149
+        },
+        {
+          "strain": 1.54619,
+          "stress_MPa": 24.53788,
+          "source_row": 150
+        },
+        {
+          "strain": 1.56017,
+          "stress_MPa": 24.58209,
+          "source_row": 151
+        },
+        {
+          "strain": 1.57406,
+          "stress_MPa": 24.59908,
+          "source_row": 152
+        },
+        {
+          "strain": 1.58797,
+          "stress_MPa": 24.6254,
+          "source_row": 153
+        },
+        {
+          "strain": 1.60179,
+          "stress_MPa": 24.64163,
+          "source_row": 154
+        },
+        {
+          "strain": 1.61566,
+          "stress_MPa": 24.66231,
+          "source_row": 155
+        },
+        {
+          "strain": 1.62961,
+          "stress_MPa": 24.7002,
+          "source_row": 156
+        },
+        {
+          "strain": 1.64348,
+          "stress_MPa": 24.71779,
+          "source_row": 157
+        },
+        {
+          "strain": 1.65736,
+          "stress_MPa": 24.74664,
+          "source_row": 158
+        },
+        {
+          "strain": 1.67129,
+          "stress_MPa": 24.78966,
+          "source_row": 159
+        },
+        {
+          "strain": 1.68518,
+          "stress_MPa": 24.81476,
+          "source_row": 160
+        },
+        {
+          "strain": 1.69906,
+          "stress_MPa": 24.84452,
+          "source_row": 161
+        },
+        {
+          "strain": 1.71292,
+          "stress_MPa": 24.88244,
+          "source_row": 162
+        },
+        {
+          "strain": 1.72682,
+          "stress_MPa": 24.90499,
+          "source_row": 163
+        },
+        {
+          "strain": 1.74065,
+          "stress_MPa": 24.9283,
+          "source_row": 164
+        },
+        {
+          "strain": 1.75464,
+          "stress_MPa": 24.98388,
+          "source_row": 165
+        },
+        {
+          "strain": 1.76844,
+          "stress_MPa": 25.00953,
+          "source_row": 166
+        },
+        {
+          "strain": 1.78236,
+          "stress_MPa": 25.05694,
+          "source_row": 167
+        },
+        {
+          "strain": 1.79626,
+          "stress_MPa": 25.09677,
+          "source_row": 168
+        },
+        {
+          "strain": 1.81014,
+          "stress_MPa": 25.14252,
+          "source_row": 169
+        },
+        {
+          "strain": 1.82408,
+          "stress_MPa": 25.19334,
+          "source_row": 170
+        },
+        {
+          "strain": 1.83788,
+          "stress_MPa": 25.22954,
+          "source_row": 171
+        },
+        {
+          "strain": 1.85181,
+          "stress_MPa": 25.28307,
+          "source_row": 172
+        },
+        {
+          "strain": 1.86566,
+          "stress_MPa": 25.31888,
+          "source_row": 173
+        },
+        {
+          "strain": 1.87964,
+          "stress_MPa": 25.36707,
+          "source_row": 174
+        },
+        {
+          "strain": 1.89342,
+          "stress_MPa": 25.38679,
+          "source_row": 175
+        },
+        {
+          "strain": 1.90739,
+          "stress_MPa": 25.44835,
+          "source_row": 176
+        },
+        {
+          "strain": 1.92127,
+          "stress_MPa": 25.489,
+          "source_row": 177
+        },
+        {
+          "strain": 1.93519,
+          "stress_MPa": 25.53601,
+          "source_row": 178
+        },
+        {
+          "strain": 1.949,
+          "stress_MPa": 25.55224,
+          "source_row": 179
+        },
+        {
+          "strain": 1.96292,
+          "stress_MPa": 25.61534,
+          "source_row": 180
+        },
+        {
+          "strain": 1.97683,
+          "stress_MPa": 25.65211,
+          "source_row": 181
+        },
+        {
+          "strain": 1.99069,
+          "stress_MPa": 25.67132,
+          "source_row": 182
+        },
+        {
+          "strain": 2.00456,
+          "stress_MPa": 25.6939,
+          "source_row": 183
+        },
+        {
+          "strain": 2.01843,
+          "stress_MPa": 25.73045,
+          "source_row": 184
+        },
+        {
+          "strain": 2.03239,
+          "stress_MPa": 25.75976,
+          "source_row": 185
+        },
+        {
+          "strain": 2.04629,
+          "stress_MPa": 25.76856,
+          "source_row": 186
+        },
+        {
+          "strain": 2.06016,
+          "stress_MPa": 25.80416,
+          "source_row": 187
+        },
+        {
+          "strain": 2.07405,
+          "stress_MPa": 25.8278,
+          "source_row": 188
+        },
+        {
+          "strain": 2.08791,
+          "stress_MPa": 25.8386,
+          "source_row": 189
+        },
+        {
+          "strain": 2.10183,
+          "stress_MPa": 25.85889,
+          "source_row": 190
+        },
+        {
+          "strain": 2.11566,
+          "stress_MPa": 25.86072,
+          "source_row": 191
+        },
+        {
+          "strain": 2.12961,
+          "stress_MPa": 25.87634,
+          "source_row": 192
+        },
+        {
+          "strain": 2.14345,
+          "stress_MPa": 25.87585,
+          "source_row": 193
+        },
+        {
+          "strain": 2.1574,
+          "stress_MPa": 25.89268,
+          "source_row": 194
+        },
+        {
+          "strain": 2.17127,
+          "stress_MPa": 25.8924,
+          "source_row": 195
+        },
+        {
+          "strain": 2.18516,
+          "stress_MPa": 25.91004,
+          "source_row": 196
+        },
+        {
+          "strain": 2.19904,
+          "stress_MPa": 25.90837,
+          "source_row": 197
+        },
+        {
+          "strain": 2.21294,
+          "stress_MPa": 25.91867,
+          "source_row": 198
+        },
+        {
+          "strain": 2.22682,
+          "stress_MPa": 25.92424,
+          "source_row": 199
+        },
+        {
+          "strain": 2.24064,
+          "stress_MPa": 25.92241,
+          "source_row": 200
+        },
+        {
+          "strain": 2.25457,
+          "stress_MPa": 25.93718,
+          "source_row": 201
+        },
+        {
+          "strain": 2.2685,
+          "stress_MPa": 25.95307,
+          "source_row": 202
+        },
+        {
+          "strain": 2.28235,
+          "stress_MPa": 25.95543,
+          "source_row": 203
+        },
+        {
+          "strain": 2.29623,
+          "stress_MPa": 25.97198,
+          "source_row": 204
+        },
+        {
+          "strain": 2.31016,
+          "stress_MPa": 26.01204,
+          "source_row": 205
+        },
+        {
+          "strain": 2.32408,
+          "stress_MPa": 26.03168,
+          "source_row": 206
+        },
+        {
+          "strain": 2.33791,
+          "stress_MPa": 26.03515,
+          "source_row": 207
+        },
+        {
+          "strain": 2.35181,
+          "stress_MPa": 26.06567,
+          "source_row": 208
+        },
+        {
+          "strain": 2.36566,
+          "stress_MPa": 26.07663,
+          "source_row": 209
+        },
+        {
+          "strain": 2.37959,
+          "stress_MPa": 26.09603,
+          "source_row": 210
+        },
+        {
+          "strain": 2.3934,
+          "stress_MPa": 26.09757,
+          "source_row": 211
+        },
+        {
+          "strain": 2.40738,
+          "stress_MPa": 26.12807,
+          "source_row": 212
+        },
+        {
+          "strain": 2.42126,
+          "stress_MPa": 26.13409,
+          "source_row": 213
+        },
+        {
+          "strain": 2.43518,
+          "stress_MPa": 26.15985,
+          "source_row": 214
+        },
+        {
+          "strain": 2.44904,
+          "stress_MPa": 26.17032,
+          "source_row": 215
+        },
+        {
+          "strain": 2.4629,
+          "stress_MPa": 26.18414,
+          "source_row": 216
+        },
+        {
+          "strain": 2.47684,
+          "stress_MPa": 26.19983,
+          "source_row": 217
+        },
+        {
+          "strain": 2.49065,
+          "stress_MPa": 26.20865,
+          "source_row": 218
+        },
+        {
+          "strain": 2.50456,
+          "stress_MPa": 26.22606,
+          "source_row": 219
+        },
+        {
+          "strain": 2.51844,
+          "stress_MPa": 26.24838,
+          "source_row": 220
+        },
+        {
+          "strain": 2.53238,
+          "stress_MPa": 26.27085,
+          "source_row": 221
+        },
+        {
+          "strain": 2.54626,
+          "stress_MPa": 26.28893,
+          "source_row": 222
+        },
+        {
+          "strain": 2.56014,
+          "stress_MPa": 26.31321,
+          "source_row": 223
+        },
+        {
+          "strain": 2.57404,
+          "stress_MPa": 26.33821,
+          "source_row": 224
+        },
+        {
+          "strain": 2.5879,
+          "stress_MPa": 26.35081,
+          "source_row": 225
+        },
+        {
+          "strain": 2.60188,
+          "stress_MPa": 26.38097,
+          "source_row": 226
+        },
+        {
+          "strain": 2.61563,
+          "stress_MPa": 26.38776,
+          "source_row": 227
+        },
+        {
+          "strain": 2.62961,
+          "stress_MPa": 26.4161,
+          "source_row": 228
+        },
+        {
+          "strain": 2.64339,
+          "stress_MPa": 26.42714,
+          "source_row": 229
+        },
+        {
+          "strain": 2.65738,
+          "stress_MPa": 26.4807,
+          "source_row": 230
+        },
+        {
+          "strain": 2.67122,
+          "stress_MPa": 26.48301,
+          "source_row": 231
+        },
+        {
+          "strain": 2.68517,
+          "stress_MPa": 26.5277,
+          "source_row": 232
+        },
+        {
+          "strain": 2.69905,
+          "stress_MPa": 26.54926,
+          "source_row": 233
+        },
+        {
+          "strain": 2.71291,
+          "stress_MPa": 26.57339,
+          "source_row": 234
+        },
+        {
+          "strain": 2.72685,
+          "stress_MPa": 26.59683,
+          "source_row": 235
+        },
+        {
+          "strain": 2.74061,
+          "stress_MPa": 26.60142,
+          "source_row": 236
+        },
+        {
+          "strain": 2.75459,
+          "stress_MPa": 26.62475,
+          "source_row": 237
+        },
+        {
+          "strain": 2.76842,
+          "stress_MPa": 26.64363,
+          "source_row": 238
+        },
+        {
+          "strain": 2.78239,
+          "stress_MPa": 26.67186,
+          "source_row": 239
+        },
+        {
+          "strain": 2.79621,
+          "stress_MPa": 26.6757,
+          "source_row": 240
+        },
+        {
+          "strain": 2.81015,
+          "stress_MPa": 26.71423,
+          "source_row": 241
+        },
+        {
+          "strain": 2.82404,
+          "stress_MPa": 26.74754,
+          "source_row": 242
+        },
+        {
+          "strain": 2.83789,
+          "stress_MPa": 26.76724,
+          "source_row": 243
+        },
+        {
+          "strain": 2.85178,
+          "stress_MPa": 26.78331,
+          "source_row": 244
+        },
+        {
+          "strain": 2.86568,
+          "stress_MPa": 26.80851,
+          "source_row": 245
+        },
+        {
+          "strain": 2.87959,
+          "stress_MPa": 26.83512,
+          "source_row": 246
+        },
+        {
+          "strain": 2.89345,
+          "stress_MPa": 26.84564,
+          "source_row": 247
+        },
+        {
+          "strain": 2.90734,
+          "stress_MPa": 26.86177,
+          "source_row": 248
+        },
+        {
+          "strain": 2.92124,
+          "stress_MPa": 26.87695,
+          "source_row": 249
+        },
+        {
+          "strain": 2.93517,
+          "stress_MPa": 26.89649,
+          "source_row": 250
+        },
+        {
+          "strain": 2.94907,
+          "stress_MPa": 26.90803,
+          "source_row": 251
+        },
+        {
+          "strain": 2.96294,
+          "stress_MPa": 26.91536,
+          "source_row": 252
+        },
+        {
+          "strain": 2.97684,
+          "stress_MPa": 26.92667,
+          "source_row": 253
+        },
+        {
+          "strain": 2.99063,
+          "stress_MPa": 26.91988,
+          "source_row": 254
+        },
+        {
+          "strain": 3.00464,
+          "stress_MPa": 26.94173,
+          "source_row": 255
+        },
+        {
+          "strain": 3.01845,
+          "stress_MPa": 26.95067,
+          "source_row": 256
+        },
+        {
+          "strain": 3.03236,
+          "stress_MPa": 26.97724,
+          "source_row": 257
+        },
+        {
+          "strain": 3.04621,
+          "stress_MPa": 26.98399,
+          "source_row": 258
+        },
+        {
+          "strain": 3.06016,
+          "stress_MPa": 27.02488,
+          "source_row": 259
+        },
+        {
+          "strain": 3.07406,
+          "stress_MPa": 27.04543,
+          "source_row": 260
+        },
+        {
+          "strain": 3.08792,
+          "stress_MPa": 27.08173,
+          "source_row": 261
+        },
+        {
+          "strain": 3.10181,
+          "stress_MPa": 27.12475,
+          "source_row": 262
+        },
+        {
+          "strain": 3.11565,
+          "stress_MPa": 27.16754,
+          "source_row": 263
+        },
+        {
+          "strain": 3.12958,
+          "stress_MPa": 27.2083,
+          "source_row": 264
+        },
+        {
+          "strain": 3.14342,
+          "stress_MPa": 27.23236,
+          "source_row": 265
+        },
+        {
+          "strain": 3.15741,
+          "stress_MPa": 27.27667,
+          "source_row": 266
+        },
+        {
+          "strain": 3.17131,
+          "stress_MPa": 27.30331,
+          "source_row": 267
+        },
+        {
+          "strain": 3.18517,
+          "stress_MPa": 27.30979,
+          "source_row": 268
+        },
+        {
+          "strain": 3.19905,
+          "stress_MPa": 27.3298,
+          "source_row": 269
+        },
+        {
+          "strain": 3.21293,
+          "stress_MPa": 27.34568,
+          "source_row": 270
+        },
+        {
+          "strain": 3.22685,
+          "stress_MPa": 27.35341,
+          "source_row": 271
+        },
+        {
+          "strain": 3.24064,
+          "stress_MPa": 27.34588,
+          "source_row": 272
+        },
+        {
+          "strain": 3.25458,
+          "stress_MPa": 27.35701,
+          "source_row": 273
+        },
+        {
+          "strain": 3.26845,
+          "stress_MPa": 27.34995,
+          "source_row": 274
+        },
+        {
+          "strain": 3.28241,
+          "stress_MPa": 27.35669,
+          "source_row": 275
+        },
+        {
+          "strain": 3.29619,
+          "stress_MPa": 27.34211,
+          "source_row": 276
+        },
+        {
+          "strain": 3.31015,
+          "stress_MPa": 27.36583,
+          "source_row": 277
+        },
+        {
+          "strain": 3.32404,
+          "stress_MPa": 27.37892,
+          "source_row": 278
+        },
+        {
+          "strain": 3.33793,
+          "stress_MPa": 27.38958,
+          "source_row": 279
+        },
+        {
+          "strain": 3.35179,
+          "stress_MPa": 27.38279,
+          "source_row": 280
+        },
+        {
+          "strain": 3.36567,
+          "stress_MPa": 27.39532,
+          "source_row": 281
+        },
+        {
+          "strain": 3.37959,
+          "stress_MPa": 27.4087,
+          "source_row": 282
+        },
+        {
+          "strain": 3.39347,
+          "stress_MPa": 27.41549,
+          "source_row": 283
+        },
+        {
+          "strain": 3.40736,
+          "stress_MPa": 27.43574,
+          "source_row": 284
+        },
+        {
+          "strain": 3.42127,
+          "stress_MPa": 27.4624,
+          "source_row": 285
+        },
+        {
+          "strain": 3.43518,
+          "stress_MPa": 27.48468,
+          "source_row": 286
+        },
+        {
+          "strain": 3.44906,
+          "stress_MPa": 27.49784,
+          "source_row": 287
+        },
+        {
+          "strain": 3.46288,
+          "stress_MPa": 27.50791,
+          "source_row": 288
+        },
+        {
+          "strain": 3.47681,
+          "stress_MPa": 27.53325,
+          "source_row": 289
+        },
+        {
+          "strain": 3.49061,
+          "stress_MPa": 27.54162,
+          "source_row": 290
+        },
+        {
+          "strain": 3.50464,
+          "stress_MPa": 27.56701,
+          "source_row": 291
+        },
+        {
+          "strain": 3.51842,
+          "stress_MPa": 27.56985,
+          "source_row": 292
+        },
+        {
+          "strain": 3.53239,
+          "stress_MPa": 27.59456,
+          "source_row": 293
+        },
+        {
+          "strain": 3.54621,
+          "stress_MPa": 27.60619,
+          "source_row": 294
+        },
+        {
+          "strain": 3.56017,
+          "stress_MPa": 27.64915,
+          "source_row": 295
+        },
+        {
+          "strain": 3.57406,
+          "stress_MPa": 27.6652,
+          "source_row": 296
+        },
+        {
+          "strain": 3.58788,
+          "stress_MPa": 27.69153,
+          "source_row": 297
+        },
+        {
+          "strain": 3.6018,
+          "stress_MPa": 27.72894,
+          "source_row": 298
+        },
+        {
+          "strain": 3.61566,
+          "stress_MPa": 27.77397,
+          "source_row": 299
+        },
+        {
+          "strain": 3.62962,
+          "stress_MPa": 27.8191,
+          "source_row": 300
+        },
+        {
+          "strain": 3.64339,
+          "stress_MPa": 27.83454,
+          "source_row": 301
+        },
+        {
+          "strain": 3.65738,
+          "stress_MPa": 27.87735,
+          "source_row": 302
+        },
+        {
+          "strain": 3.67126,
+          "stress_MPa": 27.89575,
+          "source_row": 303
+        },
+        {
+          "strain": 3.68517,
+          "stress_MPa": 27.92097,
+          "source_row": 304
+        },
+        {
+          "strain": 3.69899,
+          "stress_MPa": 27.93124,
+          "source_row": 305
+        },
+        {
+          "strain": 3.71291,
+          "stress_MPa": 27.97765,
+          "source_row": 306
+        },
+        {
+          "strain": 3.72682,
+          "stress_MPa": 28.00487,
+          "source_row": 307
+        },
+        {
+          "strain": 3.74069,
+          "stress_MPa": 28.03109,
+          "source_row": 308
+        },
+        {
+          "strain": 3.75459,
+          "stress_MPa": 28.07569,
+          "source_row": 309
+        },
+        {
+          "strain": 3.76841,
+          "stress_MPa": 28.11265,
+          "source_row": 310
+        },
+        {
+          "strain": 3.78236,
+          "stress_MPa": 28.16452,
+          "source_row": 311
+        },
+        {
+          "strain": 3.79629,
+          "stress_MPa": 28.2082,
+          "source_row": 312
+        },
+        {
+          "strain": 3.81016,
+          "stress_MPa": 28.27555,
+          "source_row": 313
+        },
+        {
+          "strain": 3.82404,
+          "stress_MPa": 28.31901,
+          "source_row": 314
+        },
+        {
+          "strain": 3.83791,
+          "stress_MPa": 28.36765,
+          "source_row": 315
+        },
+        {
+          "strain": 3.85186,
+          "stress_MPa": 28.41899,
+          "source_row": 316
+        },
+        {
+          "strain": 3.86564,
+          "stress_MPa": 28.45455,
+          "source_row": 317
+        },
+        {
+          "strain": 3.87959,
+          "stress_MPa": 28.51063,
+          "source_row": 318
+        },
+        {
+          "strain": 3.88683,
+          "stress_MPa": 27.38345,
+          "source_row": 319
+        },
+        {
+          "strain": 3.88725,
+          "stress_MPa": 26.11326,
+          "source_row": 320
+        },
+        {
+          "strain": 3.88768,
+          "stress_MPa": 24.56632,
+          "source_row": 321
+        },
+        {
+          "strain": 3.88795,
+          "stress_MPa": 23.44103,
+          "source_row": 322
+        },
+        {
+          "strain": 3.88823,
+          "stress_MPa": 22.27374,
+          "source_row": 323
+        },
+        {
+          "strain": 3.8885,
+          "stress_MPa": 21.08607,
+          "source_row": 324
+        },
+        {
+          "strain": 3.88878,
+          "stress_MPa": 19.90063,
+          "source_row": 325
+        },
+        {
+          "strain": 3.88906,
+          "stress_MPa": 18.73194,
+          "source_row": 326
+        },
+        {
+          "strain": 3.88934,
+          "stress_MPa": 17.59772,
+          "source_row": 327
+        },
+        {
+          "strain": 3.88947,
+          "stress_MPa": 17.04566,
+          "source_row": 328
+        }
+      ]
+    },
+    {
+      "concentration_M": 6.5,
+      "source_columns": [
+        "G",
+        "H"
+      ],
+      "points": [
+        {
+          "strain": 1e-05,
+          "stress_MPa": 1.77818,
+          "source_row": 3
+        },
+        {
+          "strain": 0.00363,
+          "stress_MPa": 2.63354,
+          "source_row": 4
+        },
+        {
+          "strain": 0.00572,
+          "stress_MPa": 3.57216,
+          "source_row": 5
+        },
+        {
+          "strain": 0.00722,
+          "stress_MPa": 4.49191,
+          "source_row": 6
+        },
+        {
+          "strain": 0.00845,
+          "stress_MPa": 5.43238,
+          "source_row": 7
+        },
+        {
+          "strain": 0.00941,
+          "stress_MPa": 6.29587,
+          "source_row": 8
+        },
+        {
+          "strain": 0.01031,
+          "stress_MPa": 7.20658,
+          "source_row": 9
+        },
+        {
+          "strain": 0.01115,
+          "stress_MPa": 8.1397,
+          "source_row": 10
+        },
+        {
+          "strain": 0.01194,
+          "stress_MPa": 9.07098,
+          "source_row": 11
+        },
+        {
+          "strain": 0.01269,
+          "stress_MPa": 9.97959,
+          "source_row": 12
+        },
+        {
+          "strain": 0.01342,
+          "stress_MPa": 10.85245,
+          "source_row": 13
+        },
+        {
+          "strain": 0.01428,
+          "stress_MPa": 11.84099,
+          "source_row": 14
+        },
+        {
+          "strain": 0.01511,
+          "stress_MPa": 12.75888,
+          "source_row": 15
+        },
+        {
+          "strain": 0.01594,
+          "stress_MPa": 13.60886,
+          "source_row": 16
+        },
+        {
+          "strain": 0.01693,
+          "stress_MPa": 14.5294,
+          "source_row": 17
+        },
+        {
+          "strain": 0.01793,
+          "stress_MPa": 15.3878,
+          "source_row": 18
+        },
+        {
+          "strain": 0.01911,
+          "stress_MPa": 16.31605,
+          "source_row": 19
+        },
+        {
+          "strain": 0.02028,
+          "stress_MPa": 17.21794,
+          "source_row": 20
+        },
+        {
+          "strain": 0.02147,
+          "stress_MPa": 18.1128,
+          "source_row": 21
+        },
+        {
+          "strain": 0.02266,
+          "stress_MPa": 19.00922,
+          "source_row": 22
+        },
+        {
+          "strain": 0.02382,
+          "stress_MPa": 19.91256,
+          "source_row": 23
+        },
+        {
+          "strain": 0.02497,
+          "stress_MPa": 20.81623,
+          "source_row": 24
+        },
+        {
+          "strain": 0.02609,
+          "stress_MPa": 21.71303,
+          "source_row": 25
+        },
+        {
+          "strain": 0.02724,
+          "stress_MPa": 22.59795,
+          "source_row": 26
+        },
+        {
+          "strain": 0.02839,
+          "stress_MPa": 23.47218,
+          "source_row": 27
+        },
+        {
+          "strain": 0.02949,
+          "stress_MPa": 24.32987,
+          "source_row": 28
+        },
+        {
+          "strain": 0.03058,
+          "stress_MPa": 25.16755,
+          "source_row": 29
+        },
+        {
+          "strain": 0.03181,
+          "stress_MPa": 26.08643,
+          "source_row": 30
+        },
+        {
+          "strain": 0.03304,
+          "stress_MPa": 26.98166,
+          "source_row": 31
+        },
+        {
+          "strain": 0.03427,
+          "stress_MPa": 27.85893,
+          "source_row": 32
+        },
+        {
+          "strain": 0.03553,
+          "stress_MPa": 28.72413,
+          "source_row": 33
+        },
+        {
+          "strain": 0.03681,
+          "stress_MPa": 29.58539,
+          "source_row": 34
+        },
+        {
+          "strain": 0.03806,
+          "stress_MPa": 30.44805,
+          "source_row": 35
+        },
+        {
+          "strain": 0.03931,
+          "stress_MPa": 31.30895,
+          "source_row": 36
+        },
+        {
+          "strain": 0.04056,
+          "stress_MPa": 32.16259,
+          "source_row": 37
+        },
+        {
+          "strain": 0.04181,
+          "stress_MPa": 33.00937,
+          "source_row": 38
+        },
+        {
+          "strain": 0.04303,
+          "stress_MPa": 33.84972,
+          "source_row": 39
+        },
+        {
+          "strain": 0.04442,
+          "stress_MPa": 34.7667,
+          "source_row": 40
+        },
+        {
+          "strain": 0.04583,
+          "stress_MPa": 35.67133,
+          "source_row": 41
+        },
+        {
+          "strain": 0.04726,
+          "stress_MPa": 36.5715,
+          "source_row": 42
+        },
+        {
+          "strain": 0.04869,
+          "stress_MPa": 37.47681,
+          "source_row": 43
+        },
+        {
+          "strain": 0.05012,
+          "stress_MPa": 38.38266,
+          "source_row": 44
+        },
+        {
+          "strain": 0.05151,
+          "stress_MPa": 39.28379,
+          "source_row": 45
+        },
+        {
+          "strain": 0.0529,
+          "stress_MPa": 40.17293,
+          "source_row": 46
+        },
+        {
+          "strain": 0.05429,
+          "stress_MPa": 41.04715,
+          "source_row": 47
+        },
+        {
+          "strain": 0.05568,
+          "stress_MPa": 41.90069,
+          "source_row": 48
+        },
+        {
+          "strain": 0.05706,
+          "stress_MPa": 42.73792,
+          "source_row": 49
+        },
+        {
+          "strain": 0.0586,
+          "stress_MPa": 43.64474,
+          "source_row": 50
+        },
+        {
+          "strain": 0.06014,
+          "stress_MPa": 44.54172,
+          "source_row": 51
+        },
+        {
+          "strain": 0.06166,
+          "stress_MPa": 45.42433,
+          "source_row": 52
+        },
+        {
+          "strain": 0.06319,
+          "stress_MPa": 46.29248,
+          "source_row": 53
+        },
+        {
+          "strain": 0.06471,
+          "stress_MPa": 47.15222,
+          "source_row": 54
+        },
+        {
+          "strain": 0.06621,
+          "stress_MPa": 47.99936,
+          "source_row": 55
+        },
+        {
+          "strain": 0.06788,
+          "stress_MPa": 48.90335,
+          "source_row": 56
+        },
+        {
+          "strain": 0.06956,
+          "stress_MPa": 49.79463,
+          "source_row": 57
+        },
+        {
+          "strain": 0.07124,
+          "stress_MPa": 50.68063,
+          "source_row": 58
+        },
+        {
+          "strain": 0.07293,
+          "stress_MPa": 51.55528,
+          "source_row": 59
+        },
+        {
+          "strain": 0.07459,
+          "stress_MPa": 52.42546,
+          "source_row": 60
+        },
+        {
+          "strain": 0.07625,
+          "stress_MPa": 53.28357,
+          "source_row": 61
+        },
+        {
+          "strain": 0.07803,
+          "stress_MPa": 54.18465,
+          "source_row": 62
+        },
+        {
+          "strain": 0.07977,
+          "stress_MPa": 55.05236,
+          "source_row": 63
+        },
+        {
+          "strain": 0.08161,
+          "stress_MPa": 55.89537,
+          "source_row": 64
+        },
+        {
+          "strain": 0.08351,
+          "stress_MPa": 56.7445,
+          "source_row": 65
+        },
+        {
+          "strain": 0.08537,
+          "stress_MPa": 57.61009,
+          "source_row": 66
+        },
+        {
+          "strain": 0.08717,
+          "stress_MPa": 58.46936,
+          "source_row": 67
+        },
+        {
+          "strain": 0.08905,
+          "stress_MPa": 59.35875,
+          "source_row": 68
+        },
+        {
+          "strain": 0.09094,
+          "stress_MPa": 60.19554,
+          "source_row": 69
+        },
+        {
+          "strain": 0.09296,
+          "stress_MPa": 61.03946,
+          "source_row": 70
+        },
+        {
+          "strain": 0.09518,
+          "stress_MPa": 61.90865,
+          "source_row": 71
+        },
+        {
+          "strain": 0.09745,
+          "stress_MPa": 62.79158,
+          "source_row": 72
+        },
+        {
+          "strain": 0.09958,
+          "stress_MPa": 63.62827,
+          "source_row": 73
+        },
+        {
+          "strain": 0.10182,
+          "stress_MPa": 64.51241,
+          "source_row": 74
+        },
+        {
+          "strain": 0.10404,
+          "stress_MPa": 65.35851,
+          "source_row": 75
+        },
+        {
+          "strain": 0.10639,
+          "stress_MPa": 66.19875,
+          "source_row": 76
+        },
+        {
+          "strain": 0.10904,
+          "stress_MPa": 67.0733,
+          "source_row": 77
+        },
+        {
+          "strain": 0.11169,
+          "stress_MPa": 67.91687,
+          "source_row": 78
+        },
+        {
+          "strain": 0.11445,
+          "stress_MPa": 68.76367,
+          "source_row": 79
+        },
+        {
+          "strain": 0.11748,
+          "stress_MPa": 69.63095,
+          "source_row": 80
+        },
+        {
+          "strain": 0.12068,
+          "stress_MPa": 70.49797,
+          "source_row": 81
+        },
+        {
+          "strain": 0.12404,
+          "stress_MPa": 71.34296,
+          "source_row": 82
+        },
+        {
+          "strain": 0.12779,
+          "stress_MPa": 72.19239,
+          "source_row": 83
+        },
+        {
+          "strain": 0.1324,
+          "stress_MPa": 73.04377,
+          "source_row": 84
+        },
+        {
+          "strain": 0.13918,
+          "stress_MPa": 73.88373,
+          "source_row": 85
+        },
+        {
+          "strain": 0.15294,
+          "stress_MPa": 73.03359,
+          "source_row": 86
+        },
+        {
+          "strain": 0.15557,
+          "stress_MPa": 72.14381,
+          "source_row": 87
+        },
+        {
+          "strain": 0.15738,
+          "stress_MPa": 71.29322,
+          "source_row": 88
+        },
+        {
+          "strain": 0.15891,
+          "stress_MPa": 70.39246,
+          "source_row": 89
+        },
+        {
+          "strain": 0.16018,
+          "stress_MPa": 69.51807,
+          "source_row": 90
+        },
+        {
+          "strain": 0.16129,
+          "stress_MPa": 68.62724,
+          "source_row": 91
+        },
+        {
+          "strain": 0.16227,
+          "stress_MPa": 67.75648,
+          "source_row": 92
+        },
+        {
+          "strain": 0.16325,
+          "stress_MPa": 66.79739,
+          "source_row": 93
+        },
+        {
+          "strain": 0.16409,
+          "stress_MPa": 65.90714,
+          "source_row": 94
+        },
+        {
+          "strain": 0.16492,
+          "stress_MPa": 64.95729,
+          "source_row": 95
+        },
+        {
+          "strain": 0.16561,
+          "stress_MPa": 64.12274,
+          "source_row": 96
+        },
+        {
+          "strain": 0.16629,
+          "stress_MPa": 63.25357,
+          "source_row": 97
+        },
+        {
+          "strain": 0.16699,
+          "stress_MPa": 62.35752,
+          "source_row": 98
+        },
+        {
+          "strain": 0.16767,
+          "stress_MPa": 61.44276,
+          "source_row": 99
+        },
+        {
+          "strain": 0.16837,
+          "stress_MPa": 60.51612,
+          "source_row": 100
+        },
+        {
+          "strain": 0.16907,
+          "stress_MPa": 59.5853,
+          "source_row": 101
+        },
+        {
+          "strain": 0.16976,
+          "stress_MPa": 58.66023,
+          "source_row": 102
+        },
+        {
+          "strain": 0.17046,
+          "stress_MPa": 57.74794,
+          "source_row": 103
+        },
+        {
+          "strain": 0.17117,
+          "stress_MPa": 56.8544,
+          "source_row": 104
+        },
+        {
+          "strain": 0.17188,
+          "stress_MPa": 55.98618,
+          "source_row": 105
+        },
+        {
+          "strain": 0.17259,
+          "stress_MPa": 55.15029,
+          "source_row": 106
+        },
+        {
+          "strain": 0.17344,
+          "stress_MPa": 54.19511,
+          "source_row": 107
+        },
+        {
+          "strain": 0.17427,
+          "stress_MPa": 53.29446,
+          "source_row": 108
+        },
+        {
+          "strain": 0.17511,
+          "stress_MPa": 52.45158,
+          "source_row": 109
+        },
+        {
+          "strain": 0.17607,
+          "stress_MPa": 51.54199,
+          "source_row": 110
+        },
+        {
+          "strain": 0.17717,
+          "stress_MPa": 50.59694,
+          "source_row": 111
+        },
+        {
+          "strain": 0.17826,
+          "stress_MPa": 49.75034,
+          "source_row": 112
+        },
+        {
+          "strain": 0.17948,
+          "stress_MPa": 48.90727,
+          "source_row": 113
+        },
+        {
+          "strain": 0.18101,
+          "stress_MPa": 48.01752,
+          "source_row": 114
+        },
+        {
+          "strain": 0.18283,
+          "stress_MPa": 47.14447,
+          "source_row": 115
+        },
+        {
+          "strain": 0.18504,
+          "stress_MPa": 46.29895,
+          "source_row": 116
+        },
+        {
+          "strain": 0.18794,
+          "stress_MPa": 45.44699,
+          "source_row": 117
+        },
+        {
+          "strain": 0.19159,
+          "stress_MPa": 44.59713,
+          "source_row": 118
+        },
+        {
+          "strain": 0.19699,
+          "stress_MPa": 43.76019,
+          "source_row": 119
+        },
+        {
+          "strain": 0.20626,
+          "stress_MPa": 42.92669,
+          "source_row": 120
+        },
+        {
+          "strain": 0.22013,
+          "stress_MPa": 42.1799,
+          "source_row": 121
+        },
+        {
+          "strain": 0.23404,
+          "stress_MPa": 41.84565,
+          "source_row": 122
+        },
+        {
+          "strain": 0.24789,
+          "stress_MPa": 41.6287,
+          "source_row": 123
+        },
+        {
+          "strain": 0.26188,
+          "stress_MPa": 41.57385,
+          "source_row": 124
+        },
+        {
+          "strain": 0.27574,
+          "stress_MPa": 41.47977,
+          "source_row": 125
+        },
+        {
+          "strain": 0.28959,
+          "stress_MPa": 41.43048,
+          "source_row": 126
+        },
+        {
+          "strain": 0.30346,
+          "stress_MPa": 41.39508,
+          "source_row": 127
+        },
+        {
+          "strain": 0.31735,
+          "stress_MPa": 41.34243,
+          "source_row": 128
+        },
+        {
+          "strain": 0.33126,
+          "stress_MPa": 41.25386,
+          "source_row": 129
+        },
+        {
+          "strain": 0.34012,
+          "stress_MPa": 40.31203,
+          "source_row": 130
+        },
+        {
+          "strain": 0.34054,
+          "stress_MPa": 39.26624,
+          "source_row": 131
+        },
+        {
+          "strain": 0.34083,
+          "stress_MPa": 38.42963,
+          "source_row": 132
+        },
+        {
+          "strain": 0.34111,
+          "stress_MPa": 37.52279,
+          "source_row": 133
+        },
+        {
+          "strain": 0.34139,
+          "stress_MPa": 36.56478,
+          "source_row": 134
+        },
+        {
+          "strain": 0.34168,
+          "stress_MPa": 35.584,
+          "source_row": 135
+        },
+        {
+          "strain": 0.34196,
+          "stress_MPa": 34.59232,
+          "source_row": 136
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "concentration_M": 4.0,
+      "modulus_MPa": 1.527,
+      "modulus_sd": 0.05755,
+      "hydrogel_modulus_MPa": 0.06677,
+      "hydrogel_modulus_sd": 0.02262,
+      "yield_MPa": 0.16603,
+      "yield_sd": 0.00575
+    },
+    {
+      "concentration_M": 5.0,
+      "modulus_MPa": 70.197,
+      "modulus_sd": 0.53751,
+      "hydrogel_modulus_MPa": 0.08959,
+      "hydrogel_modulus_sd": 0.03032,
+      "yield_MPa": 3.94957,
+      "yield_sd": 0.38824
+    },
+    {
+      "concentration_M": 5.5,
+      "modulus_MPa": 411.6975,
+      "modulus_sd": 3.3808,
+      "hydrogel_modulus_MPa": 0.11071,
+      "hydrogel_modulus_sd": 0.04515,
+      "yield_MPa": 24.11881,
+      "yield_sd": 0.60934
+    },
+    {
+      "concentration_M": 6.0,
+      "modulus_MPa": 676.4875,
+      "modulus_sd": 15.08149,
+      "hydrogel_modulus_MPa": 0.12189,
+      "hydrogel_modulus_sd": 0.04863,
+      "yield_MPa": 46.02019,
+      "yield_sd": 1.98462
+    },
+    {
+      "concentration_M": 6.5,
+      "modulus_MPa": 878.35,
+      "modulus_sd": 27.25168,
+      "hydrogel_modulus_MPa": 0.18367,
+      "hydrogel_modulus_sd": 0.05366,
+      "yield_MPa": 72.94495,
+      "yield_sd": 4.40109
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "file": "anotate2.GIF",
+    "url": "https://www.chemguide.co.uk/analysis/nmr/anotate2.GIF",
+    "downloaded": "2026-12-06",
+    "sha256": "45fa3e851b9968c8fa124424c78c1bf0a07c96a2ed88448716bf8e9c7303334d",
+    "modified": false
+  },
+  {
+    "file": "catalyst-fig2.png",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-40177-1/MediaObjects/41467_2023_40177_Fig2_HTML.png",
+    "downloaded": "2026-12-06",
+    "sha256": "ae79a789b031dc88ba8ebc54dac012e9985b71a4807f61fdfd1eff4cbab0bc01",
+    "modified": false
+  },
+  {
+    "file": "catalyst-fig3.png",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-40177-1/MediaObjects/41467_2023_40177_Fig3_HTML.png",
+    "downloaded": "2026-12-06",
+    "sha256": "81538554d112936e10f604061db3cc9c08fe791d1e74e6ef6287a42479c8f363",
+    "modified": false
+  },
+  {
+    "file": "catalyst-fig4.png",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-023-40177-1/MediaObjects/41467_2023_40177_Fig4_HTML.png",
+    "downloaded": "2026-12-06",
+    "sha256": "3688144bae9bf31ef12cc4a601c2ab119e1034663ce2b8ac7ea887557532a6b9",
+    "modified": false
+  },
+  {
+    "file": "glassy-fig1.png",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07564-0/MediaObjects/41586_2024_7564_Fig1_HTML.png",
+    "downloaded": "2026-12-06",
+    "sha256": "e1d89b6e84a5671a40c6e5fa58dae944b9d700672eb143e0f1f9662685adf1fd",
+    "modified": false
+  },
+  {
+    "file": "glassy-fig2.png",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-024-07564-0/MediaObjects/41586_2024_7564_Fig2_HTML.png",
+    "downloaded": "2026-12-06",
+    "sha256": "e3d65213bbd815bebd91c01a53187b55cd123214a6979a527c179fd2a4544a0f",
+    "modified": false
+  },
+  {
+    "file": "glassy-source-fig1.xlsx",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-07564-0/MediaObjects/41586_2024_7564_MOESM10_ESM.xlsx",
+    "downloaded": "2026-12-06",
+    "sha256": "96981ec7bd77d2487b2d54facfa6c0a1cb0ea8ac1d5d591ab4de976aed28d90d",
+    "modified": false
+  },
+  {
+    "file": "nmr-esters.jpg",
+    "url": "https://chem.libretexts.org/@api/deki/files/419152/graphics1c.jpg?revision=1",
+    "downloaded": "2026-12-06",
+    "sha256": "52595c49f3acefefb904e45ed86519962861bc3422eef37884b7b8287a7b4f9e",
+    "modified": false
+  },
+  {
+    "file": "nmr-phosphorus.jpg",
+    "url": "https://chem.libretexts.org/@api/deki/files/419130/graphics2.jpg?revision=1",
+    "downloaded": "2026-12-06",
+    "sha256": "66cb564b76e15571d5aab8c3557d04ae4a0c700d9c6f6c91f0b94420325ac5d5",
+    "modified": false
+  },
+  {
+    "file": "nmrethanol.GIF",
+    "url": "https://www.chemguide.co.uk/analysis/nmr/nmrethanol.GIF",
+    "downloaded": "2026-12-06",
+    "sha256": "dd824c863c98177bf202412222c251f1b240e078a5df422998598a3d4e039d63",
+    "modified": false
+  },
+  {
+    "file": "nmrethyleth.GIF",
+    "url": "https://www.chemguide.co.uk/analysis/nmr/nmrethyleth.GIF",
+    "downloaded": "2026-12-06",
+    "sha256": "71f468e0646a757a0b72c490a5563f15edfdfc91a379fe350b3ce51bc9a4422e",
+    "modified": false
+  },
+  {
+    "file": "parylene-fig1.jpg",
+    "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41598-018-24502-z/MediaObjects/41598_2018_24502_Fig1_HTML.jpg",
+    "downloaded": "2026-12-06",
+    "sha256": "8114c9891cee084c042599e799b1a04caa6ba7034317d32d1a8fa5b12eb782cb",
+    "modified": false
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "ethyl-acetate",
+    "name": "Ethyl acetate",
+    "smiles": "[CH3:1][C:2](=[O:3])[O:4][CH2:5][CH3:6]",
+    "groups": [
+      {
+        "label": "a",
+        "atom_maps": [
+          1
+        ],
+        "ppm": 2.04,
+        "nH": 3,
+        "multiplicity": "s",
+        "J_Hz": 0
+      },
+      {
+        "label": "b",
+        "atom_maps": [
+          5
+        ],
+        "ppm": 4.12,
+        "nH": 2,
+        "multiplicity": "q",
+        "J_Hz": 7.1
+      },
+      {
+        "label": "c",
+        "atom_maps": [
+          6
+        ],
+        "ppm": 1.26,
+        "nH": 3,
+        "multiplicity": "t",
+        "J_Hz": 7.1
+      }
+    ],
+    "reference": "https://www.chemguide.co.uk/analysis/nmr/highres.html",
+    "kind": "synthetic_first_order_teaching_spectrum",
+    "frequency_MHz": 400,
+    "nucleus": "1H",
+    "conditions": "Illustrative solution spectrum; no experimentally acquired solvent/temperature metadata",
+    "assignment_status": "provided_teaching_mapping_not_automatically_inferred",
+    "linewidth_ppm": 0.006
+  },
+  {
+    "id": "ethanol",
+    "name": "Ethanol",
+    "smiles": "[CH3:1][CH2:2][OH:3]",
+    "groups": [
+      {
+        "label": "a",
+        "atom_maps": [
+          1
+        ],
+        "ppm": 1.2,
+        "nH": 3,
+        "multiplicity": "t",
+        "J_Hz": 7.0
+      },
+      {
+        "label": "b",
+        "atom_maps": [
+          2
+        ],
+        "ppm": 3.65,
+        "nH": 2,
+        "multiplicity": "q",
+        "J_Hz": 7.0
+      },
+      {
+        "label": "c",
+        "atom_maps": [
+          3
+        ],
+        "ppm": 2.6,
+        "nH": 1,
+        "multiplicity": "s",
+        "J_Hz": 0
+      }
+    ],
+    "reference": "https://www.chemguide.co.uk/analysis/nmr/highres.html",
+    "note": "OH position and coupling depend on exchange and conditions; this exercise assumes a singlet at 2.60 ppm.",
+    "kind": "synthetic_first_order_teaching_spectrum",
+    "frequency_MHz": 400,
+    "nucleus": "1H",
+    "conditions": "Illustrative solution spectrum; no experimentally acquired solvent/temperature metadata",
+    "assignment_status": "provided_teaching_mapping_not_automatically_inferred",
+    "linewidth_ppm": 0.006
+  },
+  {
+    "id": "acetone",
+    "name": "Acetone",
+    "smiles": "[CH3:1][C:2](=[O:3])[CH3:4]",
+    "groups": [
+      {
+        "label": "a",
+        "atom_maps": [
+          1,
+          4
+        ],
+        "ppm": 2.17,
+        "nH": 6,
+        "multiplicity": "s",
+        "J_Hz": 0
+      }
+    ],
+    "reference": "https://www.chem.purdue.edu/jmol/nmr/acetone.html",
+    "kind": "synthetic_first_order_teaching_spectrum",
+    "frequency_MHz": 400,
+    "nucleus": "1H",
+    "conditions": "Illustrative solution spectrum; no experimentally acquired solvent/temperature metadata",
+    "assignment_status": "provided_teaching_mapping_not_automatically_inferred",
+    "linewidth_ppm": 0.006
+  }
+]
