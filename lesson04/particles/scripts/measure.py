@@ -19,6 +19,15 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def artifact_sha256(path):
+    """JSON/CSV 统一为 LF 后校验；二进制文件始终按原始字节校验。"""
+    path = Path(path)
+    data = path.read_bytes()
+    if path.suffix.lower() in {'.json', '.csv'}:
+        data = data.replace(b'\r\n', b'\n')
+    return hashlib.sha256(data).hexdigest()
+
+
 def read_mask(path):
     path = Path(path)
     return np.load(path, allow_pickle=False) if path.suffix == '.npy' else tifffile.imread(path)

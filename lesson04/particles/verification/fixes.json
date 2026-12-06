@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "platform": "WSL / Linux",
+  "python": "3.14.4",
+  "reader_focus": true,
+  "reader_markdown_403_fallback": true,
+  "reader_file_url_fallback": true,
+  "reader_all_sections_images": true,
+  "reader_exact_document_titles": true,
+  "browser_regression": "passed",
+  "scientific_data_verification": "passed",
+  "plot_settings_and_nmr_linkage": "not applicable",
+  "two_server_start_stop_port_conflict": "passed",
+  "model_inference": "not rerun",
+  "origin_connection": "not tested",
+  "cross_course_navigation": "passed: custom ports, all local links, standalone fallback",
+  "nmr_config_copy_exercise": "not applicable"
+}

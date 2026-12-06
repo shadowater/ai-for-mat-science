@@ -6,14 +6,14 @@ from pathlib import Path
 
 import numpy as np
 from skimage.draw import disk
-from measure import ROOT, measure, read_mask, run, sha256
+from measure import ROOT, measure, read_mask, run, sha256, artifact_sha256
 
 
 def main():
     checks = []
     hashes = json.loads((ROOT / 'data/sha256.json').read_text(encoding='utf-8'))
     for name, digest in hashes.items():
-        assert sha256(ROOT / 'data' / name) == digest, name
+        assert artifact_sha256(ROOT / 'data' / name) == digest, name
     checks.append(f'{len(hashes)} asset checksums')
     for item in json.loads((ROOT / 'data/manifest.json').read_text(encoding='utf-8')):
         path = ROOT / 'data' / item['file']
@@ -61,12 +61,22 @@ def main():
         except ValueError:pass
         else:raise AssertionError('Invalid scale accepted')
     with tempfile.TemporaryDirectory() as tmp:
+        sample=Path(tmp)/'line-endings.json'
+        sample.write_bytes(b'{"value":1}\r\n')
+        expected=artifact_sha256(sample)
+        sample.write_bytes(b'{"value":1}\n')
+        assert artifact_sha256(sample)==expected
+        sample.write_bytes(b'{"value":2}\n')
+        assert artifact_sha256(sample)!=expected
+        binary=Path(tmp)/'binary.bin'
+        binary.write_bytes(b'\r\n');digest=artifact_sha256(binary)
+        binary.write_bytes(b'\n');assert artifact_sha256(binary)!=digest
         result=run(ROOT/'data/toy/case.json',Path(tmp),.5,True,5)
         assert result['counts']==dict(all=4,kept=2,removed=2)
         assert np.count_nonzero(read_mask(Path(tmp)/'filtered_mask.npy'))==28
         empty=run(ROOT/'data/toy/case.json',Path(tmp)/'empty',min_area=1e6)
         assert empty['counts']['kept']==0
-    checks.append('Independent geometry, scale, sparse IDs, edges, holes, invalid inputs, exports, empty selection')
+    checks.append('Text newline normalization, changed-content detection, binary integrity, independent geometry, scale, sparse IDs, edges, holes, invalid inputs, exports, empty selection')
     (ROOT/'verification').mkdir(exist_ok=True)
     (ROOT/'verification/measurements.json').write_text(json.dumps({'status':'passed','checks':checks},indent=2)+'\n',encoding='utf-8')
     print('\n'.join(checks))

@@ -7,6 +7,6 @@
     "sem09: RLE, counts, areas, perimeters, provenance",
     "sem10: RLE, counts, areas, perimeters, provenance",
     "tsem11: RLE, counts, areas, perimeters, provenance",
-    "Independent geometry, scale, sparse IDs, edges, holes, invalid inputs, exports, empty selection"
+    "Text newline normalization, changed-content detection, binary integrity, independent geometry, scale, sparse IDs, edges, holes, invalid inputs, exports, empty selection"
   ]
 }

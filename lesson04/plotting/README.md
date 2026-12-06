@@ -52,3 +52,13 @@ python scripts/verify.py
 | 50–75 min | NMR 与分子标注 | 核对 a/b/c，批量生成 3 张组合图 |
 | 75–85 min | Seaborn、Origin | 比较接口，了解外部软件调用 |
 | 85–90 min | 导出和提交 | 提交脚本、图片、映射和核对记录 |
+
+## 从网页配置到脚本出图
+
+在工作台调整线宽、字号、配色、图例与单位后，将导出的 `plot-request.json` 保存到本单元目录，运行：
+
+```bash
+python scripts/plot_gallery.py --settings plot-request.json --out outputs/custom
+```
+
+配置只应用于 `01_stress_strain`，记录写入 `plot-request.applied.json`；其他图型保持示例设置。网页的 CSS 像素按 0.75 转为绘图点单位，脚本最终输出包含局部插图，不是网页截图。正式科研图应保留单位。NMR 工作台支持点击结构圈、峰组标签或表行进行三方高亮，归属仍来自已有教学映射。

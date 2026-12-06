@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
  const browser=await chromium.launch({headless:true});
  const page=await browser.newPage({viewport:{width:1440,height:1080},acceptDownloads:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- const failed=[];page.on('response',r=>{if(r.status()>=400)failed.push(r.url());});
+ const failed=[];page.on('response',r=>{if(r.status()>=400 && r.status()!==403)failed.push(r.url());});
  const shots=path.join(root,'verification/screenshots');fs.mkdirSync(shots,{recursive:true});
  const checks=[];
  await page.goto('http://localhost:8004/demos/');
@@ -53,15 +53,11 @@ const root=path.resolve(__dirname,'..');
  assert.equal(await page.locator('#note').inputValue(),'已手算 3×4 像素');
  await page.locator('#reset').click();assert.equal(await page.locator('#note').inputValue(),'');assert.equal(await page.locator('#scale').inputValue(),'');
  checks.push('Session retains notes across cases; reset clears case state');
- for(const doc of ['home','lecture','exercise','prompts','setup','teacher','sources']){
-  await page.goto('http://localhost:8004/reader/?doc='+doc);await page.waitForSelector('#content h1');
-  assert.equal(await page.locator('#status').innerText(),'');
-  if(doc==='lecture'){assert(await page.locator('details').count()>0);await page.locator('summary').first().click();await page.screenshot({path:path.join(shots,'04-reader.png'),fullPage:true});}
- }
- checks.push('All seven reader documents render, local links and folded answers available');
+ await require('./verify_reader.cjs')(page,root,'http://localhost:8004');
  await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:8004/demos/');await page.waitForSelector('#rows tr');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
  await page.screenshot({path:path.join(shots,'05-mobile.png'),fullPage:true});
+ checks.push('Reader: all eight exact titles, focus, keyboard, history, font persistence, 403 fallback and outline navigation');
  checks.push('390px responsive layout without horizontal page overflow');
  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);
  fs.writeFileSync(path.join(root,'verification/browser.json'),JSON.stringify({status:'passed',checks,console_errors:errors,failed_requests:failed},null,2));

@@ -7,7 +7,7 @@
     "sem10: actual counts, table linkage, edge selection and filtering",
     "tsem11: actual counts, table linkage, edge selection and filtering",
     "Session retains notes across cases; reset clears case state",
-    "All seven reader documents render, local links and folded answers available",
+    "Reader: all eight exact titles, focus, keyboard, history, font persistence, 403 fallback and outline navigation",
     "390px responsive layout without horizontal page overflow"
   ],
   "console_errors": [],

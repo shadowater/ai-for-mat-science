@@ -1,22 +1,55 @@
 """Matplotlib examples: real publisher data + separately labeled synthetic exercises."""
 import argparse
+import json, math
+from pathlib import Path
 import numpy as np
 from common import ROOT, COLORS, load, style, save, plt
 
-def main(out):
+def read_settings(path):
+    """读取网页导出的绘图配置，核对来源并拒绝非法参数。"""
+    config=json.loads(Path(path).read_text(encoding='utf8'))
+    source=load('glassy.json')
+    if config.get('schema_version')!=1 or config.get('fontsize_unit')!='css_px':
+        raise ValueError('Expected schema_version=1 and fontsize_unit=css_px')
+    if config.get('source')!='data/glassy.json' or config.get('source_sha256')!=source['sha256'] or config.get('kind')!='publisher_source_data':
+        raise ValueError('Settings do not match the distributed source data')
+    for key,low,high in [('linewidth',1,5),('fontsize',12,24)]:
+        v=config.get(key)
+        if type(v) not in (int,float) or not math.isfinite(v) or not low<=v<=high:
+            raise ValueError(f'Invalid {key}')
+    if config.get('palette') not in ('color','gray'):raise ValueError('Invalid palette')
+    for key in ['legend','units']:
+        if type(config.get(key)) is not bool:raise ValueError(f'Invalid {key}')
+    return config
+
+def main(out,settings=None):
     style()
+    config=read_settings(settings) if settings else None
+    if config:
+        # 网页使用 CSS 像素，Matplotlib 使用点：1 px = 0.75 pt。
+        size=config['fontsize']*.75
+        plt.rcParams.update({'font.size':size,'axes.labelsize':size,'xtick.labelsize':size,'ytick.labelsize':size,'legend.fontsize':size})
     d=load('glassy.json'); t=load('teaching.json')
     fig, ax=plt.subplots(figsize=(6.4,4.4),layout='constrained')
     inset=ax.inset_axes([.15,.52,.42,.43])
-    for curve,color in zip(d['curves'],COLORS):
+    for i,(curve,color) in enumerate(zip(d['curves'],COLORS)):
+        if config and config['palette']=='gray':color='#333333'
+        line=['-','--',':','-.'][i] if config and config['palette']=='gray' else '-'
+        width=config['linewidth']*.75 if config else 1.5
         x=[p['strain'] for p in curve['points']];y=[p['stress_MPa'] for p in curve['points']]
-        ax.plot(x,y,color=color,label=f"{curve['concentration_M']:g} M")
-        inset.plot(x,y,color=color,lw=1)
+        ax.plot(x,y,color=color,lw=width,ls=line,label=f"{curve['concentration_M']:g} M")
+        inset.plot(x,y,color=color,lw=width if config else 1,ls=line)
     ax.set(xlabel='Strain (mm mm$^{-1}$)',ylabel='Stress (MPa)',xlim=(0,7),ylim=(-1,85))
     inset.set(xlim=(0,.3),ylim=(0,85),xlabel='Strain',ylabel='Stress (MPa)')
     inset.tick_params(labelsize=8);inset.xaxis.label.set_size(8);inset.yaxis.label.set_size(8)
-    ax.legend(title='PAA-PP',loc='upper right');ax.set_title('Nature Fig. 1b | source-data redraw',loc='left',fontsize=11)
+    if config and not config['units']:
+        ax.set(xlabel='Strain',ylabel='Stress');inset.set(xlabel='Strain',ylabel='Stress')
+    if not config or config['legend']:ax.legend(title='PAA-PP',loc='upper right')
+    ax.set_title('Nature Fig. 1b | source-data redraw',loc='left',fontsize=11)
     save(fig,'01_stress_strain',out)
+    if config:
+        (out/'plot-request.applied.json').write_text(json.dumps(config,ensure_ascii=False,indent=2),encoding='utf8')
+    style()  # 配置只应用于 01 主图，其余图型保持教学示例样式。
     p=d['properties'];x=[v['concentration_M'] for v in p]
     fig,axs=plt.subplots(1,2,figsize=(8,3.5),layout='constrained')
     for ax,key,err,label,color in zip(axs,['modulus_MPa','yield_MPa'],['modulus_sd','yield_sd'],["Young's modulus (MPa)",'Yield strength (MPa)'],COLORS):
@@ -67,4 +100,4 @@ def main(out):
     save(fig,'gallery',out)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--out',type=__import__('pathlib').Path,default=ROOT/'outputs');main(p.parse_args().out)
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,default=ROOT/'outputs');p.add_argument('--settings',type=Path,help='网页导出的 plot-request.json，仅用于 01 主图');args=p.parse_args();main(args.out,args.settings)

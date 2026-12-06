@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 import tifffile
-from measure import ROOT, measure, overlay, sha256, write_csv
+from measure import ROOT, measure, overlay, sha256, artifact_sha256, write_csv
 
 OLD = ROOT.parents[1] / 'lesson02/4cellpose'
 DATA = ROOT / 'data'
@@ -96,7 +96,7 @@ def main():
         meta['mask'] = 'prediction.tif'
         (folder / 'prediction_metadata.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     (DATA / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    checksums = {str(p.relative_to(DATA)).replace('\\', '/'): sha256(p) for p in DATA.rglob('*') if p.is_file() and p.name != 'sha256.json'}
+    checksums = {str(p.relative_to(DATA)).replace('\\', '/'): artifact_sha256(p) for p in DATA.rglob('*') if p.is_file() and p.name != 'sha256.json'}
     (DATA / 'sha256.json').write_text(json.dumps(checksums, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(manifest, ensure_ascii=True, indent=2))
 

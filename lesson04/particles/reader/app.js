@@ -1,6 +1,74 @@
-const docs={home:['课程入口','README.md'],lecture:['课堂讲义','讲义.md'],exercise:['学生任务单','练习.md'],prompts:['Agent 提示词','提示词.md'],setup:['环境配置','环境配置.md'],teacher:['教师手册与答案','教师手册.md'],sources:['素材来源','来源说明.md']};
-const nav=document.getElementById('nav'),article=document.getElementById('content');
-for(const [key,[name]]of Object.entries(docs)){const a=document.createElement('a');a.href=`?doc=${key}`;a.textContent=name;a.dataset.key=key;nav.append(a);}
-const key=new URLSearchParams(location.search).get('doc')||'lecture',entry=docs[key]||docs.lecture;
-async function load(){try{const response=await fetch('../'+entry[1]);if(!response.ok)throw Error('讲义读取失败');const md=await response.text(),lute=Lute.New();article.innerHTML=lute.MarkdownStr(entry[1],md);article.querySelectorAll('a[href]').forEach(a=>{const href=a.getAttribute('href');if(!/^(https?:|#|mailto:)/.test(href)){const match=Object.entries(docs).find(([,v])=>v[1]===href);a.href=match?`?doc=${match[0]}`:'../'+href;}});article.querySelectorAll('img[src]').forEach(img=>{if(!/^(https?:|data:)/.test(img.getAttribute('src')))img.src='../'+img.getAttribute('src');});nav.querySelector(`[data-key="${docs[key]?key:'lecture'}"]`)?.classList.add('active');document.getElementById('status').textContent='';document.title=entry[0]+' · 颗粒识别';}catch(e){document.getElementById('status').textContent=e.message+'。请通过本地 HTTP 服务打开。';}}
-let size=18;document.getElementById('smaller').onclick=()=>{size=Math.max(15,size-1);article.style.fontSize=size+'px';};document.getElementById('larger').onclick=()=>{size=Math.min(26,size+1);article.style.fontSize=size+'px';};load();
+/* Local lecture files remain the source of truth; only the view is split into sections. */
+const unitTitle="第四课 A · 颗粒识别与测量", storagePrefix='lesson04-particles';
+const docs=window.READER_CONTENT.config, files=Object.values(docs).map(v=>v[1]);
+const $=id=>document.getElementById(id), chapters=[],sections=[];
+let current=-1,version=0,font=21;
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const root=new URL('../',document.currentScript.src);
+function clean(fragment){fragment.querySelectorAll('script,iframe,object,embed,style,link,base,meta').forEach(n=>n.remove());fragment.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes])if(a.name.startsWith('on')||a.name==='style'||(['href','src'].includes(a.name)&&/^\s*(javascript|data|vbscript):/i.test(a.value)))n.removeAttribute(a.name)});return fragment}
+function parseChapter(file,markdown){const template=document.createElement('template');template.innerHTML=Lute.New().Md2HTML(markdown);const box=template.content;clean(box);box.querySelectorAll('img[src]').forEach(img=>img.setAttribute('src',new URL(img.getAttribute('src'),new URL(file,root)).href));box.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(!h.id)h.id=h.textContent.trim().toLowerCase().replace(/\s+/g,'-')});const title=box.querySelector('h1')?.textContent||file;const chapter={file,title,sections:[]};let section=null;
+ for(const node of [...box.childNodes]){if(!section||node.nodeName==='H2'){section={file,chapter:title,title:node.nodeName==='H2'?node.textContent:'导读',nodes:[],id:file+'::'+chapter.sections.length};chapter.sections.push(section);sections.push(section)}section.nodes.push(node)}chapters.push(chapter)}
+function navigation(){chapters.forEach(c=>{const group=document.createElement('details'),summary=document.createElement('summary');summary.textContent=c.title;group.append(summary);c.group=group;c.sections.forEach(s=>{const b=document.createElement('button');b.textContent=s.title;b.onclick=()=>go(sections.indexOf(s));s.button=b;group.append(b)});$('toc').append(group)})}
+async function go(index,updateHash=true){if(index<0||index>=sections.length)return;current=index;const turn=++version,s=sections[index];if(updateHash){const url=new URL(location.href);url.searchParams.set('doc',Object.keys(docs).find(k=>docs[k][1]===s.file));url.hash=encodeURIComponent(s.id);history.pushState(null,'',url);}document.title=s.chapter+' · '+unitTitle;store.set(storagePrefix+'-section',s.id);$('content').replaceChildren(...s.nodes.map(n=>n.cloneNode(true)));$('chapter').textContent=s.chapter;if($('source').dataset.blob)URL.revokeObjectURL($('source').dataset.blob);
+ if(s.file.startsWith('../')){const url=URL.createObjectURL(new Blob([window.READER_CONTENT.documents[s.file]],{type:'text/markdown;charset=utf-8'}));$('source').href=url;$('source').dataset.blob=url;$('source').download='Readmd.md';$('source').textContent='下载大纲副本 ↓';}
+ else{$('source').href=new URL(s.file,root).href;$('source').removeAttribute('download');delete $('source').dataset.blob;$('source').textContent='原讲义 ↗';} $('position').textContent=`${index+1} / ${sections.length}`;$('prev').disabled=index===0;$('next').disabled=index===sections.length-1;$('status').textContent='';
+ chapters.forEach(c=>{c.group.open=c.file===s.file});sections.forEach(x=>{if(x===s)x.button.setAttribute('aria-current','page');else x.button.removeAttribute('aria-current')});
+ $('content').querySelectorAll('img').forEach(img=>{img.src=new URL(img.getAttribute('src'),new URL(s.file,root)).href;img.onerror=()=>{img.alt='图片未找到：'+img.alt}});
+ $('content').querySelectorAll('a[href]').forEach(a=>{
+  const href=a.getAttribute('href');const url=new URL(s.file.startsWith('../')&&href.startsWith('particles/')?href.slice('particles/'.length):href,s.file.startsWith('../')&&href.startsWith('particles/')?root:new URL(s.file,root));a.href=url.href;
+  const courseBase='https://course.invalid/lesson04/particles/';
+  const target=files.find(f=>new URL(f,courseBase).pathname===new URL(href,new URL(s.file,courseBase)).pathname);
+  if(target){a.onclick=e=>{e.preventDefault();let anchor='';try{anchor=decodeURIComponent(url.hash.slice(1))}catch{};
+   const matches=sections.filter(x=>x.file===target);
+   const found=anchor&&matches.find(x=>x.nodes.some(n=>n.nodeType===1&&(n.id===anchor||[...n.querySelectorAll('[id]')].some(el=>el.id===anchor))));
+   go(sections.indexOf(found||matches[0]));
+  }}else{
+   // 单独复制的教学包没有其他课程：统一服务走本地，普通服务显式指向在线仓库。
+   if(!/^(https?:|mailto:|#)/.test(href)&&root.protocol!=='file:'){
+    const repositoryURL=new URL(href,new URL(s.file,'https://course.invalid/lesson04/particles/'));
+    const coursePath=repositoryURL.pathname.slice(1);
+    if(!coursePath.startsWith('lesson04/particles/')){
+     const sibling=coursePath.match(/^lesson04\/(particles|plotting)\/(.*)$/);
+     if(sibling&&window.COURSE_ROUTES){
+      const tail=sibling[2]==='README.md'?'reader/?doc=home':sibling[2];
+      a.href=new URL(tail,window.COURSE_ROUTES.units[sibling[1]]).href+repositoryURL.hash;
+     }else if(window.COURSE_ROUTES){
+      a.href=new URL(window.COURSE_ROUTES.repository+coursePath,location.origin).href+repositoryURL.hash;
+     }else{
+      a.href='https://github.com/shadowater/ai-for-mat-science/blob/main/'+coursePath+repositoryURL.hash;
+      a.append('（在线仓库）');a.title='跨单元和跨课程资料：使用 scripts/serve.py 可在本地打开';
+     }
+    }
+   }
+   a.target='_blank';a.rel='noopener noreferrer'
+  }
+ });
+ $('content').querySelectorAll('table').forEach(t=>{const wrap=document.createElement('div');wrap.className='table-scroll';t.replaceWith(wrap);wrap.append(t)});
+ $('demos').replaceChildren();for(const [text,path] of [['打开工作台','demos/'],['播放课件','slidev/dist/']]){const a=document.createElement('a');a.textContent=text+' ↗';a.href=new URL(path,root);a.target='_blank';a.rel='noopener';$('demos').append(a)}
+ window.scrollTo(0,0);$('content').focus({preventScroll:true});
+}
+
+function restore(){
+ let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{}
+ const key=new URLSearchParams(location.search).get('doc');
+ if(!id&&!key)id=store.get(storagePrefix+'-section');
+ let i=sections.findIndex(s=>s.id===id);
+ if(i<0)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1]));
+ go(i<0?0:i,false);
+}
+$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);
+$('toggle').onclick=()=>{document.body.classList.toggle('focus');$('toggle').setAttribute('aria-expanded',String(!document.body.classList.contains('focus')))};
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('status').textContent='浏览器未允许全屏，可使用 F11。'}};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'退出全屏':'全屏'});
+function resize(delta){font=Math.min(30,Math.max(16,font+delta));document.documentElement.style.setProperty('--text-size',font+'px');store.set(storagePrefix+'-font',font)}$('smaller').onclick=()=>resize(-1);$('larger').onclick=()=>resize(1);
+window.addEventListener('popstate',restore);document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;if(e.key==='ArrowRight'){e.preventDefault();go(current+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(current-1)}});
+(async()=>{try{
+
+ const loaded=await Promise.all(files.map(file=>file.startsWith('../')?Promise.resolve({text:window.READER_CONTENT.documents[file],fallback:false}):loadLecture(file,root,window.READER_CONTENT)));
+ loaded.forEach((result,i)=>parseChapter(files[i],result.text));
+ if(loaded.some(result=>result.fallback)){
+  $('loadNotice').hidden=false;
+  $('loadNotice').textContent='当前使用本地讲义副本。修改 Markdown 后，请运行 python3 reader/build_content.py 并刷新。';
+ }
+ navigation();if(innerWidth<=600){document.body.classList.add('focus');$('toggle').setAttribute('aria-expanded','false')}font=Number(store.get(storagePrefix+'-font'))||21;resize(0);restore();
+}catch(e){$('status').textContent=e.message}})();

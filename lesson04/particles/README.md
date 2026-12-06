@@ -18,7 +18,7 @@ python -m http.server 8004 --bind 127.0.0.1
 - **[颗粒工作台](http://localhost:8004/demos/)**：5 个案例，原图/标签/轮廓联动、像素矩阵、测量、过滤和 CSV/JSON 导出。
 - **[课堂演示](http://localhost:8004/slidev/dist/)**：离线网页版课件，含讲者备注。
 
-停止服务：在终端按 `Ctrl+C`。端口占用时换成 8005，并同步替换浏览器地址。不要直接双击工作台 HTML。基础网页只需 Python 标准库和浏览器，无须 GPU、Cellpose、API 密钥或外网。
+停止服务：在终端按 `Ctrl+C`。端口占用时可换成 8006（8005 留给绘图单元），并同步替换浏览器地址。不要直接双击工作台 HTML。基础网页只需 Python 标准库和浏览器，无须 GPU、Cellpose、API 密钥或外网。
 
 ## 课堂材料
 
