@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "Toy: selection, scale, validation, filtering, empty selection, CSV and JSON export, notes",
+    "Error fixture: background/missed-target click, review flags, binary and label modes",
+    "sem09: actual counts, table linkage, edge selection and filtering",
+    "sem10: actual counts, table linkage, edge selection and filtering",
+    "tsem11: actual counts, table linkage, edge selection and filtering",
+    "Session retains notes across cases; reset clears case state",
+    "All seven reader documents render, local links and folded answers available",
+    "390px responsive layout without horizontal page overflow"
+  ],
+  "console_errors": [],
+  "failed_requests": []
+}

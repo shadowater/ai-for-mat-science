@@ -1,0 +1,16 @@
+{
+  "name": "lesson04-particles",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --port 3034",
+    "build": "slidev build --base /slidev/dist/ --out dist",
+    "export:pdf": "slidev export --output lesson04-particles.pdf",
+    "export:pptx": "slidev export --format pptx --with-clicks false --output lesson04-particles.pptx"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0",
+    "playwright-chromium": "1.65.1"
+  }
+}

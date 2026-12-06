@@ -1,0 +1,5 @@
+﻿label,area_px2,perimeter_px,equivalent_diameter_px,centroid_x_px,centroid_y_px,touches_edge,kept,excluded_reason,area_um2,perimeter_um,equivalent_diameter_um
+2,12,12.162111551019686,3.9088200952233594,4.5,4.0,False,True,,,,
+7,16,14.058230448956726,4.51351666838205,11.5,9.5,False,True,,,,
+12,9,10.265992653082646,3.385137501286538,16.0,1.0,True,False,edge,,,
+42,4,6.473754857208568,2.256758334191025,2.5,13.5,False,True,,,,

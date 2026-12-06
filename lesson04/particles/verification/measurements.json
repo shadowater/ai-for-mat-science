@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "checks": [
+    "42 asset checksums",
+    "toy: RLE, counts, areas, perimeters, provenance",
+    "errors: RLE, counts, areas, perimeters, provenance",
+    "sem09: RLE, counts, areas, perimeters, provenance",
+    "sem10: RLE, counts, areas, perimeters, provenance",
+    "tsem11: RLE, counts, areas, perimeters, provenance",
+    "Independent geometry, scale, sparse IDs, edges, holes, invalid inputs, exports, empty selection"
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "toy",
+    "title": "01 手算：4 个实例，编号到 42",
+    "file": "toy/case.json",
+    "counts": {
+      "all": 4,
+      "kept": 3
+    }
+  },
+  {
+    "id": "errors",
+    "title": "02 找错：合并、拆分、漏检与误检",
+    "file": "errors/case.json",
+    "counts": {
+      "all": 4,
+      "kept": 4
+    }
+  },
+  {
+    "id": "sem09",
+    "title": "SEM09 · TiO₂ 真实预测",
+    "file": "sem09/case.json",
+    "counts": {
+      "all": 214,
+      "kept": 211
+    }
+  },
+  {
+    "id": "sem10",
+    "title": "SEM10 · TiO₂ 真实预测",
+    "file": "sem10/case.json",
+    "counts": {
+      "all": 69,
+      "kept": 67
+    }
+  },
+  {
+    "id": "tsem11",
+    "title": "TSEM11 · TiO₂ 真实预测",
+    "file": "tsem11/case.json",
+    "counts": {
+      "all": 88,
+      "kept": 86
+    }
+  }
+]

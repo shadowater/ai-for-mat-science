@@ -1,0 +1,5 @@
+.venv/
+outputs/
+node_modules/
+verification/screenshots/
+

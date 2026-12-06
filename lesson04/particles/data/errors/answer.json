@@ -1,0 +1,33 @@
+{
+  "truth_count": 4,
+  "prediction_count": 4,
+  "issues": [
+    {
+      "labels": [
+        1
+      ],
+      "kind": "merged",
+      "region": "左上两个圆"
+    },
+    {
+      "labels": [
+        3,
+        5
+      ],
+      "kind": "split",
+      "region": "右上圆"
+    },
+    {
+      "labels": [],
+      "kind": "missed",
+      "region": "下方圆"
+    },
+    {
+      "labels": [
+        9
+      ],
+      "kind": "false_positive",
+      "region": "右下背景"
+    }
+  ]
+}

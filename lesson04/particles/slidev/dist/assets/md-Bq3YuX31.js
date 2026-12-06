@@ -1,0 +1,4 @@
+import{L as e,T as t,Y as n,_ as r,g as i,gt as a,mt as o}from"./modules/shiki-DIWv2sXn.js";import{t as s}from"./slidev/default-CScbWdN-.js";import{et as c,tt as l}from"./index-Cgto3mDk.js";var u={__name:`slides.md__slidev_4`,setup(u){let{$slidev:d,$nav:f,$clicksContext:p,$clicks:m,$page:h,$renderContext:g,$frontmatter:_}=l();return p.setup(),(l,u)=>(e(),r(s,a(t(o(c)(o(_),3))),{default:n(()=>[...u[0]||=[i(`h1`,null,`这里有几个颗粒？`,-1),i(`pre`,{class:`matrix`},`0  0  0  0  0  0
+0  2  2  0  7  7
+0  2  2  0  7  7
+0  0  0  0  0  0`,-1),i(`p`,null,`编号 2 的面积是多少？把 7 改成 42 呢？`,-1)]]),_:1},16))}};export{u as default};
