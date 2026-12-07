@@ -4,16 +4,16 @@
     "README.md"
   ],
   "lecture": [
-    "课堂讲义",
-    "讲义.md"
+    "4.1 颗粒识别与实例分割",
+    "4.1_particle_recognition.md"
   ],
-  "exercise": [
-    "学生任务单",
-    "练习.md"
+  "4.2": [
+    "4.2 颗粒测量、标定与筛选",
+    "4.2_particle_measurement.md"
   ],
-  "prompts": [
-    "Agent 提示词",
-    "提示词.md"
+  "4.3": [
+    "4.3 结果核对与批量处理",
+    "4.3_particle_verification.md"
   ],
   "setup": [
     "环境配置",
@@ -27,8 +27,8 @@
     "素材来源",
     "来源说明.md"
   ],
-  "outline": [
-    "第四课大纲",
-    "../Readmd.md"
+  "course": [
+    "第四课首页",
+    "../README.md"
   ]
 }

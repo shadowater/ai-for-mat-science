@@ -4,10 +4,9 @@
 
 ## 直接打开
 
-- [课堂讲义](讲义.md) · [学生任务单](练习.md) · [教师手册与答案](教师手册.md)
-- [论文图例与 NMR 参考](参考图册.md) · [Agent 提示词](提示词.md) · [环境配置](环境配置.md)
+- [课堂讲义](4.4_scientific_plotting.md) · [练习与核对](4.6_nmr_annotation.md#练习与结果核对) · [教师手册与答案](教师手册.md)
+- [论文图例与 NMR 参考](参考图册.md) · [环境配置](环境配置.md)
 - [来源与使用说明](来源说明.md) · [核验记录](verification/README.md)
-- [28 页课件 PDF](slidev/lesson04-plotting.pdf) · [PPTX](slidev/lesson04-plotting.pptx) · [Slidev 源文件](slidev/slides.md) · [离线课件](slidev/dist/index.html)
 - [图型与组件工作台](demos/index.html) · [讲义阅读器](reader/index.html)
 
 在本目录启动：
@@ -16,7 +15,7 @@
 python -m http.server 8005 --bind 127.0.0.1
 ```
 
-然后打开 <http://localhost:8005/reader/>、<http://localhost:8005/demos/> 或 <http://localhost:8005/slidev/dist/>。网页已附图像，可离线使用；不能直接双击 HTML 代替 HTTP 服务。
+然后打开 <http://localhost:8005/reader/>和 <http://localhost:8005/demos/>。网页已附图像，可离线使用；不能直接双击 HTML 代替 HTTP 服务。
 
 ## 本课交付
 
@@ -62,3 +61,9 @@ python scripts/plot_gallery.py --settings plot-request.json --out outputs/custom
 ```
 
 配置只应用于 `01_stress_strain`，记录写入 `plot-request.applied.json`；其他图型保持示例设置。网页的 CSS 像素按 0.75 转为绘图点单位，脚本最终输出包含局部插图，不是网页截图。正式科研图应保留单位。NMR 工作台支持点击结构圈、峰组标签或表行进行三方高亮，归属仍来自已有教学映射。
+
+## 章节讲义
+
+- [4.4 科研图的要素与 Matplotlib 入门](4.4_scientific_plotting.md)
+- [4.5 图型选择、配色与绘图工具](4.5_plot_types.md)
+- [4.6 分子结构与 NMR 谱图标注](4.6_nmr_annotation.md)

@@ -1,8 +1,8 @@
-const {chromium}=require('../slidev/node_modules/playwright-chromium');
+const {chromium}=require(process.env.LESSON04_PLAYWRIGHT||'../../scripts/node_modules/playwright');
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[],failed=[];
+ const browser=await chromium.launch({headless:true,...(process.env.LESSON04_BROWSER?{executablePath:process.env.LESSON04_BROWSER}:{})});const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[],failed=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400 && r.status()!==403)failed.push(r.url());});
  await page.goto('http://localhost:8005/demos/');await page.waitForFunction(()=>document.querySelectorAll('#mapping tr').length===3);
  await page.locator('#width').fill('4');await page.locator('#width').dispatchEvent('input');assert.equal(await page.locator('#widthValue').textContent(),'4');

@@ -29,7 +29,11 @@ module.exports=async function verifyReader(page,root,base){
  await page.goto(base+'/reader/?doc=lecture');await page.waitForSelector('#content h1');assert(await page.locator('#loadNotice').isVisible());await page.unroute('**/*.md');
  if(docs.references){await page.goto(base+'/reader/?doc=references');await page.waitForSelector('#content h1');assert((await page.locator('#content h1').innerText()).includes('图'));
  assert((await page.locator('header').innerText()).includes('第四课 B'));
- }else{await page.goto(base+'/reader/?doc=home');await page.waitForSelector('#content h1');await page.getByRole('link',{name:'返回第四课大纲',exact:true}).click();assert.equal(await page.locator('#content h1').innerText(),fs.readFileSync(path.resolve(root,'../Readmd.md'),'utf8').match(/^# (.+)$/m)[1]);}
+ }else{await page.goto(base+'/reader/?doc=home');await page.waitForSelector('#content h1');await page.getByRole('link',{name:'返回第四课首页',exact:true}).click();assert.equal(await page.locator('#content h1').innerText(),fs.readFileSync(path.resolve(root,'../README.md'),'utf8').match(/^# (.+)$/m)[1]);}
+ await page.goto(base+'/reader/?doc=lecture#'+encodeURIComponent('练习与结果核对'));
+ await page.waitForSelector('#content h2');assert.equal(await page.locator('#content h2').innerText(),'练习与结果核对');
+ assert.equal(await page.getByRole('link',{name:/播放课件/}).count(),0);
+ assert(!('prompts' in docs)&&!('exercise' in docs));
  await page.goto(pathToFileURL(path.join(root,'reader/index.html')).href+'?doc=lecture');
  await page.waitForSelector('#content h1');assert(await page.locator('#loadNotice').isVisible());
  await page.locator('#next').click();assert.equal(await page.locator('#content h2').count(),1);

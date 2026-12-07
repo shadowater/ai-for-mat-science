@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>颗粒 mask 与测量工作台</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><span class="eyebrow">LESSON 04 · 单元 A</span><h1>从像素到颗粒测量</h1><p>选择样例，点击颗粒，核对轮廓与测量记录。</p></div><nav><a href="../reader/">阅读讲义</a><a href="../slidev/dist/">课堂演示</a></nav></header>
+<body><header><div><span class="eyebrow">LESSON 04 · 单元 A</span><h1>从像素到颗粒测量</h1><p>选择样例，点击颗粒，核对轮廓与测量记录。</p></div><nav><a href="../reader/">阅读讲义</a></nav></header>
 <main>
 <section class="toolbar" aria-label="样例与显示设置">
 <label>样例<select id="case"></select></label>
-<label>显示<select id="mode"><option value="overlay">原图 + 轮廓</option><option value="original">仅原图</option><option value="labels">彩色标签</option><option value="mask">选中颗粒的二值掩膜</option></select></label>
+<label>显示<select id="mode"><option value="overlay">原图 + 轮廓</option><option value="original" selected>仅原图</option><option value="labels">彩色标签</option><option value="mask">选中颗粒的二值掩膜</option></select></label>
 <label>叠加透明度<input id="opacity" type="range" min="0" max="1" value="0.8" step="0.1"></label>
 <button id="reset">重置当前案例</button>
 </section>
@@ -12,7 +12,14 @@
 <div class="workspace"><section class="image-pane"><div class="section-head"><h2>原图与实例</h2><span>绿色：保留　橙色：排除　白色：选中</span></div><canvas id="image" aria-label="点击图像选择颗粒；也可使用右侧实例选择框"></canvas><p id="position" class="muted"></p><div class="legend"><span id="counts"></span><span id="roi"></span></div>
 <details><summary>这张图的标尺在哪里？</summary><p>工作区显示分析区域。真实显微图的底部仪器信息已从分析区裁去，原文件保留完整标尺。请先核对原图，再填写标定值。</p><a id="original-link" download>下载完整原图</a><p id="scale-note"></p></details>
 <h2>保留实例的等效圆直径分布</h2><canvas id="hist" width="700" height="170" aria-label="保留实例直径直方图"></canvas><p class="muted">按实例计数的二维等效圆直径；筛选条件会改变分布。</p></section>
-<aside><section><h2>测量与筛选</h2><label class="check"><input id="edge" type="checkbox" checked> 排除接触分析区域边缘的实例</label><label>最小面积（px²）<input id="min-area" type="number" min="0" step="1" value="0"></label><label>标定（μm/px，留空使用像素）<input id="scale" type="number" min="0" step="any" placeholder="例如：0.5"></label><label>标定依据<input id="scale-source" placeholder="原图标尺长度和像素数，或教学设定"></label><p class="muted">筛选只更新统计，不修改原始标签。周长使用四方向 Crofton 估计，包含孔洞边界。</p></section>
+<aside><section class="pixel-inspector">
+<h2>放大真实像素</h2>
+<p class="muted">点击原图选择位置。窗口中每一格对应原图的一个像素，放大不会生成新的细节。</p>
+<div class="pixel-controls"><label>每个像素显示宽度 <output id="pixel-size-value">20 px</output><input id="pixel-size" type="range" min="10" max="30" value="20" step="2"></label><label>查看<select id="pixel-layer"><option value="intensity">原图亮度</option><option value="labels">实例编号</option></select></label><label class="check"><input id="pixel-grid" type="checkbox" checked> 网格</label></div>
+<canvas id="pixel-zoom" width="420" height="420" tabindex="0" aria-label="真实像素放大窗口，点击选取像素，方向键移动观察位置"></canvas>
+<p id="pixel-readout" aria-live="polite"></p><p class="muted">亮度说明像素有多亮；实例编号说明像素属于谁。红框是当前像素，图外留空。可用方向键移动。</p>
+</section>
+<section><h2>测量与筛选</h2><label class="check"><input id="edge" type="checkbox" checked> 排除接触分析区域边缘的实例</label><label>最小面积（px²）<input id="min-area" type="number" min="0" step="1" value="0"></label><label>标定（μm/px，留空使用像素）<input id="scale" type="number" min="0" step="any" placeholder="例如：0.5"></label><label>标定依据<input id="scale-source" placeholder="原图标尺长度和像素数，或教学设定"></label><p class="muted">筛选只更新统计，不修改原始标签。周长使用四方向 Crofton 估计，包含孔洞边界。</p></section>
 <section><h2>当前实例</h2><label>编号<select id="selected"></select></label><div id="metrics"></div><h3>点击位置周围的 9 × 9 像素</h3><div id="matrix"></div><p class="muted">数字是实例编号。高亮格属于当前实例；框线标出点击像素。图外位置显示 ·。</p><label>核对标记<select id="flag"><option value="unchecked">尚未核对</option><option value="ok">已核对</option><option value="merged">疑似合并</option><option value="split">疑似拆分</option><option value="false_positive">疑似误检</option><option value="uncertain">需要复核</option></select></label><label>本实例依据<textarea id="note" rows="2" placeholder="例如：一个编号覆盖两个可辨认的颗粒"></textarea></label><label>整图备注（记录漏检等无编号问题）<textarea id="case-note" rows="2" placeholder="例如：x=80, y=112 附近有目标但标签为 0"></textarea></label></section></aside></div>
 <section><div class="section-head"><h2>测量表</h2><div><button id="export-csv">导出全部记录 CSV</button> <button id="export-json">导出核对记录 JSON</button></div></div><p class="muted">点击任意一行选择实例。CSV 保留排除行及原因；JSON 包含筛选条件、标定依据与核对备注。刷新前请导出，当前修改仅保留在本次页面会话中。</p><div class="table-wrap"><table><thead><tr><th>编号</th><th>面积 / px²</th><th>周长 / px</th><th>等效圆直径 / px</th><th>接触边缘</th><th>保留</th><th>核对</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <details class="exercise"><summary>随堂练习：先自己做，再展开答案</summary><ol><li>手算样例有几个实例？编号 2 的面积是多少？</li><li>排除边缘，再设置最小面积为 5 px²，剩下哪些编号？</li><li>设手算样例的标定值为 0.5 μm/px，编号 2 的面积是多少？</li><li>找错样例的实例数与参考数相同，为什么仍不能认为正确？</li></ol><details><summary>参考答案</summary><p>4 个；编号 2 面积为 12 px²。过滤后剩编号 2、7。面积为 3 μm²。找错图含合并、拆分、漏检与误检，计数相同不代表实例边界正确。</p></details></details>

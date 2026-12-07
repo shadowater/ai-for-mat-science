@@ -1,16 +1,42 @@
-/* Run after npm ci in slidev, with the lesson server at localhost:8004. */
-const {chromium}=require('../slidev/node_modules/playwright-chromium');
+/* Install maintenance dependencies in lesson04/scripts; start the lesson HTTP service. */
+const {chromium}=require(process.env.LESSON04_PLAYWRIGHT||'../../scripts/node_modules/playwright');
 const fs=require('fs'),path=require('path'),assert=require('assert');
 const root=path.resolve(__dirname,'..');
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,...(process.env.LESSON04_BROWSER?{executablePath:process.env.LESSON04_BROWSER}:{})});
  const page=await browser.newPage({viewport:{width:1440,height:1080},acceptDownloads:true});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const failed=[];page.on('response',r=>{if(r.status()>=400 && r.status()!==403)failed.push(r.url());});
  const shots=path.join(root,'verification/screenshots');fs.mkdirSync(shots,{recursive:true});
  const checks=[];
  await page.goto('http://localhost:8004/demos/');
+ await page.waitForFunction(()=>document.querySelector('#counts').textContent.includes('全部 214'));
+ assert.equal(await page.locator('#case').inputValue(),'sem09');
+ assert.equal(await page.locator('#mode').inputValue(),'original');
+ const imageBox=await page.locator('#image').boundingBox();
+ await page.mouse.click(imageBox.x+imageBox.width*500.5/1024,imageBox.y+imageBox.height*350.5/712);
+ const point=(await page.locator('#pixel-readout').innerText()).match(/x=(\d+), y=(\d+)/).slice(1).map(Number);
+ assert(Math.abs(point[0]-500)<=1&&Math.abs(point[1]-350)<=1);
+ // Compare the magnified pixel with independently decoded input pixels, not an overlay.
+ const magnified=await page.evaluate(async([x,y])=>{
+  const source=new Image();source.src='../data/sem09/image.png';await source.decode();
+  const cv=document.createElement('canvas');cv.width=source.width;cv.height=source.height;
+  const ctx=cv.getContext('2d');ctx.drawImage(source,0,0);
+  return {source:Array.from(ctx.getImageData(x,y,1,1).data),zoom:Array.from(document.querySelector('#pixel-zoom').getContext('2d').getImageData(204,204,1,1).data)};
+ },point);
+ assert.deepEqual(magnified.zoom,magnified.source);
+ await page.locator('#pixel-zoom').focus();await page.keyboard.press('ArrowRight');
+ assert((await page.locator('#pixel-readout').innerText()).includes(`x=${point[0]+1}, y=${point[1]}`));
+ await page.locator('#pixel-layer').selectOption('labels');
+ await page.locator('#pixel-grid').uncheck();
+ await page.locator('#pixel-size').fill('30');
+ assert((await page.locator('#pixel-readout').innerText()).includes('13 × 13'));
+ assert((await page.locator('#counts').innerText()).includes('全部 214'));
+ await page.screenshot({path:path.join(shots,'00-real-pixels.png'),fullPage:true});
+ checks.push('Real bitmap: default SEM09, unsmoothed source pixel equality, keyboard movement, label view, grid and zoom controls');
+ await page.locator('#case').selectOption('toy');
  await page.waitForFunction(()=>document.querySelector('#counts').textContent.includes('全部 4'));
+
  assert((await page.locator('#metrics').innerText()).includes('12'));
  await page.locator('#min-area').fill('5');await page.locator('#scale').fill('0.5');
  await page.locator('#scale-source').fill('合成矩阵教学设定');
@@ -29,7 +55,7 @@ const root=path.resolve(__dirname,'..');
  await page.screenshot({path:path.join(shots,'01-toy.png'),fullPage:true});
  checks.push('Toy: selection, scale, validation, filtering, empty selection, CSV and JSON export, notes');
  await page.locator('#case').selectOption('errors');await page.waitForFunction(()=>document.querySelector('#provenance').textContent.includes('人为设置'));
- const box=await page.locator('#image').boundingBox();await page.mouse.click(box.x+box.width*80/220,box.y+box.height*112/160);
+ const box=await page.locator('#image').boundingBox();await page.locator('#image').click({position:{x:box.width*80/220,y:box.height*112/160}});
  assert((await page.locator('#metrics').innerText()).includes('背景'));
  await page.locator('#case-note').fill('下方圆漏检');
  await page.locator('#selected').selectOption('1');await page.locator('#flag').selectOption('merged');

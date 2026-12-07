@@ -33,7 +33,7 @@ function update(){
   if(!data)return;
   let rr;try{rr=rows();valid=true;$('status').textContent='';}catch(e){valid=false;$('status').textContent=e.message;return;}
   $('counts').textContent=`全部 ${rr.length} · 保留 ${rr.filter(p=>p.kept).length} · 排除 ${rr.filter(p=>!p.kept).length}`;
-  draw(rr);drawHist(rr);detail(rr);table(rr);
+  draw(rr);drawHist(rr);detail(rr);drawPixels();table(rr);
 }
 function draw(rr){
   const canvas=$('image');canvas.width=data.width;canvas.height=data.height;const ctx=canvas.getContext('2d');
@@ -48,6 +48,31 @@ function draw(rr){
   }
   ctx.putImageData(new ImageData(pixels,data.width,data.height),0,0);
   const p=rr.find(p=>p.label===selected);if(p&&mode!=='original'&&data.width>50){ctx.strokeStyle='#ffffff';ctx.lineWidth=1;ctx.strokeRect(p.bbox[0]-.5,p.bbox[1]-.5,p.bbox[2]-p.bbox[0]+1,p.bbox[3]-p.bbox[1]+1);}
+}
+// 直接读取原图像素，不做平滑插值；标签与亮度使用同一坐标。
+let pixelWindow;
+function drawPixels(){
+  if(!data||!base)return;
+  const canvas=$('pixel-zoom'),ctx=canvas.getContext('2d'),cell=Number($('pixel-size').value);
+  const fits=Math.floor(canvas.width/cell), count=fits%2?fits:fits-1, radius=Math.floor(count/2);
+  const side=count*cell, offset=(canvas.width-side)/2;
+  pixelWindow={cell,count,offset,x0:px-radius,y0:py-radius};
+  ctx.imageSmoothingEnabled=false;ctx.fillStyle='#edf2ef';ctx.fillRect(0,0,canvas.width,canvas.height);
+  const labels=$('pixel-layer').value==='labels';
+  for(let row=0;row<count;row++)for(let col=0;col<count;col++){
+    const x=px-radius+col,y=py-radius+row;
+    if(x<0||y<0||x>=data.width||y>=data.height)continue;
+    const index=y*data.width+x,id=mask[index];
+    const rgb=labels?(id?[50+(id*71)%180,50+(id*113)%180,50+(id*173)%180]:[20,32,34]):Array.from(base.data.slice(index*4,index*4+3));
+    ctx.fillStyle=`rgb(${rgb.join(',')})`;ctx.fillRect(offset+col*cell,offset+row*cell,cell,cell);
+    if(labels&&cell>=20){ctx.fillStyle=(rgb[0]+rgb[1]+rgb[2])/3>145?'#102a2d':'white';ctx.font='10px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(id),offset+(col+.5)*cell,offset+(row+.5)*cell,cell-2);}
+  }
+  if($('pixel-grid').checked){ctx.strokeStyle='rgba(120,150,150,.65)';ctx.lineWidth=1;ctx.beginPath();for(let n=0;n<=count;n++){const p=offset+n*cell+.5;ctx.moveTo(p,offset);ctx.lineTo(p,offset+side);ctx.moveTo(offset,p);ctx.lineTo(offset+side,p);}ctx.stroke();}
+  ctx.strokeStyle='#ff4d63';ctx.lineWidth=2;ctx.strokeRect(offset+radius*cell+1,offset+radius*cell+1,cell-2,cell-2);
+  const index=py*data.width+px,rgb=Array.from(base.data.slice(index*4,index*4+3));
+  const intensity=rgb.every(v=>v===rgb[0])?`灰度 ${rgb[0]}（0 黑，255 白）`:`RGB ${rgb.join(', ')}`;
+  $('pixel-size-value').value=`${cell} px`;
+  $('pixel-readout').textContent=`${count} × ${count} 个源像素 · x=${px}, y=${py} · ${intensity} · 实例编号 ${mask[index]}`;
 }
 function detail(rr){
   const p=rr.find(p=>p.label===selected), s=settings();$('selected').value=p?String(selected):'';
@@ -64,9 +89,22 @@ function checkExport(){update();if(!valid)return false;if(settings().scale_um_pe
 function csvCell(value){let str=String(value??'');if(/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"';}
 $('export-csv').onclick=()=>{if(!checkExport())return;const s=settings(),fields=['case','label','area_px2','perimeter_px','equivalent_diameter_px','touches_edge','kept','excluded_reason','scale_um_per_px','scale_source','area_um2','perimeter_um','equivalent_diameter_um','flag','note'];const records=rows().map(p=>({case:data.id,...p,...s}));download(`${data.id}_particles.csv`,'\uFEFF'+[fields,...records.map(r=>fields.map(f=>r[f]))].map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');};
 $('export-json').onclick=()=>{if(!checkExport())return;download(`${data.id}_review.json`,JSON.stringify({case:data.id,provenance:data.provenance,mask_sha256:data.mask_sha256,roi:data.roi,perimeter_method:data.perimeter_method,settings:settings(),case_note:caseNote,particles:rows()},null,2),'application/json');};
+['pixel-size','pixel-layer','pixel-grid'].forEach(id=>$(id).addEventListener('input',drawPixels));
+$('pixel-zoom').onclick=e=>{
+  if(!pixelWindow)return;
+  const box=e.currentTarget.getBoundingClientRect(),{cell,count,offset,x0,y0}=pixelWindow;
+  const col=Math.floor(((e.clientX-box.left)/box.width*420-offset)/cell),row=Math.floor(((e.clientY-box.top)/box.height*420-offset)/cell);
+  const x=x0+col,y=y0+row;
+  if(col>=0&&col<count&&row>=0&&row<count&&x>=0&&x<data.width&&y>=0&&y<data.height)choose(mask[y*data.width+x],x,y);
+};
+$('pixel-zoom').onkeydown=e=>{
+  const step={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(!step||!data)return;e.preventDefault();
+  const x=Math.max(0,Math.min(data.width-1,px+step[0])),y=Math.max(0,Math.min(data.height-1,py+step[1]));choose(mask[y*data.width+x],x,y);
+};
 $('case').onchange=load;$('selected').onchange=()=>choose(Number($('selected').value));$('rows').onclick=e=>{const tr=e.target.closest('tr');if(tr)choose(Number(tr.dataset.id));};
 $('image').onclick=e=>{const box=e.currentTarget.getBoundingClientRect(),x=Math.min(data.width-1,Math.floor((e.clientX-box.left)/box.width*data.width)),y=Math.min(data.height-1,Math.floor((e.clientY-box.top)/box.height*data.height));choose(mask[y*data.width+x],x,y);};
 ['edge','min-area','scale','mode','opacity'].forEach(id=>$(id).addEventListener('input',update));
 $('flag').onchange=()=>{notes[selected]={flag:$('flag').value,note:$('note').value};table(rows());};$('note').oninput=()=>{notes[selected]={flag:$('flag').value,note:$('note').value};};$('case-note').oninput=()=>{caseNote=$('case-note').value;};
 $('reset').onclick=()=>{notes={};caseNote='';$('case-note').value='';$('scale').value='';$('scale-source').value='';$('min-area').value='0';$('edge').checked=true;$('mode').value='overlay';$('opacity').value='.8';update();};
-fetch('../data/manifest.json').then(r=>{if(!r.ok)throw Error('无法读取案例目录');return r.json();}).then(list=>{$('case').replaceChildren(...list.map(c=>new Option(c.title,c.id)));return load();}).catch(e=>{$('status').textContent=`${e.message}。请通过本地 HTTP 服务打开页面，勿直接双击 HTML。`;});
+fetch('../data/manifest.json').then(r=>{if(!r.ok)throw Error('无法读取案例目录');return r.json();}).then(list=>{$('case').replaceChildren(...list.map(c=>new Option(c.title,c.id)));$('case').value='sem09';return load();}).catch(e=>{$('status').textContent=`${e.message}。请通过本地 HTTP 服务打开页面，勿直接双击 HTML。`;});

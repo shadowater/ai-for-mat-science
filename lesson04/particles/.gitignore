@@ -3,3 +3,6 @@ outputs/
 node_modules/
 verification/screenshots/
 
+
+# 本机 Cellpose 环境、模型权重与缓存
+.cellpose/

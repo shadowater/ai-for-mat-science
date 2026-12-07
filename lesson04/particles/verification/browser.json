@@ -1,6 +1,7 @@
 {
   "status": "passed",
   "checks": [
+    "Real bitmap: default SEM09, unsmoothed source pixel equality, keyboard movement, label view, grid and zoom controls",
     "Toy: selection, scale, validation, filtering, empty selection, CSV and JSON export, notes",
     "Error fixture: background/missed-target click, review flags, binary and label modes",
     "sem09: actual counts, table linkage, edge selection and filtering",

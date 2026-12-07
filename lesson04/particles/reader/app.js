@@ -10,7 +10,7 @@ function parseChapter(file,markdown){const template=document.createElement('temp
  for(const node of [...box.childNodes]){if(!section||node.nodeName==='H2'){section={file,chapter:title,title:node.nodeName==='H2'?node.textContent:'导读',nodes:[],id:file+'::'+chapter.sections.length};chapter.sections.push(section);sections.push(section)}section.nodes.push(node)}chapters.push(chapter)}
 function navigation(){chapters.forEach(c=>{const group=document.createElement('details'),summary=document.createElement('summary');summary.textContent=c.title;group.append(summary);c.group=group;c.sections.forEach(s=>{const b=document.createElement('button');b.textContent=s.title;b.onclick=()=>go(sections.indexOf(s));s.button=b;group.append(b)});$('toc').append(group)})}
 async function go(index,updateHash=true){if(index<0||index>=sections.length)return;current=index;const turn=++version,s=sections[index];if(updateHash){const url=new URL(location.href);url.searchParams.set('doc',Object.keys(docs).find(k=>docs[k][1]===s.file));url.hash=encodeURIComponent(s.id);history.pushState(null,'',url);}document.title=s.chapter+' · '+unitTitle;store.set(storagePrefix+'-section',s.id);$('content').replaceChildren(...s.nodes.map(n=>n.cloneNode(true)));$('chapter').textContent=s.chapter;if($('source').dataset.blob)URL.revokeObjectURL($('source').dataset.blob);
- if(s.file.startsWith('../')){const url=URL.createObjectURL(new Blob([window.READER_CONTENT.documents[s.file]],{type:'text/markdown;charset=utf-8'}));$('source').href=url;$('source').dataset.blob=url;$('source').download='Readmd.md';$('source').textContent='下载大纲副本 ↓';}
+ if(s.file.startsWith('../')){const url=URL.createObjectURL(new Blob([window.READER_CONTENT.documents[s.file]],{type:'text/markdown;charset=utf-8'}));$('source').href=url;$('source').dataset.blob=url;$('source').download='README.md';$('source').textContent='下载课程首页副本 ↓';}
  else{$('source').href=new URL(s.file,root).href;$('source').removeAttribute('download');delete $('source').dataset.blob;$('source').textContent='原讲义 ↗';} $('position').textContent=`${index+1} / ${sections.length}`;$('prev').disabled=index===0;$('next').disabled=index===sections.length-1;$('status').textContent='';
  chapters.forEach(c=>{c.group.open=c.file===s.file});sections.forEach(x=>{if(x===s)x.button.setAttribute('aria-current','page');else x.button.removeAttribute('aria-current')});
  $('content').querySelectorAll('img').forEach(img=>{img.src=new URL(img.getAttribute('src'),new URL(s.file,root)).href;img.onerror=()=>{img.alt='图片未找到：'+img.alt}});
@@ -44,7 +44,7 @@ async function go(index,updateHash=true){if(index<0||index>=sections.length)retu
   }
  });
  $('content').querySelectorAll('table').forEach(t=>{const wrap=document.createElement('div');wrap.className='table-scroll';t.replaceWith(wrap);wrap.append(t)});
- $('demos').replaceChildren();for(const [text,path] of [['打开工作台','demos/'],['播放课件','slidev/dist/']]){const a=document.createElement('a');a.textContent=text+' ↗';a.href=new URL(path,root);a.target='_blank';a.rel='noopener';$('demos').append(a)}
+ $('demos').replaceChildren();for(const [text,path] of [['打开工作台','demos/']]){const a=document.createElement('a');a.textContent=text+' ↗';a.href=new URL(path,root);a.target='_blank';a.rel='noopener';$('demos').append(a)}
  window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 
@@ -53,6 +53,8 @@ function restore(){
  const key=new URLSearchParams(location.search).get('doc');
  if(!id&&!key)id=store.get(storagePrefix+'-section');
  let i=sections.findIndex(s=>s.id===id);
+ if(i<0&&id)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1])&&s.nodes.some(n=>n.nodeType===1&&(n.id===id||[...n.querySelectorAll('[id]')].some(el=>el.id===id))));
+ if(i<0&&key==='exercise')i=sections.findIndex(s=>s.file==='4.3_particle_verification.md'&&s.title==='练习与结果核对');
  if(i<0)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1]));
  go(i<0?0:i,false);
 }

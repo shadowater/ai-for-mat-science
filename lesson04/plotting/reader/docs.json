@@ -4,16 +4,16 @@
     "README.md"
   ],
   "lecture": [
-    "课堂讲义",
-    "讲义.md"
+    "4.4 科研图的要素与 Matplotlib 入门",
+    "4.4_scientific_plotting.md"
   ],
-  "exercise": [
-    "学生任务单",
-    "练习.md"
+  "4.5": [
+    "4.5 图型选择、配色与绘图工具",
+    "4.5_plot_types.md"
   ],
-  "prompts": [
-    "Agent 提示词",
-    "提示词.md"
+  "4.6": [
+    "4.6 分子结构与 NMR 谱图标注",
+    "4.6_nmr_annotation.md"
   ],
   "setup": [
     "环境配置",
@@ -31,8 +31,8 @@
     "参考图册",
     "参考图册.md"
   ],
-  "outline": [
-    "第四课大纲",
-    "../Readmd.md"
+  "course": [
+    "第四课首页",
+    "../README.md"
   ]
 }

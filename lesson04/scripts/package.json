@@ -1,0 +1,8 @@
+{
+  "name": "lesson04-browser-checks",
+  "private": true,
+  "description": "Maintenance-only browser verification; teaching pages need no Node.js",
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
