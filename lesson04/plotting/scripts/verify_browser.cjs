@@ -139,16 +139,45 @@ const root = path.resolve(__dirname, '..');
   assert.equal(reqSettings.panel_label.color, '#d55e00');
   assert.equal(reqSettings.source, 'data/glassy.json');
 
-  await page.locator('.debug-btn[data-preset="bad-ylim"]').click();
-  assert((await page.locator('#debug-note').innerText()).includes('错误轴范围'));
   await page.locator('#reset').click();
   const expectedDefaultLw = hasRepDefaults
     ? String(JSON.parse(fs.readFileSync(path.join(root, 'data/reproduction-defaults.json'), 'utf8')).curves[0].linewidth)
     : '1.6';
   assert.equal(await page.locator('#width').inputValue(), expectedDefaultLw);
   assert(await page.locator('[data-config-path="labels.x.show_unit"]').isChecked());
+
+  // Regression: clearing/invalidating step must NOT freeze drawChart() or commit invalid step
+  await page.locator('.config-group summary').nth(2).click();
+  const xStepInput = page.locator('[data-config-path="ticks.x.step"]');
+  for (const badVal of ['', '0', '-1', '0.0001']) {
+    await xStepInput.fill(badVal);
+    await xStepInput.dispatchEvent('input');
+    assert(await xStepInput.evaluate(el => el.classList.contains('input-invalid')), `Expected invalid class for step="${badVal}"`);
+  }
+  await xStepInput.press('Enter');
+  assert(!(await xStepInput.evaluate(el => el.classList.contains('input-invalid'))), 'Enter should restore last valid step');
+  assert(Number(await xStepInput.inputValue()) >= 0.1);
+  await xStepInput.fill('2');
+  await xStepInput.dispatchEvent('input');
+  assert(!(await xStepInput.evaluate(el => el.classList.contains('input-invalid'))));
+
+  const xticksInput = page.locator('[data-config-path="inset.xticks"]');
+  const prevXticks = await xticksInput.inputValue();
+  await xticksInput.fill('');
+  await xticksInput.dispatchEvent('input');
+  assert(await xticksInput.evaluate(el => el.classList.contains('input-invalid')), 'Empty numlist must be marked invalid');
+  dlPromise = page.waitForEvent('download');
+  await page.locator('#download').click();
+  dl = await dlPromise;
+  const stepChecked = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
+  assert.equal(stepChecked.ticks.x.step, 2);
+  assert.ok(Array.isArray(stepChecked.inset.xticks) && stepChecked.inset.xticks.length >= 1, 'Empty numlist must preserve previous valid array');
+  await xticksInput.press('Enter');
+  assert.equal(await xticksInput.inputValue(), prevXticks);
+  await page.locator('#reset').click();
+
   await page.screenshot({ path: path.join(shots, '01-lesson46.png'), fullPage: true });
-  checks.push('4.6: glassy.json preview, full independent schema v2 form controls, debug presets, Matplotlib vs Nature, export');
+  checks.push('4.6: glassy.json preview, full independent schema v2 form controls, Matplotlib vs Nature, export');
 
   // 4.7: molecular structure (zero circles, black bonds), experimental + 3 simulated spectra & group mappings
   await page.goto('http://localhost:8005/demos/?lesson=4.7');

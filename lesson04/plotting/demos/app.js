@@ -459,7 +459,6 @@ function defaultConfigObj() {
 
 let reproductionDefaults = null;
 let configState = defaultConfigObj();
-let debugPreset = 'normal';
 
 function getByPath(obj, path) {
   return path.split('.').reduce((acc, k) => acc[isNaN(k) ? k : Number(k)], obj);
@@ -502,8 +501,8 @@ const SCHEMA_GROUPS = [
   {
     title: 'X / Y 刻度独立控制 / Ticks',
     fields: [
-      { path: 'ticks.x.step', label: 'X 刻度间距 / x.step', type: 'number', min: 0.1, max: 10, step: 0.5 },
-      { path: 'ticks.y.step', label: 'Y 刻度间距 / y.step', type: 'number', min: 1, max: 50, step: 5 },
+      { path: 'ticks.x.step', label: 'X 刻度间距 / x.step', type: 'number', min: 0.1, max: 100, step: 0.5 },
+      { path: 'ticks.y.step', label: 'Y 刻度间距 / y.step', type: 'number', min: 0.1, max: 100, step: 5 },
       { path: 'ticks.x.direction', label: 'X 刻度方向 / x.direction', type: 'select', options: [['in', '向内 in'], ['out', '向外 out'], ['inout', '双向 inout']] },
       { path: 'ticks.y.direction', label: 'Y 刻度方向 / y.direction', type: 'select', options: [['in', '向内 in'], ['out', '向外 out'], ['inout', '双向 inout']] },
       { path: 'ticks.x.length_pt', label: 'X 刻度长 / x.length_pt', type: 'number', min: 0, max: 14, step: 0.5 },
@@ -597,6 +596,23 @@ const SCHEMA_GROUPS = [
   },
 ];
 
+function isValidFieldValue(field, val) {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return false;
+  if (field.min !== undefined && val < field.min) return false;
+  if (field.max !== undefined && val > field.max) return false;
+  const path = field.path;
+  if (path === 'inset.bounds.2' || path === 'inset.bounds.3') return val > 0;
+  if (path === 'xlim.0') return val < configState.xlim[1];
+  if (path === 'xlim.1') return val > configState.xlim[0];
+  if (path === 'ylim.0') return val < configState.ylim[1];
+  if (path === 'ylim.1') return val > configState.ylim[0];
+  if (path === 'inset.xlim.0') return val < configState.inset.xlim[1];
+  if (path === 'inset.xlim.1') return val > configState.inset.xlim[0];
+  if (path === 'inset.ylim.0') return val < configState.inset.ylim[1];
+  if (path === 'inset.ylim.1') return val > configState.inset.ylim[0];
+  return true;
+}
+
 function buildConfigForm() {
   const container = $('config-groups');
   if (!container) return;
@@ -625,20 +641,59 @@ function buildConfigForm() {
       }
       input.dataset.configPath = f.path;
       const handler = () => {
-        let val;
-        if (f.type === 'checkbox') val = input.checked;
-        else if (f.type === 'number') {
-          val = Number(input.value);
-          if (!Number.isFinite(val)) return;
-        } else if (f.type === 'numlist') {
-          val = input.value.split(',').map(s => Number(s.trim())).filter(n => Number.isFinite(n));
-        } else {
-          val = input.value;
+        if (f.type === 'checkbox') {
+          setByPath(configState, f.path, input.checked);
+          drawChart();
+          return;
         }
-        setByPath(configState, f.path, val);
+        if (f.type === 'number') {
+          const raw = input.value.trim();
+          if (raw === '' || raw === '-' || raw === '.' || raw === '-.') {
+            input.classList.add('input-invalid');
+            return;
+          }
+          const val = Number(raw);
+          if (!isValidFieldValue(f, val)) {
+            input.classList.add('input-invalid');
+            return;
+          }
+          input.classList.remove('input-invalid');
+          setByPath(configState, f.path, val);
+          drawChart();
+          return;
+        }
+        if (f.type === 'numlist') {
+          const rawStr = input.value.trim();
+          const rawTokens = rawStr === '' ? [] : input.value.split(',').map(s => s.trim());
+          const hasBadToken = rawTokens.some(s => s === '' || s === '-' || s === '.' || s === '-.' || !Number.isFinite(Number(s)));
+          const nums = hasBadToken ? [] : rawTokens.map(Number);
+          const validList = nums.length >= 1 && nums.length <= 30;
+          input.classList.toggle('input-invalid', !validList);
+          if (!validList) return;
+          setByPath(configState, f.path, nums);
+          drawChart();
+          return;
+        }
+        setByPath(configState, f.path, input.value);
         drawChart();
       };
       input.addEventListener(f.type === 'checkbox' || f.type === 'select' ? 'change' : 'input', handler);
+      if (f.type === 'number' || f.type === 'numlist') {
+        const restoreIfInvalid = () => {
+          if (input.classList.contains('input-invalid')) {
+            const cur = getByPath(configState, f.path);
+            input.value = Array.isArray(cur) ? cur.join(', ') : String(cur);
+            input.classList.remove('input-invalid');
+          }
+        };
+        input.addEventListener('blur', restoreIfInvalid);
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            handler();
+            restoreIfInvalid();
+          }
+        });
+      }
 
       if (f.type === 'checkbox') {
         label.className = 'check';
@@ -702,12 +757,15 @@ function drawChart() {
   const axY = (1 - cfg.axes.bottom - cfg.axes.height) * cv.height;
   const [xMin, xMax] = cfg.xlim;
   const [yMin, yMax] = cfg.ylim;
+  const xSpan = xMax - xMin;
+  const ySpan = yMax - yMin;
+  if (!(xSpan > 0) || !(ySpan > 0)) return;
 
   ctx.fillStyle = cfg.axes.facecolor;
   ctx.fillRect(axX, axY, axW, axH);
 
-  const X = x => axX + ((x - xMin) / (xMax - xMin)) * axW;
-  const Y = y => axY + axH - ((y - yMin) / (yMax - yMin)) * axH;
+  const X = x => axX + ((x - xMin) / xSpan) * axW;
+  const Y = y => axY + axH - ((y - yMin) / ySpan) * axH;
 
   // Spines
   ctx.strokeStyle = cfg.spines.color;
@@ -722,6 +780,8 @@ function drawChart() {
   // X Ticks & labels
   const tkx = cfg.ticks.x;
   const tky = cfg.ticks.y;
+  const stepX = Math.max(tkx.step || 1, xSpan / 200);
+  const stepY = Math.max(tky.step || 1, ySpan / 200);
   const tickLenX = tkx.length_pt * pxScale * (tkx.direction === 'in' ? -1 : 1);
   const tickLenY = tky.length_pt * pxScale * (tky.direction === 'in' ? -1 : 1);
   const tickPxX = Math.round(tkx.labelsize_pt * pxScale);
@@ -732,7 +792,7 @@ function drawChart() {
   ctx.font = `${tickPxX}px "${fontFam}", Arial, sans-serif`;
   ctx.fillStyle = tkx.color;
   ctx.textAlign = 'center';
-  for (let x = xMin; x <= xMax + 1e-6; x += tkx.step) {
+  for (let x = xMin, iter = 0; x <= xMax + 1e-6 && iter < 250; x += stepX, iter++) {
     const px = X(x);
     ctx.beginPath();
     ctx.moveTo(px, axY + axH);
@@ -747,7 +807,7 @@ function drawChart() {
   ctx.font = `${tickPxY}px "${fontFam}", Arial, sans-serif`;
   ctx.fillStyle = tky.color;
   ctx.textAlign = 'right';
-  for (let y = yMin; y <= yMax + 1e-6; y += tky.step) {
+  for (let y = yMin, iter = 0; y <= yMax + 1e-6 && iter < 250; y += stepY, iter++) {
     const py = Y(y);
     ctx.beginPath();
     ctx.moveTo(axX, py);
@@ -832,7 +892,7 @@ function drawChart() {
   }
 
   // Inset axes (with X/Y ticks and labels matching Matplotlib)
-  if (cfg.inset.show) {
+  if (cfg.inset.show && cfg.inset.xlim[1] > cfg.inset.xlim[0] && cfg.inset.ylim[1] > cfg.inset.ylim[0]) {
     const [ibx, iby, ibw, ibh] = cfg.inset.bounds;
     const ix = axX + ibx * axW;
     const iw = ibw * axW;
@@ -940,38 +1000,13 @@ $('palette').addEventListener('change', () => {
   drawChart();
 });
 
-const PRESET_NOTES = {
-  normal: '当前为正常参数：贴近 Fig. 1b 默认样式，含物理单位、右上角图例、左上角插图与完整 0–80 MPa 范围。',
-  'no-units': '问题演示（漏写单位）：去掉了 (mm mm⁻¹) 与 (MPa)，读者无法判断纵轴是 MPa 还是 Pa。请勾选“显示 X/Y 单位”或点击“正常默认”修复。',
-  'bad-legend': '问题演示（图例遮挡）：图例放在左上角数据与插图区，直接遮挡曲线。应移到右上空白处。',
-  'bad-ylim': '问题演示（错误轴范围）：把 Y 上限设成 40 MPa，截断了 6.0 M 和 6.5 M 的峰值（数据并未删减，只是视野错误）。',
-};
-
-function setPreset(name) {
-  debugPreset = name;
-  document.querySelectorAll('.debug-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === name));
-  const base = reproductionDefaults || defaultConfigObj();
-  configState.labels.x.show_unit = name !== 'no-units';
-  configState.labels.y.show_unit = name !== 'no-units';
-  configState.ylim[1] = name === 'bad-ylim' ? 40 : base.ylim[1];
-  configState.legend.x = name === 'bad-legend' ? 0.52 : base.legend.x;
-  configState.legend.y = name === 'bad-legend' ? 0.78 : base.legend.y;
-  if (name === 'bad-legend') configState.legend.show = true;
-  $('debug-note').textContent = PRESET_NOTES[name] || '';
-  syncFormFromConfig();
-  drawChart();
-}
-
-document.querySelectorAll('.debug-btn').forEach(btn => {
-  btn.addEventListener('click', () => setPreset(btn.dataset.preset));
-});
-
 function resetToDefaults() {
   const base = reproductionDefaults ? JSON.parse(JSON.stringify(reproductionDefaults)) : defaultConfigObj();
   configState = base;
   $('width').value = String(base.curves?.[0]?.linewidth ?? 1.6);
   $('palette').value = 'color';
-  setPreset('normal');
+  syncFormFromConfig();
+  drawChart();
 }
 
 $('reset').onclick = resetToDefaults;
@@ -1121,13 +1156,20 @@ function viridisColor(t) {
   return `rgb(${rgb.join(',')})`;
 }
 
+let lastCbRange = { vmin: -4, vmax: 4 };
+
 function drawColorbarDemo() {
   if (!teachingData) return;
   const cv = $('cb-canvas');
   const ctx = cv.getContext('2d');
-  let vmin = Number($('cb-vmin').value);
-  let vmax = Number($('cb-vmax').value);
+  const rawMin = $('cb-vmin').value.trim();
+  const rawMax = $('cb-vmax').value.trim();
+  let vmin = rawMin === '' ? lastCbRange.vmin : Number(rawMin);
+  let vmax = rawMax === '' ? lastCbRange.vmax : Number(rawMax);
+  if (!Number.isFinite(vmin)) vmin = lastCbRange.vmin;
+  if (!Number.isFinite(vmax)) vmax = lastCbRange.vmax;
   if (vmax <= vmin) { vmax = Math.min(6, vmin + 0.1); $('cb-vmax').value = vmax; }
+  lastCbRange = { vmin, vmax };
   $('vminValue').value = vmin.toFixed(1);
   $('vmaxValue').value = vmax.toFixed(1);
   const clipNote = $('cb-clip-note');

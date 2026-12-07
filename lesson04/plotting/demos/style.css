@@ -329,8 +329,7 @@ select:focus-visible {
   font-size: 13px;
 }
 
-.parts-grid,
-.debug-presets {
+.parts-grid {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -397,6 +396,11 @@ select:focus-visible {
 
 .config-group .check {
   margin-top: 10px;
+}
+
+input.input-invalid {
+  border-color: #c93b2b !important;
+  background: #fff5f5 !important;
 }
 
 .curves-controls {

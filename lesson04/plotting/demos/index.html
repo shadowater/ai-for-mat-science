@@ -35,7 +35,7 @@
         <a class="lesson-card" href="?lesson=4.6" data-lesson-link="4.6">
           <span class="card-tag">4.6</span>
           <strong>Matplotlib 复原与调试</strong>
-          <span>使用作者 Source Data 实时预览调参，体验常见绘图错误与修正，对照 Matplotlib 脚本产物与论文原图并导出配置。</span>
+          <span>使用作者 Source Data 实时预览与调整组件参数，对照 Matplotlib 脚本产物与论文原图并导出配置。</span>
         </a>
         <a class="lesson-card" href="?lesson=4.7" data-lesson-link="4.7">
           <span class="card-tag">4.7</span>
@@ -101,14 +101,7 @@
           <p id="provenance" class="muted"></p>
         </div>
         <aside class="panel-box">
-          <h3>样式与调试控件</h3>
-          <div class="debug-presets" role="group" aria-label="调试预设">
-            <button type="button" class="secondary debug-btn active" data-preset="normal">正常默认</button>
-            <button type="button" class="secondary debug-btn" data-preset="no-units">漏写单位</button>
-            <button type="button" class="secondary debug-btn" data-preset="bad-legend">图例遮挡</button>
-            <button type="button" class="secondary debug-btn" data-preset="bad-ylim">错误轴范围</button>
-          </div>
-          <p id="debug-note" class="explain-box" aria-live="polite">当前为正常参数：贴近 Fig. 1b 默认样式，含物理单位、右上角图例、左上角插图与完整 0–80 MPa 范围。</p>
+          <h3>样式与参数控件</h3>
 
           <div class="control-grid">
             <label>快捷主线宽 <output id="widthValue">1.6</output>
