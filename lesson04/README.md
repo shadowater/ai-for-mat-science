@@ -8,7 +8,7 @@
 
 **[进入颗粒识别教学包](particles/README.md)**
 
-已提供 Markdown 讲义、章节阅读器、教师手册、5 个离线案例、交互工作台和测量脚本；思考题、操作练习和核对答案直接放在讲义中。基础练习无需安装 Cellpose 或使用 GPU。
+已提供 Markdown 讲义、章节阅读器、教师手册、3 个真实案例、四个分节交互界面和测量脚本；思考题、操作练习和核对答案直接放在讲义中。基础练习无需安装 Cellpose 或使用 GPU。
 
 在 `lesson04/particles` 目录运行 `python -m http.server 8004 --bind 127.0.0.1`，打开 `http://localhost:8004/reader/`。
 
@@ -32,9 +32,10 @@
 
 | 章节 | 讲义 |
 | --- | --- |
-| 4.1 颗粒识别与实例分割 | [阅读讲义](particles/4.1_particle_recognition.md) |
-| 4.2 颗粒测量、标定与筛选 | [阅读讲义](particles/4.2_particle_measurement.md) |
-| 4.3 结果核对与批量处理 | [阅读讲义](particles/4.3_particle_verification.md) |
-| 4.4 科研图的要素与 Matplotlib 入门 | [阅读讲义](plotting/4.4_scientific_plotting.md) |
-| 4.5 图型选择、配色与绘图工具 | [阅读讲义](plotting/4.5_plot_types.md) |
-| 4.6 分子结构与 NMR 谱图标注 | [阅读讲义](plotting/4.6_nmr_annotation.md) |
+| 4.1 位图与颗粒边界 | [阅读讲义](particles/4.1_particle_recognition.md) |
+| 4.2 图像处理与逐像素分割 | [阅读讲义](particles/4.2_image_segmentation.md) |
+| 4.3 Cellpose 与实际分割输出 | [阅读讲义](particles/4.3_cellpose_outputs.md) |
+| 4.4 颗粒计数、测量与边缘筛除 | [阅读讲义](particles/4.4_particle_measurement.md) |
+| 4.5 科研图的要素与 Matplotlib 入门 | [阅读讲义](plotting/4.5_scientific_plotting.md) |
+| 4.6 图型选择、配色与绘图工具 | [阅读讲义](plotting/4.6_plot_types.md) |
+| 4.7 分子结构与 NMR 谱图标注 | [阅读讲义](plotting/4.7_nmr_annotation.md) |

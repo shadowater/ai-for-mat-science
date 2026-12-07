@@ -54,7 +54,7 @@ function restore(){
  if(!id&&!key)id=store.get(storagePrefix+'-section');
  let i=sections.findIndex(s=>s.id===id);
  if(i<0&&id)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1])&&s.nodes.some(n=>n.nodeType===1&&(n.id===id||[...n.querySelectorAll('[id]')].some(el=>el.id===id))));
- if(i<0&&key==='exercise')i=sections.findIndex(s=>s.file==='4.6_nmr_annotation.md'&&s.title==='练习与结果核对');
+ if(i<0&&key==='exercise')i=sections.findIndex(s=>s.file==='4.7_nmr_annotation.md'&&s.title==='练习与结果核对');
  if(i<0)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1]));
  go(i<0?0:i,false);
 }

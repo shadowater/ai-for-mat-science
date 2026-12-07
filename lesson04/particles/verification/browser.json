@@ -1,14 +1,16 @@
 {
   "status": "passed",
   "checks": [
-    "Real bitmap: default SEM09, unsmoothed source pixel equality, keyboard movement, label view, grid and zoom controls",
-    "Toy: selection, scale, validation, filtering, empty selection, CSV and JSON export, notes",
-    "Error fixture: background/missed-target click, review flags, binary and label modes",
+    "Default /demos/ entry shows 4-lesson navigation cards without exercise panel",
+    "4.1: real SEM09 bitmap, wheel zoom >= 10x, pixel grid, keyboard move, brightness readout + manual pixel painting",
+    "4.2: side-by-side Detection vs Segmentation with provenance note, sync selection, manual painting & case isolation",
+    "4.3: immediate Cellpose instance mask + original reference, pixel-verified mask/binary colors, SEM09/SEM10/TSEM11",
+    "Route navigation: ?lesson=4.1..4.4 supports reload and browser back/forward",
     "sem09: actual counts, table linkage, edge selection and filtering",
     "sem10: actual counts, table linkage, edge selection and filtering",
     "tsem11: actual counts, table linkage, edge selection and filtering",
-    "Session retains notes across cases; reset clears case state",
-    "Reader: all eight exact titles, focus, keyboard, history, font persistence, 403 fallback and outline navigation",
+    "4.4: scale, validation, min-area, empty selection, CSV/JSON export, session retention and reset",
+    "Reader: 4 lesson documents, per-chapter demo links (?lesson=4.1..4.4), offline bundle & navigation",
     "390px responsive layout without horizontal page overflow"
   ],
   "console_errors": [],

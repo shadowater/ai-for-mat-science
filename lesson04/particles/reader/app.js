@@ -6,8 +6,30 @@ let current=-1,version=0,font=21;
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const root=new URL('../',document.currentScript.src);
 function clean(fragment){fragment.querySelectorAll('script,iframe,object,embed,style,link,base,meta').forEach(n=>n.remove());fragment.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes])if(a.name.startsWith('on')||a.name==='style'||(['href','src'].includes(a.name)&&/^\s*(javascript|data|vbscript):/i.test(a.value)))n.removeAttribute(a.name)});return fragment}
-function parseChapter(file,markdown){const template=document.createElement('template');template.innerHTML=Lute.New().Md2HTML(markdown);const box=template.content;clean(box);box.querySelectorAll('img[src]').forEach(img=>img.setAttribute('src',new URL(img.getAttribute('src'),new URL(file,root)).href));box.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(!h.id)h.id=h.textContent.trim().toLowerCase().replace(/\s+/g,'-')});const title=box.querySelector('h1')?.textContent||file;const chapter={file,title,sections:[]};let section=null;
- for(const node of [...box.childNodes]){if(!section||node.nodeName==='H2'){section={file,chapter:title,title:node.nodeName==='H2'?node.textContent:'导读',nodes:[],id:file+'::'+chapter.sections.length};chapter.sections.push(section);sections.push(section)}section.nodes.push(node)}chapters.push(chapter)}
+// 按 Markdown 内容块分页；列表、表格、代码和折叠答案保持完整。
+function parseChapter(file,markdown){
+ const template=document.createElement('template');template.innerHTML=Lute.New().Md2HTML(markdown);
+ const box=template.content;clean(box);
+ box.querySelectorAll('img[src]').forEach(img=>img.setAttribute('src',new URL(img.getAttribute('src'),new URL(file,root)).href));
+ box.querySelectorAll('h1,h2,h3,h4').forEach(h=>{if(!h.id)h.id=h.textContent.trim().toLowerCase().replace(/\s+/g,'-')});
+ const title=box.querySelector('h1')?.textContent||file,chapter={file,title,sections:[]};
+ let pending=[];
+ function append(nodes){
+  const heading=nodes.find(n=>/^H[1-4]$/.test(n.nodeName));
+  const text=(heading?.textContent||nodes.map(n=>n.textContent).join(' ')).replace(/\s+/g,' ').trim();
+  const label=text.length>28?text.slice(0,28)+'…':text;
+  const section={file,chapter:title,title:label||'图片',nodes,id:file+'::'+chapter.sections.length};
+  chapter.sections.push(section);sections.push(section);
+ }
+ for(const node of [...box.children]){
+  if(/^H[1-4]$/.test(node.nodeName)){pending.push(node);continue;}
+  // 文档顶部的导航与标题一起保留到首段，避免单独占一页。
+  if(node.nodeName==='P'&&pending.some(n=>n.nodeName==='H1')&&node.querySelector('a[href="../README.md"]')){pending.push(node);continue;}
+  append([...pending,node]);pending=[];
+ }
+ if(pending.length)append(pending);
+ chapters.push(chapter);
+}
 function navigation(){chapters.forEach(c=>{const group=document.createElement('details'),summary=document.createElement('summary');summary.textContent=c.title;group.append(summary);c.group=group;c.sections.forEach(s=>{const b=document.createElement('button');b.textContent=s.title;b.onclick=()=>go(sections.indexOf(s));s.button=b;group.append(b)});$('toc').append(group)})}
 async function go(index,updateHash=true){if(index<0||index>=sections.length)return;current=index;const turn=++version,s=sections[index];if(updateHash){const url=new URL(location.href);url.searchParams.set('doc',Object.keys(docs).find(k=>docs[k][1]===s.file));url.hash=encodeURIComponent(s.id);history.pushState(null,'',url);}document.title=s.chapter+' · '+unitTitle;store.set(storagePrefix+'-section',s.id);$('content').replaceChildren(...s.nodes.map(n=>n.cloneNode(true)));$('chapter').textContent=s.chapter;if($('source').dataset.blob)URL.revokeObjectURL($('source').dataset.blob);
  if(s.file.startsWith('../')){const url=URL.createObjectURL(new Blob([window.READER_CONTENT.documents[s.file]],{type:'text/markdown;charset=utf-8'}));$('source').href=url;$('source').dataset.blob=url;$('source').download='README.md';$('source').textContent='下载课程首页副本 ↓';}
@@ -44,7 +66,7 @@ async function go(index,updateHash=true){if(index<0||index>=sections.length)retu
   }
  });
  $('content').querySelectorAll('table').forEach(t=>{const wrap=document.createElement('div');wrap.className='table-scroll';t.replaceWith(wrap);wrap.append(t)});
- $('demos').replaceChildren();for(const [text,path] of [['打开工作台','demos/']]){const a=document.createElement('a');a.textContent=text+' ↗';a.href=new URL(path,root);a.target='_blank';a.rel='noopener';$('demos').append(a)}
+ $('demos').replaceChildren();const demoMap={'4.1_particle_recognition.md':['打开 4.1 位图与边界演示','demos/?lesson=4.1'],'4.2_image_segmentation.md':['打开 4.2 逐像素分割演示','demos/?lesson=4.2'],'4.3_cellpose_outputs.md':['打开 4.3 Cellpose 输出演示','demos/?lesson=4.3'],'4.4_particle_measurement.md':['打开 4.4 计数与测量演示','demos/?lesson=4.4']};const [demoText,demoPath]=demoMap[s.file]||['打开工作台','demos/'];for(const [text,path] of [[demoText,demoPath]]){const a=document.createElement('a');a.textContent=text+' ↗';a.href=new URL(path,root);a.target='_blank';a.rel='noopener';$('demos').append(a)}
  window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 
@@ -54,7 +76,7 @@ function restore(){
  if(!id&&!key)id=store.get(storagePrefix+'-section');
  let i=sections.findIndex(s=>s.id===id);
  if(i<0&&id)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1])&&s.nodes.some(n=>n.nodeType===1&&(n.id===id||[...n.querySelectorAll('[id]')].some(el=>el.id===id))));
- if(i<0&&key==='exercise')i=sections.findIndex(s=>s.file==='4.3_particle_verification.md'&&s.title==='练习与结果核对');
+ if(i<0&&key==='exercise')i=sections.findIndex(s=>s.file==='4.4_particle_measurement.md'&&s.nodes.some(n=>n.id==='练习与结果核对'));
  if(i<0)i=sections.findIndex(s=>s.file===(docs[key]?.[1]||docs.lecture[1]));
  go(i<0?0:i,false);
 }

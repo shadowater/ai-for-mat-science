@@ -4,7 +4,7 @@
 
 ## 直接打开
 
-- [课堂讲义](4.4_scientific_plotting.md) · [练习与核对](4.6_nmr_annotation.md#练习与结果核对) · [教师手册与答案](教师手册.md)
+- [课堂讲义](4.5_scientific_plotting.md) · [练习与核对](4.7_nmr_annotation.md#练习与结果核对) · [教师手册与答案](教师手册.md)
 - [论文图例与 NMR 参考](参考图册.md) · [环境配置](环境配置.md)
 - [来源与使用说明](来源说明.md) · [核验记录](verification/README.md)
 - [图型与组件工作台](demos/index.html) · [讲义阅读器](reader/index.html)
@@ -64,6 +64,6 @@ python scripts/plot_gallery.py --settings plot-request.json --out outputs/custom
 
 ## 章节讲义
 
-- [4.4 科研图的要素与 Matplotlib 入门](4.4_scientific_plotting.md)
-- [4.5 图型选择、配色与绘图工具](4.5_plot_types.md)
-- [4.6 分子结构与 NMR 谱图标注](4.6_nmr_annotation.md)
+- [4.5 科研图的要素与 Matplotlib 入门](4.5_scientific_plotting.md)
+- [4.6 图型选择、配色与绘图工具](4.6_plot_types.md)
+- [4.7 分子结构与 NMR 谱图标注](4.7_nmr_annotation.md)

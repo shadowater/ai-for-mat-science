@@ -1,26 +1,246 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>颗粒 mask 与测量工作台</title><link rel="stylesheet" href="style.css"></head>
-<body><header><div><span class="eyebrow">LESSON 04 · 单元 A</span><h1>从像素到颗粒测量</h1><p>选择样例，点击颗粒，核对轮廓与测量记录。</p></div><nav><a href="../reader/">阅读讲义</a></nav></header>
-<main>
-<section class="toolbar" aria-label="样例与显示设置">
-<label>样例<select id="case"></select></label>
-<label>显示<select id="mode"><option value="overlay">原图 + 轮廓</option><option value="original" selected>仅原图</option><option value="labels">彩色标签</option><option value="mask">选中颗粒的二值掩膜</option></select></label>
-<label>叠加透明度<input id="opacity" type="range" min="0" max="1" value="0.8" step="0.1"></label>
-<button id="reset">重置当前案例</button>
-</section>
-<p id="provenance" class="notice"></p><p id="status" role="status" aria-live="polite">正在加载…</p>
-<div class="workspace"><section class="image-pane"><div class="section-head"><h2>原图与实例</h2><span>绿色：保留　橙色：排除　白色：选中</span></div><canvas id="image" aria-label="点击图像选择颗粒；也可使用右侧实例选择框"></canvas><p id="position" class="muted"></p><div class="legend"><span id="counts"></span><span id="roi"></span></div>
-<details><summary>这张图的标尺在哪里？</summary><p>工作区显示分析区域。真实显微图的底部仪器信息已从分析区裁去，原文件保留完整标尺。请先核对原图，再填写标定值。</p><a id="original-link" download>下载完整原图</a><p id="scale-note"></p></details>
-<h2>保留实例的等效圆直径分布</h2><canvas id="hist" width="700" height="170" aria-label="保留实例直径直方图"></canvas><p class="muted">按实例计数的二维等效圆直径；筛选条件会改变分布。</p></section>
-<aside><section class="pixel-inspector">
-<h2>放大真实像素</h2>
-<p class="muted">点击原图选择位置。窗口中每一格对应原图的一个像素，放大不会生成新的细节。</p>
-<div class="pixel-controls"><label>每个像素显示宽度 <output id="pixel-size-value">20 px</output><input id="pixel-size" type="range" min="10" max="30" value="20" step="2"></label><label>查看<select id="pixel-layer"><option value="intensity">原图亮度</option><option value="labels">实例编号</option></select></label><label class="check"><input id="pixel-grid" type="checkbox" checked> 网格</label></div>
-<canvas id="pixel-zoom" width="420" height="420" tabindex="0" aria-label="真实像素放大窗口，点击选取像素，方向键移动观察位置"></canvas>
-<p id="pixel-readout" aria-live="polite"></p><p class="muted">亮度说明像素有多亮；实例编号说明像素属于谁。红框是当前像素，图外留空。可用方向键移动。</p>
-</section>
-<section><h2>测量与筛选</h2><label class="check"><input id="edge" type="checkbox" checked> 排除接触分析区域边缘的实例</label><label>最小面积（px²）<input id="min-area" type="number" min="0" step="1" value="0"></label><label>标定（μm/px，留空使用像素）<input id="scale" type="number" min="0" step="any" placeholder="例如：0.5"></label><label>标定依据<input id="scale-source" placeholder="原图标尺长度和像素数，或教学设定"></label><p class="muted">筛选只更新统计，不修改原始标签。周长使用四方向 Crofton 估计，包含孔洞边界。</p></section>
-<section><h2>当前实例</h2><label>编号<select id="selected"></select></label><div id="metrics"></div><h3>点击位置周围的 9 × 9 像素</h3><div id="matrix"></div><p class="muted">数字是实例编号。高亮格属于当前实例；框线标出点击像素。图外位置显示 ·。</p><label>核对标记<select id="flag"><option value="unchecked">尚未核对</option><option value="ok">已核对</option><option value="merged">疑似合并</option><option value="split">疑似拆分</option><option value="false_positive">疑似误检</option><option value="uncertain">需要复核</option></select></label><label>本实例依据<textarea id="note" rows="2" placeholder="例如：一个编号覆盖两个可辨认的颗粒"></textarea></label><label>整图备注（记录漏检等无编号问题）<textarea id="case-note" rows="2" placeholder="例如：x=80, y=112 附近有目标但标签为 0"></textarea></label></section></aside></div>
-<section><div class="section-head"><h2>测量表</h2><div><button id="export-csv">导出全部记录 CSV</button> <button id="export-json">导出核对记录 JSON</button></div></div><p class="muted">点击任意一行选择实例。CSV 保留排除行及原因；JSON 包含筛选条件、标定依据与核对备注。刷新前请导出，当前修改仅保留在本次页面会话中。</p><div class="table-wrap"><table><thead><tr><th>编号</th><th>面积 / px²</th><th>周长 / px</th><th>等效圆直径 / px</th><th>接触边缘</th><th>保留</th><th>核对</th></tr></thead><tbody id="rows"></tbody></table></div></section>
-<details class="exercise"><summary>随堂练习：先自己做，再展开答案</summary><ol><li>手算样例有几个实例？编号 2 的面积是多少？</li><li>排除边缘，再设置最小面积为 5 px²，剩下哪些编号？</li><li>设手算样例的标定值为 0.5 μm/px，编号 2 的面积是多少？</li><li>找错样例的实例数与参考数相同，为什么仍不能认为正确？</li></ol><details><summary>参考答案</summary><p>4 个；编号 2 面积为 12 px²。过滤后剩编号 2、7。面积为 3 μm²。找错图含合并、拆分、漏检与误检，计数相同不代表实例边界正确。</p></details></details>
-</main><footer>离线教学工作台 · 真实案例为保存的模型预测，合成练习另行标明 · <a href="../reader/?doc=sources">素材来源</a></footer><script src="app.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>颗粒识别与测量工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lesson="home">
+  <header>
+    <div class="header-title">
+      <span class="eyebrow">LESSON 04 · 单元 A</span>
+      <h1 id="page-title">颗粒识别与测量工作台</h1>
+    </div>
+    <nav class="lesson-nav" aria-label="节次切换">
+      <a href="?lesson=4.1" data-lesson-link="4.1">4.1 位图与边界</a>
+      <a href="?lesson=4.2" data-lesson-link="4.2">4.2 逐像素分割</a>
+      <a href="?lesson=4.3" data-lesson-link="4.3">4.3 Cellpose 输出</a>
+      <a href="?lesson=4.4" data-lesson-link="4.4">4.4 计数与测量</a>
+      <a href="../reader/" class="reader-link">阅读讲义</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="lesson-home" class="lesson-home" aria-label="选择教学节次">
+      <h2>按教学节次打开对应演示</h2>
+      <p class="muted">每节只展示当前阶段所需的图像与工具，保持底层案例数据与交互一致。</p>
+      <div class="lesson-cards">
+        <a class="lesson-card" href="?lesson=4.1" data-lesson-link="4.1">
+          <span class="card-tag">4.1</span>
+          <strong>位图与边界</strong>
+          <span>观察真实显微原图，就地缩放与像素网格，读取坐标和灰度亮度，识别颗粒边界。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.2" data-lesson-link="4.2">
+          <span class="card-tag">4.2</span>
+          <strong>逐像素分割</strong>
+          <span>在原图像素格上选色打标签、擦除与撤销，理解颜色对应整数标签，并对照实例标签。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.3" data-lesson-link="4.3">
+          <span class="card-tag">4.3</span>
+          <strong>Cellpose 输出</strong>
+          <span>直接查看保存的预测结果，切换原图、彩色标签、二值掩膜与轮廓，点击同一实例核对编号。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.4" data-lesson-link="4.4">
+          <span class="card-tag">4.4</span>
+          <strong>计数与测量</strong>
+          <span>统计计数、面积与周长，设置边缘排除与标定，联动测量表并导出 CSV / JSON。</span>
+        </a>
+      </div>
+    </section>
+
+    <div id="lesson-workspace">
+      <section class="toolbar" aria-label="样例与显示设置">
+        <label>样例
+          <select id="case"></select>
+        </label>
+        <label class="mode-field">显示
+          <select id="mode">
+            <option value="original" selected>仅原图</option>
+            <option value="labels">彩色标签</option>
+            <option value="mask">选中颗粒的二值掩膜</option>
+            <option value="overlay">原图 + 轮廓</option>
+          </select>
+        </label>
+        <label class="range-field opacity-field">叠加透明度
+          <input id="opacity" type="range" min="0" max="1" value="0.8" step="0.1">
+        </label>
+        <button id="reset" type="button">重置当前案例</button>
+      </section>
+
+      <div class="status-bar">
+        <p id="provenance" class="notice"></p>
+        <p id="status" role="status" aria-live="polite">正在加载…</p>
+      </div>
+
+      <div class="workspace">
+        <div class="main-col">
+          <section class="image-pane">
+            <div class="section-head">
+              <h2 id="image-heading">原图与实例</h2>
+              <span class="overlay-legend">绿色：保留　橙色：排除　白色：选中</span>
+            </div>
+
+            <div class="canvas-toolbar" aria-label="缩放与手动像素标记工具">
+              <div class="tool-group paint-tools" role="group" aria-label="交互模式">
+                <button type="button" class="tool-btn active" data-tool="inspect" id="tool-inspect">观察 / 平移</button>
+                <button type="button" class="tool-btn" data-tool="paint" id="tool-paint">标记格子</button>
+                <button type="button" class="tool-btn" data-tool="erase" id="tool-erase">擦除</button>
+              </div>
+
+              <div class="palette-group paint-tools" role="group" aria-label="标记颜色">
+                <button type="button" class="swatch active" data-label="1" title="手动标签 1"><span class="dot c1"></span>标签 1</button>
+                <button type="button" class="swatch" data-label="2" title="手动标签 2"><span class="dot c2"></span>标签 2</button>
+                <button type="button" class="swatch" data-label="3" title="手动标签 3"><span class="dot c3"></span>标签 3</button>
+              </div>
+
+              <div class="edit-group paint-tools">
+                <button type="button" class="secondary" id="undo-paint" disabled>撤销</button>
+                <button type="button" class="secondary" id="clear-paint" disabled>清空</button>
+              </div>
+
+              <div class="zoom-group" role="group" aria-label="图像缩放">
+                <button type="button" class="secondary" id="zoom-out" aria-label="缩小">－</button>
+                <span id="zoom-level" class="zoom-badge">1.0×</span>
+                <button type="button" class="secondary" id="zoom-in" aria-label="放大">＋</button>
+                <button type="button" class="secondary" id="zoom-reset">恢复全图</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <div class="detect-pane">
+                <div class="sub-head">
+                  <strong id="ref-title">目标检测示意（外接矩形框）</strong>
+                  <span id="ref-subtitle" class="muted">回答：颗粒大概在哪里？（框内含背景）</span>
+                </div>
+                <canvas id="detect-image" aria-label="对照画布：显示原图或目标检测外接矩形框"></canvas>
+              </div>
+              <div class="seg-pane">
+                <div class="sub-head seg-subhead">
+                  <strong id="seg-title">实例分割（逐像素标签）</strong>
+                  <span id="seg-subtitle" class="muted">回答：哪些像素属于目标？</span>
+                </div>
+                <canvas id="image" tabindex="0" aria-label="主图像画布：滚轮缩放、拖动平移或标记像素格子，点击选取像素，方向键移动观察位置"></canvas>
+              </div>
+            </div>
+
+            <div class="image-meta">
+              <p id="compare-readout" class="compare-readout" aria-live="polite"></p>
+              <p id="pixel-readout" aria-live="polite"></p>
+              <p id="canvas-hint" class="muted">滚轮缩放（无插值，高倍率显示像素网格），拖动平移，方向键逐格移动。</p>
+              <div class="legend">
+                <span id="counts"></span>
+                <span id="roi"></span>
+              </div>
+            </div>
+
+            <details class="scale-details">
+              <summary>这张图的标尺在哪里？</summary>
+              <p>真实显微图的底部仪器信息已从分析区裁去，原文件保留完整标尺。核对原图后再填写标定值。</p>
+              <p class="scale-actions"><a id="original-link" download>下载完整原图</a> <span id="scale-note" class="muted"></span></p>
+            </details>
+          </section>
+
+          <section class="hist-pane">
+            <div class="section-head">
+              <h2>保留实例的等效圆直径分布</h2>
+              <span class="muted">按实例计数；筛选条件会改变分布</span>
+            </div>
+            <canvas id="hist" width="700" height="170" aria-label="保留实例直径直方图"></canvas>
+          </section>
+        </div>
+
+        <aside>
+          <section class="label-guide-pane">
+            <div class="section-head">
+              <h2>颜色与整数标签对照</h2>
+            </div>
+            <p class="muted">分割就是为每个像素打上整数标签：背景为 <code>0</code>，同一颗粒共用同一正整数。透明着色仅作教学标记，不改原图与模型预测。</p>
+            <div class="palette-legend">
+              <div><span class="dot c1"></span> 标签 1（手动）</div>
+              <div><span class="dot c2"></span> 标签 2（手动）</div>
+              <div><span class="dot c3"></span> 标签 3（手动）</div>
+            </div>
+            <div class="guide-actions">
+              <button type="button" class="secondary" id="export-manual-json">导出手动标记 JSON</button>
+            </div>
+          </section>
+
+          <section class="instance-pane">
+            <div class="section-head">
+              <h2 id="instance-heading">当前实例与核对</h2>
+              <label class="inline-select">编号 <select id="selected"></select></label>
+            </div>
+            <div id="metrics"></div>
+            <div class="review-fields">
+              <label>核对标记
+                <select id="flag">
+                  <option value="unchecked">尚未核对</option>
+                  <option value="ok">已核对</option>
+                  <option value="merged">疑似合并</option>
+                  <option value="split">疑似拆分</option>
+                  <option value="false_positive">疑似误检</option>
+                  <option value="uncertain">需要复核</option>
+                </select>
+              </label>
+              <label>本实例依据
+                <textarea id="note" rows="2" placeholder="例如：一个编号覆盖两个可辨认的颗粒"></textarea>
+              </label>
+              <label>整图备注（漏检等无编号问题）
+                <textarea id="case-note" rows="2" placeholder="例如：x=80, y=112 附近有目标但标签为 0"></textarea>
+              </label>
+            </div>
+          </section>
+
+          <section class="filter-pane">
+            <h2>测量与筛选</h2>
+            <label class="check"><input id="edge" type="checkbox" checked> 排除接触分析区域边缘的实例</label>
+            <div class="filter-grid">
+              <label>最小面积（px²）
+                <input id="min-area" type="number" min="0" step="1" value="0">
+              </label>
+              <label>标定（μm/px，留空用像素）
+                <input id="scale" type="number" min="0" step="any" placeholder="例如：0.5">
+              </label>
+            </div>
+            <label>标定依据
+              <input id="scale-source" placeholder="原图标尺长度和像素数，或教学设定">
+            </label>
+            <p class="muted">筛选只更新统计，不修改原始标签。周长使用四方向 Crofton 估计（含孔洞边界）。</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="table-pane">
+        <div class="section-head">
+          <h2>测量表</h2>
+          <div class="export-actions">
+            <button id="export-csv" type="button">导出全部记录 CSV</button>
+            <button id="export-json" type="button">导出核对记录 JSON</button>
+          </div>
+        </div>
+        <p class="muted">点击任意一行选择实例。CSV 保留排除行及原因；JSON 包含筛选条件、标定依据、核对备注及手动像素标记。刷新页面前请先导出。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>面积 / px²</th>
+                <th>周长 / px</th>
+                <th>等效圆直径 / px</th>
+                <th>接触边缘</th>
+                <th>保留</th>
+                <th>核对</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>离线教学工作台 · 真实案例为保存的模型预测 · <a href="../来源说明.md">素材来源</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>

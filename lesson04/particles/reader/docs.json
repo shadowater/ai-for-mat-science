@@ -1,34 +1,18 @@
 {
-  "home": [
-    "课程入口",
-    "README.md"
-  ],
   "lecture": [
-    "4.1 颗粒识别与实例分割",
+    "4.1 位图与颗粒边界",
     "4.1_particle_recognition.md"
   ],
   "4.2": [
-    "4.2 颗粒测量、标定与筛选",
-    "4.2_particle_measurement.md"
+    "4.2 图像处理与逐像素分割",
+    "4.2_image_segmentation.md"
   ],
   "4.3": [
-    "4.3 结果核对与批量处理",
-    "4.3_particle_verification.md"
+    "4.3 Cellpose 与实际分割输出",
+    "4.3_cellpose_outputs.md"
   ],
-  "setup": [
-    "环境配置",
-    "环境配置.md"
-  ],
-  "teacher": [
-    "教师手册与答案",
-    "教师手册.md"
-  ],
-  "sources": [
-    "素材来源",
-    "来源说明.md"
-  ],
-  "course": [
-    "第四课首页",
-    "../README.md"
+  "4.4": [
+    "4.4 颗粒计数、测量与边缘筛除",
+    "4.4_particle_measurement.md"
   ]
 }
