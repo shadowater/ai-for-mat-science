@@ -1,0 +1,62 @@
+[
+  {
+    "id": "scatter",
+    "title": "散点图",
+    "image": "assets/seaborn_scatter.png",
+    "code": "sns.scatterplot(data=scatter, x='x', y='y', ax=ax)",
+    "description": "32 对模拟观测；位置表示两个变量，不自动按点的顺序连线。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "c2b866f97c9ba634afa7f272885ea2601d99fc3bdeff2085b5f6089171f4f7e2"
+  },
+  {
+    "id": "histogram",
+    "title": "直方图",
+    "image": "assets/seaborn_histogram.png",
+    "code": "sns.histplot(data=df, x='strength_MPa', bins=8, ax=ax)",
+    "description": "三个模拟组共 36 点，合并展示频数；分箱数会改变形状，不改变观测值。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "eae1318a7137889107d4f8144cba51e26bf8433a8cadae11b46df92a169117c7"
+  },
+  {
+    "id": "box",
+    "title": "箱线图与原始点",
+    "image": "assets/seaborn_box.png",
+    "code": "sns.boxplot(data=df, x='group', y='strength_MPa', whis=1.5, showfliers=False, ax=ax)\nsns.stripplot(data=df, x='group', y='strength_MPa', jitter=False, ax=ax)",
+    "description": "每组 12 个模拟值；须采用 1.5 IQR 规则，叠加全部观测，不能仅凭箱体推断样本数。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "9451e24abcb5958907327c881fb95309f1c914fd273ce08046ab0f5ac187e935"
+  },
+  {
+    "id": "violin",
+    "title": "小提琴图",
+    "image": "assets/seaborn_violin.png",
+    "code": "sns.violinplot(data=df, x='group', y='strength_MPa', cut=0, inner=None, ax=ax)\nsns.stripplot(data=df, x='group', y='strength_MPa', jitter=False, ax=ax)",
+    "description": "平滑密度是估计，不是额外观测；小样本时先检查叠加的原始点。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "07534be74fc9cd7959051c1885426319e7f6bb0b936eadf4724d7d79b5738542"
+  },
+  {
+    "id": "heatmap",
+    "title": "热图与色条",
+    "image": "assets/seaborn_heatmap.png",
+    "code": "sns.heatmap(matrix, annot=True, vmin=0, vmax=1.1, cmap='viridis', cbar_kws={'label': 'Value (a.u.)'}, ax=ax)",
+    "description": "完整的 4×5 模拟矩阵；色条固定为 0–1.1，颜色连续映射到数值。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "a666fc22ee1cc04ee835335ce9994284ba010412c295fb6def84401a49caf941"
+  },
+  {
+    "id": "regression",
+    "title": "回归图",
+    "image": "assets/seaborn_regression.png",
+    "code": "sns.regplot(data=scatter, x='x', y='y', ci=None, ax=ax)",
+    "description": "对相同模拟散点计算拟合线；ci=None 不绘置信带，相关不证明因果。",
+    "kind": "synthetic_teaching_data",
+    "source": "data/teaching.json",
+    "image_sha256": "cb8d2cab87a649dc971d8990a70caf67c4c3cf970753c5a5132cdf703cdf8a9d"
+  }
+]

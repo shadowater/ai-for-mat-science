@@ -1,11 +1,325 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科研绘图工作台</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div><small>AI FOR MATERIALS SCIENCE · LESSON 04 B</small><h1>科研绘图工作台</h1><p>先拆解图的要素，再让 Agent 完成可重复运行的绘图。</p></div><a href="../reader/">阅读讲义 ↗</a></header>
-<main><section><h2>01 · 图的要素与外观</h2><p>以下实时预览使用作者 Source Data；网页由 Canvas 绘制，最终图由随课 Matplotlib 脚本生成。</p><div class="layout"><div><canvas id="chart" width="900" height="540" aria-label="PAA-PP 应力应变曲线"></canvas><p id="provenance"></p></div><aside>
-<label>线宽 <input id="width" type="range" min="1" max="5" step=".5" value="2"><output id="widthValue">2</output></label>
-<label>字号 <input id="font" type="range" min="12" max="24" value="16"><output id="fontValue">16</output></label>
-<label>配色 <select id="palette"><option value="color">分组颜色</option><option value="gray">灰度 + 线型</option></select></label>
-<label><input type="checkbox" id="legend" checked> 显示图例</label><label><input type="checkbox" id="units" checked> 显示单位</label>
-<div id="parts"></div><p id="explain" aria-live="polite">点击图的要素，查看它对应的 Matplotlib 操作。</p><button id="download">导出绘图需求 JSON</button><button id="reset">恢复默认</button><p>将 JSON 保存到本单元目录后运行：<code>python scripts/plot_gallery.py --settings plot-request.json</code>。配置用于第一张应力–应变图；网页像素字号转换为绘图点字号。</p></aside></div></section>
-<section><h2>02 · 图型与论文参考</h2><label>选择图型 <select id="gallery"></select></label><p id="caption"></p><div class="compare"><figure><figcaption>随课脚本已生成的结果</figcaption><img id="result" alt="绘图示例"></figure><figure><figcaption id="refCaption">论文原图</figcaption><a id="referenceLink" target="_blank" rel="noopener"><img id="reference" alt="论文参考图"></a></figure></div></section>
-<section><h2>03 · 分子与峰标签</h2><p>以下 3 个谱是教学模拟。结构与峰的标签来自同一份映射表，点击表行查看相应质子群。</p><label>分子 <select id="molecule"></select></label><div class="compare"><div id="structure" aria-label="可选择质子群的分子结构"></div><div><svg id="spectrum" viewBox="0 0 650 280" role="img" aria-label="教学模拟谱与选中峰组"></svg><p>点击结构上的圈或峰组标签，与下方表格联动。</p></div></div><details><summary>查看完整组合图</summary><img id="nmr" class="nmr" alt="分子结构与 NMR 峰对应"></details><div class="table-wrap"><table><thead><tr><th>标签</th><th>Atom-map ID</th><th>δ / ppm</th><th>质子数</th><th>裂分</th></tr></thead><tbody id="mapping"></tbody></table></div><p id="groupInfo" aria-live="polite"></p><a id="nmrVector">下载组合图 SVG</a></section>
-<footer>数据、参考图与适用范围：<a href="../reader/?doc=sources">来源说明</a> · <a href="../reader/?doc=4.6#练习与结果核对">练习与核对</a></footer></main><script src="nmr-interaction.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>科研绘图工作台</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lesson="home">
+  <header>
+    <div class="header-title">
+      <span class="eyebrow">LESSON 04 · 单元 B</span>
+      <h1 id="page-title">科研绘图工作台</h1>
+    </div>
+    <nav class="lesson-nav" aria-label="节次切换">
+      <a href="?lesson=4.5" data-lesson-link="4.5">4.5 Nature 图解析</a>
+      <a href="?lesson=4.6" data-lesson-link="4.6">4.6 Matplotlib 复原</a>
+      <a href="?lesson=4.7" data-lesson-link="4.7">4.7 核磁与分子</a>
+      <a href="?lesson=4.8" data-lesson-link="4.8">4.8 图型与 Seaborn</a>
+      <a href="?lesson=4.9" data-lesson-link="4.9">4.9 连接 Origin</a>
+      <a href="../reader/" class="reader-link">阅读讲义</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="lesson-home" class="lesson-home" aria-label="选择教学节次">
+      <h2>按教学节次打开对应演示</h2>
+      <p class="muted">每节聚焦当前阶段的核心概念与交互，避免无关控件干扰。</p>
+      <div class="lesson-cards">
+        <a class="lesson-card" href="?lesson=4.5" data-lesson-link="4.5">
+          <span class="card-tag">4.5</span>
+          <strong>Nature 图片解析与组件</strong>
+          <span>放大查看Nature Fig. 1b 子图，点击组件按钮高亮定位 画布、绘图区、X/Y 轴、刻度、轴标、曲线、图例与插图。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.6" data-lesson-link="4.6">
+          <span class="card-tag">4.6</span>
+          <strong>Matplotlib 复原与调试</strong>
+          <span>使用作者 Source Data 实时预览调参，体验常见绘图错误与修正，对照 Matplotlib 脚本产物与论文原图并导出配置。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.7" data-lesson-link="4.7">
+          <span class="card-tag">4.7</span>
+          <strong>分子结构与 NMR 谱图标注</strong>
+          <span>切换 3 个教学模拟分子，点击结构上的质子群圈、谱峰或表格行联动对照，查看完整组合图（SVG/PNG）。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.8" data-lesson-link="4.8">
+          <span class="card-tag">4.8</span>
+          <strong>图型、Colorbar 与 Seaborn 图库</strong>
+          <span>对比连续数值 Colorbar 与离散类别图例，调节映射范围，并浏览随课 Seaborn 模拟示例图库。</span>
+        </a>
+        <a class="lesson-card" href="?lesson=4.9" data-lesson-link="4.9">
+          <span class="card-tag">4.9</span>
+          <strong>连接 Origin 绘图</strong>
+          <span>了解 Windows Python 通过 originpro 写入 Origin 工作表并出图的流程，查看脚本入口与源数据导出。</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4.5: Nature Figure Analysis -->
+    <section id="pane-45" class="lesson-pane">
+      <div class="section-head">
+        <div>
+          <h2>Nature 子图解析（Fig. 1b）</h2>
+          <p class="muted">点击右侧组件按钮，在原图对应区域高亮定位并查看作用说明；支持滚轮或按钮放大查看细节。</p>
+        </div>
+        <div class="zoom-group" role="group" aria-label="原图缩放">
+          <button type="button" class="secondary" id="fig-zoom-out" aria-label="缩小">－</button>
+          <span id="fig-zoom-level" class="zoom-badge">1.0×</span>
+          <button type="button" class="secondary" id="fig-zoom-in" aria-label="放大">＋</button>
+          <button type="button" class="secondary" id="fig-zoom-reset">恢复子图</button>
+        </div>
+      </div>
+      <div class="split-2col">
+        <div class="fig-stage-wrap">
+          <canvas id="fig-canvas" aria-label="Nature Fig. 1b 子图与组件高亮画布"></canvas>
+          <p class="muted">来源：<code>references/glassy-fig1.png</code>的 b 面板（710 × 525 px 裁切视图，Nature 2024）。放大后可拖动平移视野。</p>
+        </div>
+        <aside class="panel-box">
+          <h3>选择图表组件</h3>
+          <div id="parts-list" class="parts-grid" role="group" aria-label="图表组件"></div>
+          <div id="part-explain" class="explain-box" aria-live="polite">选择组件查看说明。</div><h4>Matplotlib 写法</h4><pre><code id="part-code"></code></pre><p class="muted">以上代码用于认识接口；位置与范围是重绘示例，并非作者原始代码。</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4.6: Matplotlib Reproduction & Debugging -->
+    <section id="pane-46" class="lesson-pane">
+      <div class="section-head">
+        <div>
+          <h2>作者 Source Data 重绘与调试</h2>
+          <p class="muted">左侧为浏览器 Canvas 实时教学预览，实际论文风格成图由本地 Python Matplotlib 脚本生成（见下方产物对照）。</p>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="download">导出绘图需求 JSON</button>
+          <button type="button" class="secondary" id="reset">恢复默认</button>
+        </div>
+      </div>
+
+      <div class="split-2col">
+        <div>
+          <canvas id="chart" width="900" height="540" aria-label="PAA-PP 应力应变曲线实时预览"></canvas>
+          <p id="provenance" class="muted"></p>
+        </div>
+        <aside class="panel-box">
+          <h3>样式与调试控件</h3>
+          <div class="debug-presets" role="group" aria-label="调试预设">
+            <button type="button" class="secondary debug-btn active" data-preset="normal">正常默认</button>
+            <button type="button" class="secondary debug-btn" data-preset="no-units">漏写单位</button>
+            <button type="button" class="secondary debug-btn" data-preset="bad-legend">图例遮挡</button>
+            <button type="button" class="secondary debug-btn" data-preset="bad-ylim">错误轴范围</button>
+          </div>
+          <p id="debug-note" class="explain-box" aria-live="polite">当前为正常参数：贴近 Fig. 1b 默认样式，含物理单位、右上角图例、左上角插图与完整 0–80 MPa 范围。</p>
+
+          <div class="control-grid">
+            <label>快捷主线宽 <output id="widthValue">1.6</output>
+              <input id="width" type="range" min="0.5" max="5" step="0.1" value="1.6">
+            </label>
+            <label>快捷配色
+              <select id="palette">
+                <option value="color">Fig. 1b 原图配色</option>
+                <option value="gray">灰度 + 线型</option>
+              </select>
+            </label>
+          </div>
+          <div id="config-groups" class="config-groups" aria-label="完整组件配置表单"></div>
+          <p class="muted">导出 <code>plot-request.json</code> 后可运行：<code>python scripts/reproduce_figure.py --settings plot-request.json --out outputs/custom</code> 输出 SVG/PNG（或在 Notebook 调用 <code>default_config</code> / <code>load_config</code> / <code>render</code>）。</p>
+        </aside>
+      </div>
+
+      <div class="compare-block">
+        <h3>真实 Matplotlib 产物 vs Nature 原图对照</h3>
+        <div class="compare-grid">
+          <figure>
+            <figcaption>真实 Matplotlib 矢量重绘（<code>assets/01_stress_strain.svg</code>）</figcaption>
+            <img id="mpl-result" src="../assets/01_stress_strain.svg" alt="Matplotlib 生成的应力应变曲线与插图">
+          </figure>
+          <figure>
+            <figcaption>Nature 原图（Fig. 1b）</figcaption>
+            <img id="nature-ref" src="../references/glassy-fig1b.png" alt="Nature Fig. 1b 子图参考">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4.7: Molecular Structure & NMR Annotation -->
+    <section id="pane-47" class="lesson-pane">
+      <div class="section-head">
+        <div>
+          <h2>分子结构与 NMR 谱图标注</h2>
+          <p id="nmr-subtitle" class="muted">默认展示 NP-MRD 真实实测 ¹H NMR 谱（乙酸乙酯，700 MHz H₂O，65536 点），并可切换教学模拟样例对照。</p>
+        </div>
+        <div class="nmr-toolbar">
+          <span id="nmr-kind-badge" class="badge-exp">实测数据</span>
+          <label class="inline-molecule">选择样例
+            <select id="molecule"></select>
+          </label>
+        </div>
+      </div>
+
+      <p id="nmr-provenance" class="muted"></p>
+
+      <div class="compare-grid">
+        <div class="panel-box">
+          <h3>分子结构（点击原子或归属字母）</h3>
+          <div id="structure" aria-label="可选择质子群的分子结构"></div>
+        </div>
+        <div class="panel-box">
+          <div class="sub-head">
+            <h3 id="spectrum-heading">¹H NMR 谱</h3>
+            <div id="nmr-range-controls" class="zoom-group" role="group" aria-label="化学位移显示范围">
+              <button type="button" class="secondary active" id="nmr-range-focus">聚焦 0–5 ppm</button>
+              <button type="button" class="secondary" id="nmr-range-full">查看全谱</button>
+            </div>
+          </div>
+          <svg id="spectrum" viewBox="0 0 650 280" role="img" aria-label="NMR 谱与选中峰组"></svg>
+          <p id="groupInfo" class="explain-box" aria-live="polite">点击结构上的归属字母、谱峰或下方表格行，查看质子群映射。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标签</th>
+              <th>Atom-map ID</th>
+              <th>δ / ppm</th>
+              <th>质子数</th>
+              <th>裂分</th>
+            </tr>
+          </thead>
+          <tbody id="mapping"></tbody>
+        </table>
+      </div>
+
+      <details id="nmr-raw-ref" class="nmr-combined" hidden>
+        <summary>查看数据库原始谱图（source_spectrum）</summary>
+        <div class="nmr-actions">
+          <a id="nmr-raw-link" target="_blank" rel="noopener">在新窗口打开原始谱图 ↗</a>
+        </div>
+        <img id="nmr-raw-img" class="nmr" alt="数据库原始 ¹H NMR 谱图">
+      </details>
+
+      <details id="nmr-source-ref" class="nmr-combined">
+        <summary>查看数据库质量报告（NP-MRD quality-report.svg）</summary>
+        <div class="nmr-actions">
+          <a id="nmr-quality-link" href="../references/nmr-experimental/quality-report.svg" target="_blank" rel="noopener">在新窗口打开数据库质量报告 ↗</a>
+        </div>
+        <img id="nmr-source-img" class="nmr" src="../references/nmr-experimental/quality-report.svg" alt="NP-MRD 数据库质量报告">
+      </details>
+
+      <details class="nmr-combined">
+        <summary>查看随课脚本生成的完整组合图（PNG / SVG）</summary>
+        <div class="nmr-actions">
+          <a id="nmrVector" download>下载组合图 SVG</a>
+          <a id="nmrCsv" href="../data/ethyl-acetate-experimental.csv" download hidden>下载实测 65536 点 CSV</a>
+        </div>
+        <img id="nmr" class="nmr" alt="分子结构与 NMR 峰对应组合图">
+      </details>
+    </section>
+
+    <!-- 4.8: Plot Types, Colorbar vs Legend & Seaborn Gallery -->
+    <section id="pane-48" class="lesson-pane">
+      <div class="section-head">
+        <div>
+          <h2>散点映射：连续 Colorbar vs 离散图例</h2>
+          <p class="muted">以下交互使用随课模拟教学数据（<code>data/teaching.json</code>）：连续数值用 Colorbar 映射颜色，离散分组用 Legend 图例区分。</p>
+        </div>
+      </div>
+
+      <div class="split-2col">
+        <div>
+          <canvas id="cb-canvas" width="820" height="420" aria-label="连续 Colorbar 与离散图例交互散点图"></canvas>
+        </div>
+        <aside class="panel-box">
+          <h3>调节 Colorbar 映射范围</h3>
+          <p class="muted">改变 <code>vmin</code> / <code>vmax</code> 会重新映射每个散点的颜色，但不会修改数据点本身的坐标与数值。</p>
+          <label>下限 vmin <output id="vminValue">-4.0</output>
+            <input id="cb-vmin" type="range" min="-5" max="5" step="0.1" value="-4">
+          </label>
+          <label>上限 vmax <output id="vmaxValue">4.0</output>
+            <input id="cb-vmax" type="range" min="-4.9" max="6" step="0.1" value="4">
+          </label>
+          <button type="button" class="secondary" id="cb-reset">重置范围 (-4.0 – 4.0)</button>
+          <p id="cb-clip-note" class="muted">当前范围完整覆盖散点 y 值（约 -3.7 – 3.1 模拟 a.u.）。</p>
+          <div class="explain-box">
+            <strong>核心区别</strong>
+            <p>Colorbar 表示<strong>连续数值</strong>（此处颜色对应散点的 y 值，单位：模拟 a.u.）；Legend 图例表示<strong>离散类别</strong>（如 A/B/C 三组样品，顺序可调换）。</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="gallery-section">
+        <h3>随课 Matplotlib 常见图型示例（模拟教学数据）</h3>
+        <div class="mpl-gallery-grid">
+          <figure>
+            <figcaption>散点与线性拟合（<code>assets/03_scatter_fit.png</code>）</figcaption>
+            <img src="../assets/03_scatter_fit.png" alt="散点与线性拟合示例">
+          </figure>
+          <figure>
+            <figcaption>分组统计与箱线图（<code>assets/04_group_statistics.png</code>）</figcaption>
+            <img src="../assets/04_group_statistics.png" alt="分组统计与箱线图示例">
+          </figure>
+          <figure>
+            <figcaption>矩阵热图与 Colorbar（<code>assets/05_heatmap.png</code>）</figcaption>
+            <img src="../assets/05_heatmap.png" alt="热图与 Colorbar 示例">
+          </figure>
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <div class="section-head">
+          <div>
+            <h3>Seaborn 随课示例图库（模拟教学数据）</h3>
+            <p class="muted">预生成的离线示例图与对应简洁调用代码，均使用模拟教学数据（非真实实验样本）。</p>
+          </div>
+        </div>
+        <p id="seaborn-status" class="muted"></p>
+        <div id="seaborn-grid" class="seaborn-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4.9: Origin Connection -->
+    <section id="pane-49" class="lesson-pane">
+      <div class="section-head">
+        <div>
+          <h2>用 Python 连接 Origin（可选工作流）</h2>
+          <p class="muted">在已有 Windows Origin 环境下，可通过官方 <code>originpro</code> 包将 Python 整理好的数据直接写入 Origin 工作表并出图。</p>
+        </div>
+      </div>
+
+      <div class="flow-steps" aria-label="Origin 连接流程">
+        <div class="flow-step"><span>1</span><strong>Windows Python</strong><small>读取并整理数据</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>2</span><strong>originpro</strong><small>建立会话连接</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>3</span><strong>Origin 工作表 / 图</strong><small>写入列与单位并作图</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span>4</span><strong>保存项目</strong><small>输出 .opju 与图片</small></div>
+      </div>
+
+      <div class="notice-warn" role="note">
+        <strong>环境与连接说明</strong>：本工作台运行在浏览器离线环境中，<strong>未连接 Origin 也不伪装已连接</strong>。实际运行 <code>scripts/origin_demo.py</code> 需要 <strong>Windows 系统 + 已安装并授权的 Origin 2021+</strong> 以及 <code>originpro</code> 包；本机未验证连接。
+      </div>
+
+      <div class="split-2col origin-cards">
+        <div class="panel-box">
+          <h3>随课脚本入口</h3>
+          <p class="muted">在 Windows 终端进入 <code>lesson04/plotting</code> 目录运行：</p>
+          <pre><code>python scripts/origin_demo.py</code></pre>
+          <p class="muted">脚本读取 <code>data/glassy.json</code> 第一条曲线，新建工作表 <code>Lesson04 source data</code>，填入 <code>Strain (mm/mm)</code> 与 <code>Stress (MPa)</code> 后生成折线图并保存到 <code>outputs/origin/stress-strain.opju</code>。</p>
+        </div>
+        <div class="panel-box">
+          <h3>源数据预览与 CSV 导出</h3>
+          <p class="muted">源数据路径：<code>data/glassy.json</code>（曲线 0：PAA-PP 5.0 M）。可导出 CSV 以便直接导入 Origin 工作表：</p>
+          <button type="button" id="download-origin-csv">下载示例源数据 CSV</button>
+          <p id="origin-csv-info" class="muted"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>离线教学工作台 · 论文数据与模拟教学数据均已标明来源 · <a href="../reader/">返回讲义阅读器</a></footer>
+  <script src="nmr-interaction.js"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

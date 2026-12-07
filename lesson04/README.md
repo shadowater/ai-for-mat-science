@@ -8,7 +8,7 @@
 
 **[进入颗粒识别教学包](particles/README.md)**
 
-已提供 Markdown 讲义、章节阅读器、教师手册、3 个真实案例、四个分节交互界面和测量脚本；思考题、操作练习和核对答案直接放在讲义中。基础练习无需安装 Cellpose 或使用 GPU。
+已提供 Markdown 讲义、章节阅读器、3 个真实案例、四个分节交互界面和测量脚本；思考题、操作练习和核对答案直接放在讲义中。基础练习无需安装 Cellpose 或使用 GPU。
 
 在 `lesson04/particles` 目录运行 `python -m http.server 8004 --bind 127.0.0.1`，打开 `http://localhost:8004/reader/`。
 
@@ -16,7 +16,7 @@
 
 **[进入科研绘图教学包](plotting/README.md)**
 
-已提供 Nature 化学材料图例、作者 Source Data 重绘、Matplotlib 多图型示例、带结构与峰对应标注的 NMR 自动绘图、讲义、章节阅读器、参考图册和交互工作台。最后简要介绍 Seaborn 与 Agent 调用 Origin。
+已提供 Nature 化学材料图例、作者 Source Data 重绘、Matplotlib 复原调试、核磁与分子联动、散点/colorbar 与 Seaborn 图库，以及 Origin 连接简介；五份讲义配五个演示界面。
 
 在 `lesson04/plotting` 目录运行 `python -m http.server 8005 --bind 127.0.0.1`，打开 `http://localhost:8005/reader/`。与单元 A 不存在数据或完成顺序依赖。
 
@@ -36,6 +36,8 @@
 | 4.2 图像处理与逐像素分割 | [阅读讲义](particles/4.2_image_segmentation.md) |
 | 4.3 Cellpose 与实际分割输出 | [阅读讲义](particles/4.3_cellpose_outputs.md) |
 | 4.4 颗粒计数、测量与边缘筛除 | [阅读讲义](particles/4.4_particle_measurement.md) |
-| 4.5 科研图的要素与 Matplotlib 入门 | [阅读讲义](plotting/4.5_scientific_plotting.md) |
-| 4.6 图型选择、配色与绘图工具 | [阅读讲义](plotting/4.6_plot_types.md) |
-| 4.7 分子结构与 NMR 谱图标注 | [阅读讲义](plotting/4.7_nmr_annotation.md) |
+| 4.5 Nature 图片解析与图像组件 | [阅读讲义](plotting/4.5_nature_figure.md) |
+| 4.6 Matplotlib 复原与调试 | [阅读讲义](plotting/4.6_matplotlib_reproduction.md) · [Notebook](plotting/4.6_matplotlib_reproduction.ipynb) |
+| 4.7 核磁谱图与分子结构 | [阅读讲义](plotting/4.7_nmr_annotation.md) · [Notebook](plotting/4.7_nmr_composition.ipynb) |
+| 4.8 其他图型、colorbar 与 Seaborn | [阅读讲义](plotting/4.8_plot_types_seaborn.md) |
+| 4.9 连接 Origin：简单了解 | [阅读讲义](plotting/4.9_origin_connection.md) |

@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "source": "data/glassy.json",
+  "kind": "publisher_source_data",
+  "source_sha256": "96981ec7bd77d2487b2d54facfa6c0a1cb0ea8ac1d5d591ab4de976aed28d90d",
+  "figure": {
+    "width_in": 7.1,
+    "height_in": 5.25,
+    "dpi": 150,
+    "facecolor": "#ffffff"
+  },
+  "axes": {
+    "left": 0.140845,
+    "bottom": 0.158095,
+    "width": 0.701408,
+    "height": 0.765714,
+    "facecolor": "#ffffff"
+  },
+  "xlim": [
+    0.0,
+    7.0
+  ],
+  "ylim": [
+    0.0,
+    80.0
+  ],
+  "ticks": {
+    "x": {
+      "step": 1.0,
+      "direction": "in",
+      "length_pt": 4.0,
+      "width_pt": 1.0,
+      "labelsize_pt": 17.0,
+      "color": "#111111",
+      "pad_pt": 4.0
+    },
+    "y": {
+      "step": 20.0,
+      "direction": "in",
+      "length_pt": 4.0,
+      "width_pt": 1.0,
+      "labelsize_pt": 17.0,
+      "color": "#111111",
+      "pad_pt": 4.0
+    }
+  },
+  "labels": {
+    "font_family": "Nimbus Sans",
+    "x": {
+      "text": "Strain",
+      "unit": "mm mm$^{-1}$",
+      "show_unit": true,
+      "fontsize_pt": 17.0,
+      "color": "#111111",
+      "pad_pt": 6.0
+    },
+    "y": {
+      "text": "Stress",
+      "unit": "MPa",
+      "show_unit": true,
+      "fontsize_pt": 17.0,
+      "color": "#111111",
+      "pad_pt": 26.0
+    }
+  },
+  "curves": [
+    {
+      "concentration_M": 5.0,
+      "label": "PAA-PP-5.0 M",
+      "color": "#009E73",
+      "linewidth": 1.4,
+      "linestyle": "-",
+      "visible": true
+    },
+    {
+      "concentration_M": 5.5,
+      "label": "PAA-PP-5.5 M",
+      "color": "#0072B2",
+      "linewidth": 1.4,
+      "linestyle": "-",
+      "visible": true
+    },
+    {
+      "concentration_M": 6.0,
+      "label": "PAA-PP-6.0 M",
+      "color": "#56B4E9",
+      "linewidth": 1.4,
+      "linestyle": "-",
+      "visible": true
+    },
+    {
+      "concentration_M": 6.5,
+      "label": "PAA-PP-6.5 M",
+      "color": "#D55E00",
+      "linewidth": 1.4,
+      "linestyle": "-",
+      "visible": true
+    }
+  ],
+  "legend": {
+    "show": true,
+    "x": 1.175,
+    "y": 0.97,
+    "fontsize_pt": 17.0,
+    "frameon": false,
+    "handlelength": 1.1,
+    "handletextpad": 0.35,
+    "borderaxespad": 0.0,
+    "labelspacing": 0.05
+  },
+  "inset": {
+    "show": true,
+    "bounds": [
+      0.2289,
+      0.5398,
+      0.502,
+      0.5
+    ],
+    "xlim": [
+      0.0,
+      0.3
+    ],
+    "ylim": [
+      0.0,
+      80.0
+    ],
+    "linewidth": 1.4,
+    "xticks": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "yticks": [
+      0.0,
+      20.0,
+      40.0,
+      60.0,
+      80.0
+    ],
+    "tick_labelsize_pt": 17.0,
+    "show_labels": true,
+    "xlabel": "Strain (mm mm$^{-1}$)",
+    "ylabel": "Stress (MPa)",
+    "label_fontsize_pt": 17.0
+  },
+  "spines": {
+    "top": false,
+    "right": false,
+    "left": true,
+    "bottom": true,
+    "linewidth": 1.0,
+    "color": "#111111"
+  },
+  "panel_label": {
+    "show": true,
+    "text": "b",
+    "x": -0.2,
+    "y": 0.98,
+    "fontsize_pt": 23.0,
+    "weight": "bold",
+    "color": "#111111"
+  }
+}

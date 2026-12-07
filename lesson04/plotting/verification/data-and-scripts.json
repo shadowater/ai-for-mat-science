@@ -42,6 +42,9 @@
   "imported_csv_roundtrip": true,
   "invalid_map_rejected": true,
   "nonmonotonic_ppm_rejected": true,
-  "reference_hashes": 12,
+  "reference_hashes": 13,
+  "experimental_nmr_points_compared": 65536,
+  "experimental_nmr_source_hashes": 4,
+  "seaborn_examples": 6,
   "origin": "syntax only; no installed Origin session tested"
 }

@@ -1,0 +1,24 @@
+Compound Name: Ethyl acetate
+NP-MRD ID: NP0000932
+Literature Reference: PMID: 32656615
+Genus: 
+Species: 
+Physical State of Compound: NA
+Melting Point: 
+Boiling Point: 
+Solvent: H2O
+Spectrum Type: 1D-1H
+Spectrometer Frequency: 700 MHz
+Temperature: 20
+Chemical Shift Reference: DSS
+Atom Type,Atom No,Predicted Shift(ppm),Actual Shift(ppm),Predicted Multiplet Type,Actual Multiplet Type,Predicted J coupling(Hz),Actual J coupling(Hz)
+H,7,1.2,1.24,t,t,6.7,7.2
+H,8,1.2,1.24,t,t,6.7,7.2
+H,9,1.2,1.24,t,t,6.7,7.2
+H,10,4.1,4.13,q,q,6.7,7.2
+H,11,4.1,4.13,q,q,6.7,7.2
+H,12,1.97,2.07,s,s,NA,NA
+H,13,1.97,2.07,s,s,NA,NA
+H,14,1.97,2.07,s,s,NA,NA
+Spectral File/s: 
+"Ethylacetate.zip (1D-1H, H2O, DSS)"

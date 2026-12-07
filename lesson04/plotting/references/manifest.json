@@ -82,5 +82,12 @@
     "downloaded": "2026-12-06",
     "sha256": "8114c9891cee084c042599e799b1a04caa6ba7034317d32d1a8fa5b12eb782cb",
     "modified": false
+  },
+  {
+    "file": "glassy-fig1b.png",
+    "derived_from": "glassy-fig1.png",
+    "modification": "Crop Fig. 1b at (0, 640, 710, 1165); no resampling or recoloring.",
+    "modified": true,
+    "sha256": "5d0ea988670a764a5441477e64b750cb29825de3f7a1a021360144e3ebdc08b4"
   }
 ]

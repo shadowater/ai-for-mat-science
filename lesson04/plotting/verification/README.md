@@ -1,26 +1,25 @@
 # 验证范围
 
-此目录是维护者的验证记录，授课内容见上级讲义。
+本目录保存维护记录，课堂入口见 [README](../README.md)。
 
-- `data-and-scripts.json`：作者工作簿与提取数据逐点比较，共 1329 个 XY 对和 35 个性质数值；3 个分子的 map ID 与质子数；模拟峰组积分；CSV 导入往返；非法 map 和非单调 ppm 的拒绝；12 个参考文件 SHA-256；Python 脚本语法。
-- `environment.txt`：实际运行绘图库与 RDKit 的版本。原始构建环境为 Python 3.12.11 / Windows；2026-12-06 的数据与脚本复验使用 Python 3.14.4 / WSL，包版本见当前 environment.txt。
-- `browser.json`：Chromium 下 7 种图型、3 个分子、9 篇阅读器文档（包含参考图册与课程首页，逐一核对标题）、控件与 JSON 下载、390 px 移动端宽度。
+- `data-and-scripts.json`：作者数据与工作簿逐点核对（1329 个 XY 对、35 个性质值）、NMR 原子映射与积分、CSV 读取及非法输入、素材校验值、Python 语法与预生成图片存在性。
+- `environment.txt`：本机验证使用的 Python 包版本。
+- `browser.json`：当前前端路由、图片与交互、阅读器及窄屏检查，以报告中逐项结果为准。
+- `verify_settings.py`：网页下载配置实际作用于 Matplotlib 的组件样式，并拒绝非法配置。
 
-维护者先在 `lesson04/scripts` 执行 `npm install` 和 `npx playwright install chromium`，再在本单元目录运行：
+维护者在本单元目录运行：
 
-```powershell
+```bash
 python scripts/verify.py
-# 在另一个终端启动根目录 HTTP 服务 8005 后：
+python scripts/verify_settings.py
+# 先启动 HTTP 8005 服务，并安装 lesson04/scripts 的 Playwright 依赖
 node scripts/verify_browser.cjs
 ```
 
+Seaborn 示例重建：`python scripts/seaborn_demo.py --out assets`，同步生成 `data/seaborn_gallery.json`。修改讲义后运行 `python reader/build_content.py`。
 
-**边界**：Origin 只做代码语法和官方接口检查，没有本机授权软件连接记录；教学 NMR 谱为一阶模拟，结构映射核对不等于未知物自动归属。没有把未获取的论文原始数据或仪器 FID 冒充成已验证输入。Chromium 检查不代表验证所有浏览器。
+配套 `4.6_matplotlib_reproduction.ipynb` 已执行全部 18 个代码单元格，核对 1,329 个点并导出 PNG/SVG/PDF；Notebook 保留本次运行结果。修改绘图配置接口后，需要重新从头运行 Notebook。
 
-## 本次阅读器与交互修复
+`python scripts/prepare_experimental_nmr.py` 核对实测谱 65,536 个点、横轴端点及 CSV/JSON 无损往返，并重新生成实测组合图。原始 nmrML、JCAMP、实验归属和质量报告的 SHA-256 保存在 `references/nmr-experimental/provenance.json`。
 
-阅读器新增按小节聚焦、字号与位置记忆、键盘切换、403/file:// 回退；全部小节图片通过浏览器检查。参考图册不再回退为课堂讲义。NMR 三个案例的全部标签已验证结构、峰组、表格双向联动。
-
-维护者修改结构 SVG/MOL 后运行 `python scripts/build_nmr_links.py` 更新并核对网页原子映射。`python scripts/verify_settings.py` 验证导出的配置实际改变 Matplotlib 图中的线宽、字号、配色、图例、单位，保留源曲线点数并拒绝非法配置。
-
-2026-12-07：实跑练习中的配置副本流程，map 99 被拒绝，恢复 map 5 并将标签改为 B 后正确输出；同一配置导入生成的 CSV 成功，源配置 SHA-256 不变。跨课程导航在 8014/8015 自定义端口验证，包括另一单元阅读器、第二/三课本地文件、全部本地链接；普通 HTTP 服务的在线仓库回退也已核对。导航回归脚本位于 `lesson04/scripts/verify_navigation.cjs`。
+Origin 仅做语法与官方接口核查，未在有授权 Origin 的机器上实测。浏览器结果仅覆盖实际运行的 Chromium；NMR 模拟谱验证不等于未知结构自动归属。

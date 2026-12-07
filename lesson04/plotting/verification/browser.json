@@ -1,13 +1,15 @@
 {
   "status": "passed",
-  "gallery_cases": 7,
-  "nmr_cases": 3,
-  "reader_documents": 9,
-  "chapter_focus": true,
-  "markdown_fallback": true,
-  "nmr_linkage": true,
-  "settings_download": true,
-  "mobile_width": 390,
+  "checks": [
+    "Default /demos/ entry shows 5-lesson navigation cards including NMR",
+    "4.5: Nature Fig. 1b only, Mask highlight (no box), 15 components, X/Y APIs and zoom/reset",
+    "4.6: glassy.json preview, full independent schema v2 form controls, debug presets, Matplotlib vs Nature, export",
+    "4.7: all three molecular structures, simulated spectra and group mappings",
+    "4.8: Colorbar range mapping, Matplotlib examples, and 6 Seaborn synthetic gallery cards",
+    "4.9: Origin workflow, honest unconnected notice, origin_demo.py entry & CSV download",
+    "Reader: 5 lesson documents, block navigation, offline fallback & matching demo links",
+    "390px responsive layout without horizontal page overflow"
+  ],
   "page_errors": [],
   "failed_requests": []
 }

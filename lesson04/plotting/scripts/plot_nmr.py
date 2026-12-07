@@ -42,16 +42,23 @@ def spectrum(case):
 def structure(case,out):
     mol,maps=validate(case);rdDepictor.Compute2DCoords(mol)
     idxs=[];colors={}
-    for g,color in zip(case['groups'],COLORS):
-        rgb=tuple(int(color[k:k+2],16)/255 for k in [1,3,5])
+    for g in case['groups']:
         for n in g['atom_maps']:
-            idx=maps[n];mol.GetAtomWithIdx(idx).SetProp('atomNote',g['label']);idxs.append(idx);colors[idx]=rgb
+            idx=maps[n];mol.GetAtomWithIdx(idx).SetProp('atomNote',g['label']);idxs.append(idx);colors[idx]=(0,0,0,0)
     for a in mol.GetAtoms():a.SetAtomMapNum(0)
     for ext,cls in [('svg',rdMolDraw2D.MolDraw2DSVG),('png',rdMolDraw2D.MolDraw2DCairo)]:
-        draw=cls(650,260);draw.drawOptions().annotationFontScale=.9
+        draw=cls(650,260)
+        opts=draw.drawOptions()
+        opts.annotationFontScale=.9
+        opts.singleColourBonds=True
+        opts.fillHighlights=False
         draw.DrawMolecule(mol,highlightAtoms=idxs,highlightAtomColors=colors);draw.FinishDrawing()
         content=draw.GetDrawingText();p=out/f"{case['id']}_structure.{ext}"
-        p.write_text(content,encoding='utf8') if ext=='svg' else p.write_bytes(content)
+        if ext=='svg':
+            lines=[line.rstrip() for line in content.splitlines()]
+            p.write_text('\n'.join(lines)+'\n',encoding='utf8')
+        else:
+            p.write_bytes(content)
     Chem.MolToMolFile(Chem.MolFromSmiles(case['smiles']),str(out/f"{case['id']}.mol"))
     return Image.open(out/f"{case['id']}_structure.png")
 
