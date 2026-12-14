@@ -1,38 +1,22 @@
 {
-  "home": [
-    "课程入口",
-    "README.md"
-  ],
   "lecture": [
-    "4.5 科研图的要素与 Matplotlib 入门",
-    "4.5_scientific_plotting.md"
+    "4.5 Nature 图片解析与图像组件",
+    "4.5_nature_figure.md"
   ],
   "4.6": [
-    "4.6 图型选择、配色与绘图工具",
-    "4.6_plot_types.md"
+    "4.6 Matplotlib 复原与调试",
+    "4.6_matplotlib_reproduction.md"
   ],
   "4.7": [
-    "4.7 分子结构与 NMR 谱图标注",
+    "4.7 核磁谱图与分子结构",
     "4.7_nmr_annotation.md"
   ],
-  "setup": [
-    "环境配置",
-    "环境配置.md"
+  "4.8": [
+    "4.8 其他图型、colorbar 与 Seaborn",
+    "4.8_plot_types_seaborn.md"
   ],
-  "teacher": [
-    "教师手册与答案",
-    "教师手册.md"
-  ],
-  "sources": [
-    "素材来源",
-    "来源说明.md"
-  ],
-  "references": [
-    "参考图册",
-    "参考图册.md"
-  ],
-  "course": [
-    "第四课首页",
-    "../README.md"
+  "4.9": [
+    "4.9 连接 Origin：简单了解",
+    "4.9_origin_connection.md"
   ]
 }

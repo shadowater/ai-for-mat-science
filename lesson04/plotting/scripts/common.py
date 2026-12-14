@@ -16,9 +16,14 @@ def style():
       'lines.linewidth':1.5,'xtick.direction':'out','ytick.direction':'out',
       'legend.frameon':False,'savefig.dpi':300,'svg.fonttype':'none','pdf.fonttype':42})
 
-def save(fig, name, out=None):
+def save(fig, name, out=None, tight=True):
     out = Path(out) if out else ROOT/'outputs'
     out.mkdir(parents=True, exist_ok=True)
+    kw = {'bbox_inches': 'tight', 'facecolor': 'white'} if tight else {'facecolor': fig.get_facecolor()}
     for ext in ['png','svg','pdf']:
-        fig.savefig(out/f'{name}.{ext}', bbox_inches='tight', facecolor='white')
+        target = out/f'{name}.{ext}'
+        fig.savefig(target, **kw)
+        if ext == 'svg':
+            lines = [line.rstrip() for line in target.read_text(encoding='utf8').splitlines()]
+            target.write_text('\n'.join(lines) + '\n', encoding='utf8')
     plt.close(fig)

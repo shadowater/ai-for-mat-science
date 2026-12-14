@@ -1,0 +1,91 @@
+{
+  "id": "ethyl-acetate-experimental",
+  "structure_id": "ethyl-acetate",
+  "name": "Ethyl acetate · 实测",
+  "kind": "experimental",
+  "nucleus": "1H",
+  "frequency_MHz": 700,
+  "solvent": "H2O",
+  "reference": "DSS",
+  "instrument": "Bruker/Topspin",
+  "database_id": "NP0000932",
+  "submission_id": 433,
+  "source_url": "https://np-mrd.org/natural_products/433/submission_spectrum_view?spectrum_id=265&spectrum_type=real",
+  "source_author": "NP-MRD",
+  "literature_reference": "PMID: 32656615",
+  "retrieved": "2026-12-07",
+  "license": "CC BY-NC 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "license_statement_url": "https://np-mrd.org/about",
+  "quality_report": "references/nmr-experimental/quality-report.svg",
+  "source_nmrml": "references/nmr-experimental/ethyl-acetate.nmrML",
+  "source_jcamp": "references/nmr-experimental/ethyl-acetate.jdx",
+  "source_assignments": "references/nmr-experimental/chemical-shifts.csv",
+  "point_count": 65536,
+  "intensity_unit": "a.u. (nmrML export)",
+  "groups": [
+    {
+      "label": "a",
+      "atom_maps": [
+        1
+      ],
+      "ppm": 2.07,
+      "nH": 3,
+      "multiplicity": "s",
+      "J_Hz": 0,
+      "region_ppm": [
+        2.02,
+        2.12
+      ],
+      "source_hydrogen_ids": [
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "label": "b",
+      "atom_maps": [
+        5
+      ],
+      "ppm": 4.13,
+      "nH": 2,
+      "multiplicity": "q",
+      "J_Hz": 7.2,
+      "region_ppm": [
+        4.08,
+        4.18
+      ],
+      "source_hydrogen_ids": [
+        10,
+        11
+      ]
+    },
+    {
+      "label": "c",
+      "atom_maps": [
+        6
+      ],
+      "ppm": 1.24,
+      "nH": 3,
+      "multiplicity": "t",
+      "J_Hz": 7.2,
+      "region_ppm": [
+        1.19,
+        1.29
+      ],
+      "source_hydrogen_ids": [
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "processing": "Decoded the upstream processed nmrML ppm/intensity pairs without smoothing, resampling, baseline correction, or normalization. Display regions are teaching selections; assignments use the source CSV Actual columns.",
+  "source_sha256": {
+    "chemical-shifts.csv": "ecd12e7e518fb18f0de50517d60db0b7fefe65fe661fa2ccf697c4b526ae2910",
+    "ethyl-acetate.jdx": "c2a14022a8c34826fddc229df8f60821ff41d54dfaa1fbe6489759d84b71ecd5",
+    "ethyl-acetate.nmrML": "dd8640119a5b1110269f30c248a8c659dad2b8ae9e69438d3e35fa0f33d8144c",
+    "quality-report.svg": "9506b5def149350fb9d0a182d991faf79a3432d2264aa093447b87b0d3960f33"
+  }
+}

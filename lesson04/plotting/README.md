@@ -1,69 +1,37 @@
-# 第四课 B · 科研绘图与结构–谱图组合
+# 第四课 B：科研绘图
 
-独立教学包，延续课程 3 的「看成果 → 自己拆解 → Agent 实践 → 人工核对」形式。主讲 Matplotlib，最后简要介绍 Seaborn 与 Agent 调用 Origin。建议 90 分钟；60 分钟压缩方案见教师手册。
+[返回第四课首页](../README.md)
 
-## 直接打开
+本单元按“读图 → 复原调试 → 核磁与结构 → 其他图型 → Origin 连接”组织。每份讲义有对应演示，阅读器按小段展示。
 
-- [课堂讲义](4.5_scientific_plotting.md) · [练习与核对](4.7_nmr_annotation.md#练习与结果核对) · [教师手册与答案](教师手册.md)
-- [论文图例与 NMR 参考](参考图册.md) · [环境配置](环境配置.md)
-- [来源与使用说明](来源说明.md) · [核验记录](verification/README.md)
-- [图型与组件工作台](demos/index.html) · [讲义阅读器](reader/index.html)
+## 五份讲义与演示
 
-在本目录启动：
+| 讲义 | 演示 |
+| --- | --- |
+| [4.5 Nature 图片解析与图像组件](4.5_nature_figure.md) | [打开](demos/?lesson=4.5) |
+| [4.6 Matplotlib 复原与调试](4.6_matplotlib_reproduction.md) | [打开](demos/?lesson=4.6) |
+| [4.7 核磁谱图与分子结构](4.7_nmr_annotation.md) | [打开](demos/?lesson=4.7) |
+| [4.8 其他图型、colorbar 与 Seaborn](4.8_plot_types_seaborn.md) | [打开](demos/?lesson=4.8) |
+| [4.9 连接 Origin：简单了解](4.9_origin_connection.md) | [打开](demos/?lesson=4.9) |
 
-```powershell
-python -m http.server 8005 --bind 127.0.0.1
-```
+## 启动
 
-然后打开 <http://localhost:8005/reader/>和 <http://localhost:8005/demos/>。网页已附图像，可离线使用；不能直接双击 HTML 代替 HTTP 服务。
+在本目录运行 `python -m http.server 8005 --bind 127.0.0.1`，打开 [阅读器](http://localhost:8005/reader/) 或 [演示导航](http://localhost:8005/demos/)。课堂图像和数据均随包提供，前端不需要安装绘图库。
 
-## 本课交付
+需要重绘时，按[环境配置](环境配置.md)安装，然后运行：
 
-1. 用 **Nature 原论文 Source Data** 重绘 PAA-PP 凝胶应力–应变曲线与误差条。
-2. 掌握散点、分组统计、热图、堆叠谱线和自由能图的 Matplotlib 表达。
-3. 自动生成乙酸乙酯、乙醇、丙酮的「标注结构 + 标注谱线 + 峰表」组合图。
-4. 用 `ppm,intensity` CSV 和人工确认的结构–峰映射表替换教学模拟数据。
-
-![主案例重绘](assets/01_stress_strain.png)
-
-![结构与谱图](assets/ethyl-acetate_nmr.png)
-
-## 运行脚本
-
-按[环境配置](环境配置.md)安装后，在本目录执行：
-
-```powershell
+```bash
 python scripts/plot_gallery.py
 python scripts/plot_nmr.py
+python scripts/prepare_experimental_nmr.py
 python scripts/seaborn_demo.py
 python scripts/verify.py
 ```
 
-`outputs/` 是学生运行结果，不提交；`assets/` 保存随课发放的已运行参考结果。每个主要示例输出 PNG、SVG、PDF。`data/glassy.json` 是作者数据的可追溯提取；`data/teaching.json` 是固定种子模拟数据；`data/nmr.json` 是明确标注的教学映射和模拟参数。二者不能混称为实验数据。
+[4.6 配套 Notebook](4.6_matplotlib_reproduction.ipynb) 支持逐单元格复原；每项组件修改后立即显示 SVG，最后只导出 SVG。[4.7 分子与核磁组合 Notebook](4.7_nmr_composition.ipynb) 依次演示单独绘制分子 SVG、单独绘制实测谱 SVG、组合为一个 SVG，保留矢量内容。启动方法见[环境配置](环境配置.md#运行-notebook)。
 
-## 教学安排
+网页配置下载为 `plot-request.json` 后，可运行 `python scripts/reproduce_figure.py --settings plot-request.json --out outputs/custom`。网页即时预览由浏览器绘制；Python 输出由 Matplotlib 生成。
 
-| 时间 | 内容 | 学生动作 |
-| --- | --- | --- |
-| 0–15 min | Nature 图例、图的要素 | 拆解 Fig. 1b，写需求 |
-| 15–35 min | Figure/Axes、折线、插图、误差条 | 运行主案例并核对 3 点 |
-| 35–50 min | 不同图型与配色 | 选一种图，解释其统计含义 |
-| 50–75 min | NMR 与分子标注 | 核对 a/b/c，批量生成 3 张组合图 |
-| 75–85 min | Seaborn、Origin | 比较接口，了解外部软件调用 |
-| 85–90 min | 导出和提交 | 提交脚本、图片、映射和核对记录 |
+`assets/` 保存预生成图片，`outputs/` 保存本机运行结果。作者 Source Data、NP-MRD 实测核磁谱、固定种子模拟图型和教学模拟核磁谱分别注明来源，不能混称为实测数据。Origin 仅介绍接口，本机未验证连接。
 
-## 从网页配置到脚本出图
-
-在工作台调整线宽、字号、配色、图例与单位后，将导出的 `plot-request.json` 保存到本单元目录，运行：
-
-```bash
-python scripts/plot_gallery.py --settings plot-request.json --out outputs/custom
-```
-
-配置只应用于 `01_stress_strain`，记录写入 `plot-request.applied.json`；其他图型保持示例设置。网页的 CSS 像素按 0.75 转为绘图点单位，脚本最终输出包含局部插图，不是网页截图。正式科研图应保留单位。NMR 工作台支持点击结构圈、峰组标签或表行进行三方高亮，归属仍来自已有教学映射。
-
-## 章节讲义
-
-- [4.5 科研图的要素与 Matplotlib 入门](4.5_scientific_plotting.md)
-- [4.6 图型选择、配色与绘图工具](4.6_plot_types.md)
-- [4.7 分子结构与 NMR 谱图标注](4.7_nmr_annotation.md)
+[来源与许可](来源说明.md) · [参考图册](参考图册.md)
