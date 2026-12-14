@@ -1,0 +1,60 @@
+\documentclass[journal=jacsat,manuscript=article]{achemso}
+
+\usepackage{amsmath}
+\usepackage[version=4]{mhchem}
+
+\SectionNumbersOn
+
+\author{First Author}
+\affiliation{Department of Chemistry, Example University, City, Country}
+\email{first.author@example.edu}
+
+\author{Second Author}
+\affiliation{Example National Laboratory, City, Country}
+
+\title{Your Paper Title Here}
+
+\begin{document}
+
+\begin{abstract}
+Replace this abstract with a short summary of your work. ACS journals expect a self-contained abstract; check the target journal's author guidelines for the word limit and whether a graphical abstract is required.
+\end{abstract}
+
+\section{Introduction}
+
+Introduce the problem and cite prior work.\cite{pauling1931,zhang2019} The \texttt{achemso} class covers all ACS journals; set the \texttt{journal=} option to the target journal's code.
+
+\section{Results and Discussion}
+
+Chemical formulas use mhchem, e.g. \ce{H2SO4} and \ce{CO2 + H2O -> H2CO3}. Display equations are numbered:
+\begin{equation}
+  \Delta G = \Delta H - T\,\Delta S .
+  \label{eq:gibbs}
+\end{equation}
+
+\begin{table}
+  \caption{Example yields}
+  \label{tab:yields}
+  \begin{tabular}{lcc}
+    \hline
+    Entry & Catalyst & Yield (\%) \\
+    \hline
+    1 & None & 12 \\
+    2 & \ce{Pd(PPh3)4} & 87 \\
+    \hline
+  \end{tabular}
+\end{table}
+
+Refer to Table~\ref{tab:yields} and eq~\ref{eq:gibbs}; use \latin{in situ} via the \verb|\latin| helper.
+
+\section{Conclusion}
+
+Summarize the findings. Ask the agent in the chat to draft sections, balance equations, or format your reference list for you.
+
+\begin{acknowledgement}
+Funding sources and thanks go here.
+\end{acknowledgement}
+
+\bibliography{references}
+
+\end{document}

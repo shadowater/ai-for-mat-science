@@ -20,3 +20,31 @@
 /lesson03/demos/**/ketcher/
 /lesson03/demos/**/dist/
 /lesson03/ketcher/
+
+# 第三课实操时的训练临时目录
+catboost_info/
+
+# 第五课：第三方 Origin MCP 服务（按需克隆，不提交）
+/lesson05/tools/Origin-Pro-MCP/
+
+# 第五课：第三方 Origin 技能与绘图引擎（按需安装，不提交）
+/lesson05/tools/doubaoplot/
+/.claude/skills/doubaoplot/
+
+# 第五课：LaTeX 构建产物（保留在本地，不提交）
+*.aux
+*.log
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+
+# 第五课：安装包与第三方插件（本地保留，不提交）
+/lesson05/miktex&perl/
+/lesson05/zotero/*.xpi

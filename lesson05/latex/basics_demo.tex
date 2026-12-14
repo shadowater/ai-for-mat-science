@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{mhchem}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{mwe} % 仅用于示例图 example-image
+
+\title{LaTeX Basics in 45 Minutes}
+\author{Course Demo}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+This is a paragraph. This is \textit{italic}, this is \textbf{bold}.
+
+A new paragraph starts after a blank line.
+
+\LaTeX{} is typeset with a logo. Use \textsf{sans serif} or \texttt{monospace}.
+
+\section{Mathematics}\label{sec:math}
+Inline math: $\alpha$, $T_{\mathrm{g}}$, and $M_w/M_n$.
+
+Display math:
+\[
+  E = mc^2
+\]
+
+A numbered equation:
+\begin{equation}
+  k = A \exp\left(-\frac{E_a}{RT}\right)
+  \label{eq:arrhenius}
+\end{equation}
+
+Aligned equations:
+\begin{align}
+  q_e &= \frac{q_m K_L C_e}{1 + K_L C_e} \\
+  \frac{C_e}{q_e} &= \frac{1}{q_m K_L} + \frac{C_e}{q_m}
+\end{align}
+
+A matrix and a piecewise function:
+\[
+  \mathbf{A} =
+  \begin{pmatrix}
+    a & b \\
+    c & d
+  \end{pmatrix}
+  \qquad
+  f(x) =
+  \begin{cases}
+    x,  & x \ge 0 \\
+    -x, & x < 0
+  \end{cases}
+\]
+
+Units: \SI{8.3}{cm}, \SI{1.5}{mN/m}, \SI{25}{\celsius}.
+
+\section{Figures and Tables}\label{sec:floats}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{example-image}
+  \caption{An example figure.}
+  \label{fig:example}
+\end{figure}
+
+As shown in Figure~\ref{fig:example}, ...
+
+\begin{table}[htbp]
+  \centering
+  \caption{Processing conditions.}
+  \label{tab:conditions}
+  \begin{tabular}{lcc}
+    \toprule
+    Sample & Thickness (nm) & Stress (kPa) \\
+    \midrule
+    A & 88.0 & 44 \\
+    B & 64.3 & 56 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+See Section~\ref{sec:intro}, Figure~\ref{fig:example},
+Equation~\eqref{eq:arrhenius}, and Table~\ref{tab:conditions}.
+
+\section{Chemistry}\label{sec:chem}
+\ce{H2SO4}, \ce{Fe^{3+}}, \ce{CH3COOH}
+
+\ce{A + B -> C}
+
+Thin films show a depressed glass transition
+temperature~\cite{Keddie_1994}.
+
+\bibliographystyle{plain}
+\bibliography{refs_demo}
+
+\end{document}
