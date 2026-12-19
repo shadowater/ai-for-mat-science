@@ -1,0 +1,413 @@
+{:blocks (
+{:block/created-at 1797689223200
+ :block/updated-at 1797689223200
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 0
+   :scale [1 1]
+   :scaleLevel "xl"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [760 60]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "ad3f62da-01c1-533b-9945-405f0d43a522"
+   :padding 4
+   :fontWeight 700
+   :noFill true
+   :point [80 50]
+   :lineHeight 1.2
+   :fontSize 42
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223200
+   :italic false
+   :text "AI4mat Lesson 7 · 文献流水线白板"}}}
+{:block/created-at 1797689223201
+ :block/updated-at 1797689223201
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 1
+   :scale [1 1]
+   :scaleLevel "md"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [860 36]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "61cebecf-5773-5d03-8ad7-248d0a3b651d"
+   :padding 4
+   :fontWeight 400
+   :noFill true
+   :point [84 122]
+   :lineHeight 1.2
+   :fontSize 22
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223201
+   :italic false
+   :text "10 078 条 .ciw  →  4 125 候选池  →  Top30 精读清单"}}}
+{:block/created-at 1797689223202
+ :block/updated-at 1797689223202
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 2
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#eff6ff"
+   :type "box"
+   :size [280 120]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "a2f71c70-1cc8-56f6-9c24-e84b9761791b"
+   :noFill false
+   :point [80 200]
+   :label "01 · 输入\n11 个 .ciw 文件 · 10 078 条记录（重复 0）"
+   :fontSize 20
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223202}}}
+{:block/created-at 1797689223203
+ :block/updated-at 1797689223203
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 3
+   :scale [1 1]
+   :scaleLevel "lg"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [46 46]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "231b7f99-1c2a-5e7c-b06d-e07a652b46c5"
+   :padding 4
+   :fontWeight 700
+   :noFill true
+   :point [374 235]
+   :lineHeight 1.2
+   :fontSize 34
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223203
+   :italic false
+   :text "→"}}}
+{:block/created-at 1797689223204
+ :block/updated-at 1797689223204
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 4
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f5f3ff"
+   :type "box"
+   :size [280 120]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "8773c4a8-dc0a-5b77-b115-737c2f695854"
+   :noFill false
+   :point [432 200]
+   :label "02 · 确定性规则漏斗\n候选池 4 125 篇（过滤 5 953 条）"
+   :fontSize 20
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223204}}}
+{:block/created-at 1797689223205
+ :block/updated-at 1797689223205
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 5
+   :scale [1 1]
+   :scaleLevel "lg"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [46 46]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "74e64646-1caf-59e3-879d-e7ecd38bc6e5"
+   :padding 4
+   :fontWeight 700
+   :noFill true
+   :point [726 235]
+   :lineHeight 1.2
+   :fontSize 34
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223205
+   :italic false
+   :text "→"}}}
+{:block/created-at 1797689223206
+ :block/updated-at 1797689223206
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 6
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f0fdfa"
+   :type "box"
+   :size [330 120]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "b451e1c0-0ce3-51ca-aa73-53f9bd274be6"
+   :noFill false
+   :point [784 200]
+   :label "03 · 配额选片 Top30\nCu/ZnO 10 · Cu/其他 4 · In₂O₃ 5 · Pd 4 · 双金属 4 · ZnO 3"
+   :fontSize 17
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223206}}}
+{:block/created-at 1797689223207
+ :block/updated-at 1797689223207
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 7
+   :scale [1 1]
+   :scaleLevel "lg"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [46 46]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "7f7a8313-77aa-5ac7-8932-42df9abb55f5"
+   :padding 4
+   :fontWeight 700
+   :noFill true
+   :point [1128 235]
+   :lineHeight 1.2
+   :fontSize 34
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223207
+   :italic false
+   :text "→"}}}
+{:block/created-at 1797689223208
+ :block/updated-at 1797689223208
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 8
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#fffbeb"
+   :type "box"
+   :size [280 120]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "4cfb6382-0d1a-5f27-abd4-8977e0afa8bb"
+   :noFill false
+   :point [1188 200]
+   :label "04 · CDCA 证据链\nPlan / Review / Audit / 双跑哈希"
+   :fontSize 20
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223208}}}
+{:block/created-at 1797689223209
+ :block/updated-at 1797689223209
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 9
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f8fafc"
+   :type "box"
+   :size [280 100]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "222256eb-23e5-5600-9b12-4fa934e16595"
+   :noFill false
+   :point [80 420]
+   :label "CO₂ 加氢制甲醇\n课题起点 · 检索式 Topic1 × Topic2"
+   :fontSize 18
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223209}}}
+{:block/created-at 1797689223210
+ :block/updated-at 1797689223210
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 10
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f8fafc"
+   :type "box"
+   :size [400 100]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "65145b9e-20ec-5b99-a4c5-1782443b70a1"
+   :noFill false
+   :point [432 420]
+   :label "文献筛选流水线 · 7 步\n一维表 → 漏斗 → 打分 → 配额 → AI 复核 → 人工确认 → 质检"
+   :fontSize 17
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223210}}}
+{:block/created-at 1797689223211
+ :block/updated-at 1797689223211
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 11
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f8fafc"
+   :type "box"
+   :size [280 100]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "ff0ae1c9-2844-5787-9d69-7fd3a122d05d"
+   :noFill false
+   :point [902 420]
+   :label "Top30 精读清单\n标签 30/30 · 综述 4 篇 · 可复算哈希"
+   :fontSize 18
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223211}}}
+{:block/created-at 1797689223212
+ :block/updated-at 1797689223212
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:stroke "#000000"
+   :rotation 0
+   :borderRadius 12
+   :index 12
+   :scale [1 1]
+   :ls-type "whiteboard-shape"
+   :fill "#f8fafc"
+   :type "box"
+   :size [260 100]
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "84afdae5-b6cc-5ab0-a4ac-afed0e6a19d7"
+   :noFill false
+   :point [1260 420]
+   :label "个人知识管理 PKMS\n点 → 线 → 网 → 涌现"
+   :fontSize 18
+   :fontWeight 500
+   :italic false
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223212}}}
+{:block/created-at 1797689223213
+ :block/updated-at 1797689223213
+ :block/properties
+ {:ls-type :whiteboard-shape
+  :logseq.tldraw.shape
+  {:isSizeLocked true
+   :stroke "#000000"
+   :rotation 0
+   :borderRadius 0
+   :index 13
+   :scale [1 1]
+   :scaleLevel "sm"
+   :ls-type "whiteboard-shape"
+   :fill "#ffffff"
+   :type "text"
+   :size [1100 36]
+   :fontFamily "var(--ls-font-family)"
+   :strokeType "line"
+   :strokeWidth 2
+   :opacity 1
+   :id "5fe6a1cd-c119-5c51-a75f-56980e400f87"
+   :padding 4
+   :fontWeight 400
+   :noFill true
+   :point [80 570]
+   :lineHeight 1.2
+   :fontSize 16
+   :parentId "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :nonce 1797689223213
+   :italic false
+   :text "数据来源：Story01 stats.json / top30.md  ·  图纸上的页面可在 Logseq 中继续编辑"}}}
+)
+:pages (
+{:block/uuid #uuid "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+ :block/properties
+ {:ls-type :whiteboard-page
+  :logseq.tldraw.page
+  {:id "e1a7f4c2-7b2d-4c19-8a11-000000000001"
+   :name "literature-pipeline"
+   :bindings {}
+   :nonce 1
+   :assets []}}
+ :block/updated-at 1797689223300
+ :block/created-at 1797689223200
+ :block/format :markdown
+ :block/type "whiteboard"
+ :block/name "literature-pipeline"
+ :block/original-name "literature-pipeline"
+ :block/title "literature-pipeline"})}

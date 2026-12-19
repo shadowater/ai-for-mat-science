@@ -1,0 +1,8 @@
+# 环境证据 2026-12-13 18:28:21
+# index: https://pypi.tuna.tsinghua.edu.cn/simple
+Python 3.12.13
+duckdb==2.0.1
+et-xmlfile==2.0.0
+openpyxl==3.1.5
+duckdb 2.0.1 | openpyxl 3.1.5
+parquet smoke: 2

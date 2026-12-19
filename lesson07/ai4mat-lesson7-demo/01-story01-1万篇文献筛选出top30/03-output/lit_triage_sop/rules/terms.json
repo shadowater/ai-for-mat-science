@@ -1,0 +1,103 @@
+{
+  "version": "v0.2",
+  "updated": "2026-12-13",
+  "note": "判定与打分的唯一真源。每条规则必须填 field / boundary / patterns 三要素，缺一即校验失败。patterns 使用 DuckDB RE2 语法（支持 \\b 与 \\w，不支持 lookahead）。",
+  "scope": {
+    "modes": ["thermal"],
+    "feedstocks": ["CO2", "CO", "syngas"],
+    "year_anchor": 2026
+  },
+  "rules": {
+    "no_methanol": {
+      "field": "title+abstract",
+      "boundary": "SUB",
+      "patterns": {
+        "methanol": "methanol"
+      }
+    },
+    "mode": {
+      "field": "title",
+      "boundary": "WORD",
+      "patterns": {
+        "electro": "electrochem\\w*|electrocatal\\w*|electroreduction|electrolys\\w*|\\bco2rr\\b|photoelectro\\w*",
+        "photo": "photocatal\\w*|photoreduction|solar-driven|photochemical",
+        "plasma": "\\bplasma\\b|plasma-",
+        "bio": "enzymatic|biocatal\\w*|microbial|whole-cell"
+      }
+    },
+    "hard": {
+      "field": "title",
+      "boundary": "WORD",
+      "patterns": {
+        "oxidation": "methanol oxidation",
+        "fuel_cell": "fuel cell|\\bdmfc\\b|\\bpemfc\\b|\\bsofc\\b|direct methanol fuel",
+        "biodiesel": "biodiesel",
+        "reforming": "steam reforming|autothermal reforming|dry reforming",
+        "combustion": "combustion|\\bengine\\b|\\bengines\\b|ignition|\\bflame\\b",
+        "separation": "pervaporation|membrane separation|cross-?over|permeation",
+        "mto": "methanol-to-olefin|\\bmto\\b|\\bmth\\b|formaldehyde|methyl formate",
+        "solvent": "as (a )?solvent|solvent for|mobile phase"
+      }
+    },
+    "topic2": {
+      "field": "title+abstract",
+      "boundary": "SUB",
+      "patterns": {
+        "topic2": "syngas|syn-?gas|synthesis gas|synthetic gas|water[- ]gas|co2 hydrogenation|co hydrogenation|co/co2|co2-co|co2-rich|coal[- ]derived|carbon dioxide hydrogenation|hydrogenation of co2|co2 conversion|hydrogenation to methanol"
+      }
+    },
+    "intent": {
+      "field": "title+abstract",
+      "boundary": "SUB",
+      "patterns": {
+        "intent": "methanol synthesis|methanol production|methanol formation|methanol selectivity|methanol yield|production of methanol|to methanol|into methanol|methanol from"
+      }
+    }
+  },
+  "stage_order": ["no_methanol", "mode", "hard", "topic2", "intent"],
+  "catalyst": {
+    "order": [
+      {"key": "Bimetallic", "level1": "Bimetallic", "level2": "Ni-Ga|Co-Cu|Pd-Cu|Au-Cu|Au-Ag|Pd-In|Pd-Zn", "pattern": "\\bni-?ga\\b|\\bco-?cu\\b|\\bpd-?cu\\b|\\bau-?cu\\b|\\bau-?ag\\b|\\bpd-?in\\b|\\bpd-?zn\\b|\\bpdzn\\b|\\bcu-?co\\b|intermetallic"},
+      {"key": "Pd", "level1": "Pd-based", "level2": "Pd/Ga2O3|Pd/CeO2|Pd/SiO2|Pd/ZnO", "pattern": "\\bpd\\b|palladium|\\bpd/"},
+      {"key": "In2O3", "level1": "In2O3-based", "level2": "In2O3", "pattern": "\\bin2o3\\b|indium oxide|indium-oxide", "beyond_fig1": true},
+      {"key": "CuZn", "level1": "Cu-based", "level2": "Cu/ZnO", "pattern": "\\bcu\\b[^.]{0,30}\\bzn\\b|\\bzn\\b[^.]{0,30}\\bcu\\b|\\bcuznal\\b|\\bcza\\b|cu/zno|cu-zno|cuo[^.]{0,10}zno|copper[- ]zinc|cu-based|copper-based"},
+      {"key": "CuOther", "level1": "Cu-based", "level2": "Cu/ZrO2|Cu/Al2O3|Cu/CeO2|Cu/Ga2O3|Cu/SiO2", "pattern": "(\\bcu\\b|copper)[^.]{0,30}(zro2|al2o3|ceo2|ga2o3|sio2|tio2)|(zro2|al2o3|ceo2|ga2o3|sio2|tio2)[^.]{0,20}(\\bcu\\b|copper)|\\bcuo\\b|\\bcu/zro2\\b"},
+      {"key": "ZnO", "level1": "ZnO-based", "level2": "ZnO/ZrO2|ZnO/Cr2O3", "pattern": "\\bzno\\b|zinc oxide|zn/zr|zno-zro2"},
+      {"key": "OtherOxide", "level1": "Other-metal-oxide", "level2": "ZrO2|CeO2|Ga2O3|Al2O3|TiO2|SiO2|zeolite", "pattern": "\\bzro2\\b|\\bceo2\\b|\\bga2o3\\b|\\bal2o3\\b|\\btio2\\b|\\bsio2\\b|\\bzeolite"}
+    ],
+    "regression": [
+      {"text": "Cu/ZnO/Al2O3 catalysts for methanol synthesis", "level1": "Cu-based", "key": "CuZn"},
+      {"text": "ZnO/ZrO2 solid solution catalysts", "level1": "ZnO-based", "key": "ZnO"},
+      {"text": "Pd/Ga2O3 catalysts for methanol synthesis", "level1": "Pd-based", "key": "Pd"},
+      {"text": "Ni-Ga intermetallic catalysts", "level1": "Bimetallic", "key": "Bimetallic"},
+      {"text": "In2O3 catalysts for CO2 hydrogenation", "level1": "In2O3-based", "key": "In2O3"},
+      {"text": "Cu/ZnO catalysts", "level1": "Cu-based", "key": "CuZn"},
+      {"text": "ZnO nanoparticles for methanol synthesis", "level1": "ZnO-based", "key": "ZnO"},
+      {"text": "CeO2-supported copper catalysts", "level1": "Cu-based", "key": "CuOther"},
+      {"text": "a review of reactor design", "level1": "unlabeled", "key": "none"}
+    ]
+  },
+  "score": {
+    "path_co2h2_title": {"pattern": "co2 hydrogenation|co2 to methanol|methanol from co2|hydrogenation of co2", "field": "title", "value": 25},
+    "path_coh2_title": {"pattern": "co hydrogenation|hydrogenation of co\\b", "field": "title", "value": 18},
+    "path_h2_abstract": {"pattern": "co2 hydrogenation|co hydrogenation|hydrogenation of co2", "field": "abstract", "value": 12},
+    "feed_syngas_title": {"pattern": "syngas|synthesis gas|water[- ]gas", "field": "title", "value": 8},
+    "intent_title": {"pattern": "methanol synthesis|methanol production|methanol formation", "field": "title", "value": 20},
+    "intent_abstract": {"pattern": "methanol synthesis|methanol production|methanol formation", "field": "abstract", "value": 10},
+    "catalyst_title": {"pattern": "catalyst", "field": "title", "value": 8},
+    "perf_selectivity": {"pattern": "selectivity", "field": "abstract", "value": 6},
+    "perf_yield": {"pattern": "space[- ]time yield|\\byield\\b", "field": "abstract", "value": 4},
+    "perf_conditions": {"pattern": "ghsv|[0-9]\\s?mpa|space velocity|h2/co2", "field": "abstract", "value": 4},
+    "relevance_industrial": {"pattern": "industrial|techno-economic|scale-up|\\bpilot\\b", "field": "title+abstract", "value": 6},
+    "review": {"pattern": "\\breview\\b|\\badvances\\b|\\bprogress\\b|\\bperspective\\b", "field": "title", "value": 10},
+    "recent_2024": {"pattern": "", "field": "year:>=2024", "value": 6},
+    "recent_2020s": {"pattern": "", "field": "year:>=2020", "value": 4},
+    "soft_negative": {"pattern": "methanol oxidation|fuel cell|biodiesel", "field": "abstract", "value": -25}
+  },
+  "quota": {
+    "top_n": 30,
+    "by_catalyst": [["CuZn", 10], ["CuOther", 4], ["In2O3", 5], ["Pd", 4], ["Bimetallic", 4], ["ZnO", 3]],
+    "review_floor": 2
+  },
+  "tiebreak": ["score desc", "pathway_hits desc", "has_catalyst desc", "year desc", "ut asc"]
+}

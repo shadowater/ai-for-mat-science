@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 赋能材料课程 · Lesson 7 案例分享</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root{
+  --ink:#0f172a; --muted:#475569; --soft:#64748b; --line:#e2e8f0;
+  --navy:#0f172a; --blue:#2563eb; --blue-soft:#eff6ff;
+  --purple:#7c3aed; --purple-soft:#f5f3ff;
+  --teal:#0d9488; --teal-soft:#f0fdfa;
+  --amber:#d97706; --amber-soft:#fffbeb;
+  --rose:#be123c; --rose-soft:#fff1f2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#1e293b;font-size:17px;line-height:1.55}
+.slide{width:1280px;height:720px;background:#fff;position:relative;overflow:hidden;
+  padding:44px 56px 48px;margin:18px auto;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  break-after:page;page-break-after:always}
+.slide:last-child{break-after:auto;page-break-after:auto}
+@media print{body{background:#fff}.slide{margin:0;box-shadow:none}}
+.eyebrow{font-size:12px;letter-spacing:2.2px;font-weight:700;color:var(--blue);text-transform:uppercase}
+h1{font-size:46px;line-height:1.2;font-weight:750;letter-spacing:-.5px}
+h2{font-size:31px;line-height:1.25;font-weight:720;letter-spacing:-.2px;margin-bottom:6px}
+h3{font-size:17px;font-weight:700;color:#1e293b;margin-bottom:6px}
+.sub{color:var(--muted);font-size:15px;margin-top:8px}
+.page-foot{position:absolute;left:56px;right:56px;bottom:18px;display:flex;justify-content:space-between;align-items:center;color:#94a3b8;font-size:11.5px;border-top:1px solid #f1f5f9;padding-top:8px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:650}
+.pill-blue{background:var(--blue-soft);color:#1d4ed8}
+.pill-purple{background:var(--purple-soft);color:#6d28d9}
+.pill-teal{background:var(--teal-soft);color:#0f766e}
+.pill-amber{background:var(--amber-soft);color:#b45309}
+.pill-rose{background:var(--rose-soft);color:#9f1239}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card-soft{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tag{display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:2px 7px;font-size:11.5px;color:#334155;margin:2px 3px 2px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:#1e293b}
+ul{list-style:none} li{position:relative;padding-left:16px;margin:5px 0}
+li:before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:#94a3b8}
+li.blue:before{background:var(--blue)}li.purple:before{background:var(--purple)}li.teal:before{background:var(--teal)}
+li.amber:before{background:var(--amber)}li.rose:before{background:var(--rose)}
+.small{font-size:13px;color:var(--muted)}
+.center{text-align:center}
+/* cover */
+.cover{background:linear-gradient(135deg,#0f172a 0%,#172554 54%,#312e81 100%);color:#fff;padding:64px 72px}
+.cover .eyebrow{color:#93c5fd;letter-spacing:3px;font-size:13px}
+.cover h1{font-size:54px;line-height:1.22;margin-top:18px;max-width:1020px}
+.cover .sub{color:#cbd5e1;font-size:20px;margin-top:20px}
+.cover .presenter{margin-top:58px;display:flex;align-items:center;gap:16px}
+.cover .avatar{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#60a5fa,#a78bfa);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#0f172a}
+.cover .presenter b{font-size:20px}
+.cover .presenter span{color:#cbd5e1;font-size:14px;display:block}
+.cover .accent{position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 68%)}
+.cover .accent2{position:absolute;right:120px;bottom:-160px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.28),transparent 66%)}
+.cover-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.dense .demo-step{padding:9px 9px}
+.dense .demo-step span{font-size:10.8px;margin-top:2px;line-height:1.4}
+.dense .grid2{margin-top:9px}
+.dense .card{padding:12px 14px}
+.dense .card h3{margin-bottom:4px}
+.dense li{margin:4px 0;font-size:14px}
+.dense .code{font-size:11.3px;line-height:1.45;padding:8px 10px}
+/* toc */
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.toc-item{border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;background:#fff}
+.toc-num{font-size:28px;font-weight:800;letter-spacing:-1px;color:#cbd5e1;line-height:1}
+.toc-item h3{font-size:20px;margin-bottom:4px}
+.toc-item p{font-size:13.5px;color:var(--muted)}
+.profile-card{background:linear-gradient(160deg,#0f172a,#1e3a8a);color:#fff;border-radius:18px;padding:24px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.profile-card .name{font-size:32px;font-weight:780}
+.profile-card .role{font-size:15px;color:#bfdbfe;margin-top:4px}
+.profile-card .email{font-size:14px;color:#cbd5e1;margin-top:16px;font-family:ui-monospace,monospace}
+.profile-card.minimal{justify-content:center}
+.profile-card.minimal .name{font-size:38px;margin-top:16px}
+.profile-card.minimal .role{font-size:16px}
+.profile-card.minimal .email{font-size:14px;margin-top:12px}
+.arrow-chain{display:flex;flex-direction:column}
+.arrow-node{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:11px 16px;text-align:center}
+.arrow-node:last-child{border-color:#93c5fd;background:#eff6ff}
+.arrow-node b{display:block;font-size:15.5px;font-weight:680;color:#0f172a;line-height:1.4}
+.arrow-node span{display:block;font-size:12px;color:#64748b;margin-top:2px;line-height:1.45}
+.arrow-down{text-align:center;color:#64748b;font-size:22px;line-height:1;margin:4px 0}
+.origin-note{margin-top:9px;border-left:3px solid #d97706;background:#fffbeb;border-radius:0 9px 9px 0;padding:8px 12px;font-size:13px;line-height:1.5;color:#92400e;font-weight:600}
+.book-tiers{display:flex;flex-direction:column;gap:8px;margin-top:5px}
+.book-tier{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc}
+.book-tier.dao{background:#eff6ff;border-color:#bfdbfe}
+.book-tier.jian{background:#f5f3ff;border-color:#ddd6fe}
+.tier-label{font-weight:800;font-size:19px;line-height:1.15;width:22px;flex:none;color:#1d4ed8}
+.book-tier.jian .tier-label{color:#6d28d9}
+.book-tier.shu .tier-label{color:#64748b;font-size:16px;padding-top:1px}
+.tier-title{font-size:13px;font-weight:720;color:#0f172a;line-height:1.45}
+.book-tier.dao .tier-title{font-size:15px}
+.book-tier.jian .tier-title{font-size:13.5px}
+.book-tier.shu .tier-title{font-size:12.5px;font-weight:640}
+.tier-note{font-size:10.5px;color:#64748b;font-weight:500;margin-left:5px;white-space:nowrap}
+.tier-desc{font-size:11px;color:#64748b;line-height:1.45;margin-top:2px}
+/* pipeline */
+.pipeline{display:flex;gap:8px;margin:16px 0 12px}
+.pipe-step{flex:1;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 9px;text-align:center}
+.pipe-step b{display:block;font-size:13.5px;color:#1e293b}
+.pipe-step span{font-size:10.5px;color:var(--soft);line-height:1.35;display:block;margin-top:4px;word-break:break-word}
+.pipe-arrow{display:flex;align-items:center;color:#94a3b8;font-size:16px}
+.quote-box{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 12px 12px 0;padding:14px 18px;font-size:17px;line-height:1.6}
+.quote-box small{display:block;color:var(--soft);font-size:12px;margin-top:6px}
+/* cdca */
+.flow-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.flow-card{border-radius:12px;padding:12px 13px;border:1px solid var(--line);background:#fff}
+.flow-card .n{font-size:11px;color:#94a3b8;font-weight:700;letter-spacing:1px}
+.flow-card b{display:block;font-size:16px;margin:2px 0 3px}
+.flow-card span{font-size:11.5px;color:var(--muted);line-height:1.45;display:block}
+.duo{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8fafc}
+.duo-card b{font-size:14px}
+.duo-card p{font-size:12px;color:var(--muted);margin-top:3px}
+/* pkms */
+.logseq-tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.7;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 15px}
+.logseq-tree .k{color:#93c5fd}.logseq-tree .m{color:#86efac}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}
+.op{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:7px 9px}
+.op code{font-family:ui-monospace,monospace;color:#1d4ed8;font-size:11.5px;white-space:nowrap}
+/* demo */
+.demo-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.demo-step{border:1px solid var(--line);border-radius:12px;padding:12px 11px;background:#fff}
+.demo-step .dn{width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-bottom:7px}
+.demo-step b{font-size:13px;display:block}
+.demo-step span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.45}
+.stat-strip{display:flex;gap:10px;margin-top:12px}
+.stat{padding:9px 13px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.stat b{display:block;font-size:20px;color:var(--ink);letter-spacing:-.3px}
+.link{color:var(--blue);word-break:break-all}
+.footer-note{font-size:11px;color:#94a3b8;margin-top:8px}
+.audit{display:none;position:absolute;left:-9999px;top:-9999px}
+</style>
+</head>
+<body>
+
+<!-- Slide 1 · Cover -->
+<section class="slide cover">
+  <div class="cover-bg"><div class="accent"></div><div class="accent2"></div></div>
+  <div class="eyebrow">AI FOR MATERIALS · LESSON 07 · CASE SHARING</div>
+  <h1>用 AI 工程化你的科研流程</h1>
+  <div class="sub">从 1 万篇文献到 30 篇精读——也谈架构、CDCA 与个人知识管理</div>
+  <div class="presenter">
+    <div class="avatar">吕</div>
+    <div><b>吕明智</b><span>数据架构师 / AI Native 开发 · lmingzhi@gmail.com</span></div>
+  </div>
+  <div class="page-foot" style="border-top-color:rgba(255,255,255,.15);color:#94a3b8"><span>AI 赋能材料课程 · Lesson 7</span><span>2026.12</span></div>
+</section>
+
+<!-- Slide 2 · TOC -->
+<section class="slide">
+  <div class="eyebrow">Agenda</div>
+  <h2>今天聊四件事，最后看两个真实 Demo</h2>
+  <div class="sub">从个人经历切入 → 架构思想 → 把流程写成可审计文本 → 把知识沉淀成网络</div>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-num">01</div><div><h3>自我介绍</h3><p>从天大/川大化工，到石油炼制研发，再到 EHS SaaS 与数据架构师 / AI Native 开发。</p></div></div>
+    <div class="toc-item"><div class="toc-num">02</div><div><h3>什么是「架构」</h3><p>软件架构的一句话 → 数据架构的年度账 → 延伸到科研架构与一条可复用的数据骨架。</p></div></div>
+    <div class="toc-item"><div class="toc-num">03</div><div><h3>AI 开发宪章 CDCA</h3><p>无文本不交互；Code / Document / Commit / Audit；Story / Plan / Review / Audit；异构模型互审。</p></div></div>
+    <div class="toc-item"><div class="toc-num">04</div><div><h3>个人知识管理系统 PKMS</h3><p>点 → 线 → 网 → 涌现；Logseq 双链与查询、Obsidian Clipper、印象笔记、坚果云。</p></div></div>
+  </div>
+  <div class="card-soft" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+    <div><b>现场 Demo</b><span class="small"> · 00-skills / 01-story01 文献筛选 Top30 / 02-story02 交互探索器 / 03-logseq-demo / 04-slides</span></div>
+    <span class="pill pill-blue">100% 离线 · 无密钥</span>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>2 / 12</span></div>
+</section>
+
+<!-- Slide 3 · Self intro (v4: 平衡补全版：左 1/3 极简名片 + 右 2/3 5 格箭头成长路径) -->
+<section class="slide">
+  <div class="eyebrow">01 · Self Introduction</div>
+  <h2 style="font-size:26px">从化工实验台到数据架构：让复杂流程可审计、可接手</h2>
+  <div class="grid2" style="margin-top:14px;height:536px;grid-template-columns:1fr 2fr">
+    <div class="profile-card minimal">
+      <div>
+        <div class="pill pill-blue" style="background:rgba(96,165,250,.18);color:#bfdbfe">ABOUT ME</div>
+        <div class="name">吕明智</div>
+        <div class="role">数据架构师 / AI Native 开发</div>
+        <div class="email">lmingzhi@gmail.com</div>
+      </div>
+    </div>
+    <div class="card" style="padding:16px 22px">
+      <h3 style="margin-bottom:8px">成长路径</h3>
+      <div class="arrow-chain">
+        <div class="arrow-node" style="padding:9px 15px">
+          <b>天大 · 生物工程学士（2007 届） → 川大 · 生物化工硕士（2010 届，免试推荐）</b>
+          <span>化工学院｜分子筛催化剂（C2~C6 轻烃转化高辛烷值汽油）；师从 2 位中石化 RIPP 教授级高工（芳烃抽提 / 催化重整）</span>
+        </div>
+        <div class="arrow-down" style="font-size:18px;margin:2px 0">↓</div>
+        <div class="arrow-node" style="padding:9px 15px">
+          <b>2008–2012 · 研发工程师 · 石油炼制方向</b>
+          <span>临氢微型固定床反应器催化剂评价 · 实验装置设计与搭建</span>
+        </div>
+        <div class="arrow-down" style="font-size:18px;margin:2px 0">↓</div>
+        <div class="arrow-node" style="padding:9px 15px">
+          <b>2012–2014 · 职业病危害评价工程师 / 项目经理 · 甲级机构</b>
+          <span>大型工程现场调研：燃煤 / 燃气电厂 · 抽水蓄能 / 风电场 · 炼油与石化</span>
+        </div>
+        <div class="arrow-down" style="font-size:18px;margin:2px 0">↓</div>
+        <div class="arrow-node" style="padding:9px 15px">
+          <b>2015–2016 · EHS SaaS 数据平台 · 从 0→1 构建</b>
+          <span>从业务到数据产品的全链路</span>
+        </div>
+        <div class="arrow-down" style="font-size:18px;margin:2px 0">↓</div>
+        <div class="arrow-node" style="padding:9px 15px">
+          <b>2017–2026 · 数据架构师 / AI Native 开发</b>
+          <span>数据中台 · 广告 DSP 投放 · 电商 ERP/SCM/WMS 数据聚合 · 股指期货程序化交易</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>3 / 12</span></div>
+</section>
+
+<!-- Slide 4 · Architecture -->
+<section class="slide">
+  <div class="eyebrow">02 · What is Architecture</div>
+  <h2>好的架构，是在全生命周期里持续降低“心智成本”</h2>
+  <div class="quote-box" style="margin-top:10px">“优秀的软件架构要致力于在软件生命周期里，最小化软件开发人员和维护人员的心智开销（时间和精力）。”
+    <small>—— Uncle Bob《Clean Architecture》· 我们把它迁移到数据与科研</small></div>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card"><h3>软件架构</h3><p class="small">以代码生命周期为尺度：让后来者看得懂、改得动、可回滚。</p></div>
+    <div class="card"><h3>数据架构</h3><p class="small">在数据的全生命周期内（以年度为周期考量），尽可能减少开发 / 维护人员的心智成本。</p></div>
+    <div class="card"><h3>科研架构？</h3><p class="small">把同样的年尺度思维放到课题里：数据、判据、实验与写作，能否被未来的自己接续？</p></div>
+  </div>
+  <div style="margin-top:14px">
+    <div class="small" style="margin-bottom:6px"><b>我的数据骨架</b>：一套骨架打底，逐步补充本领域知识</div>
+    <div class="pipeline">
+      <div class="pipe-step"><b>数据采集</b><span>Airflow · scrapy · playwright · httpx · requests · csv · JSON · PostgreSQL</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>数据清洗</b><span>pandas · polars · DuckDB · data build tool (dbt) · parquet</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>数据可视化</b><span>matplotlib · ggplot2 · ECharts</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>数据建模</b><span>机器学习（有监督/无监督）· 人工神经网络 · 深度学习 · LLM</span></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step"><b>数据应用</b><span>RESTful API 提供接口供其他模块应用</span></div>
+    </div>
+  </div>
+  <div class="card-soft" style="margin-top:8px;font-size:13px;color:#475569">请同学们延伸思考：什么才是优秀的「科研架构」？——不是多炫的工具，而是让<strong>判据、证据与复现路径</strong>都能被未来的自己接住。</div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>4 / 12</span></div>
+</section>
+
+<!-- Slide 5 · CDCA 1 -->
+<section class="slide">
+  <div class="eyebrow">03 · AI 开发宪章 CDCA</div>
+  <h2>理念先行：无文本不交互——把对话变成可审计资产</h2>
+  <div class="sub">Code · Document · Commit · Audit：每次人机协作都留下可追溯的文本证据链</div>
+  <div class="origin-note">2026 年 3 月起于真实接手场景：为压住 AI 幻觉、让每次修改都有据可依，从 v1 迭代至今的 CDC / CDCA 工作契约。</div>
+  <div class="flow-4">
+    <div class="flow-card"><div class="n">01 · STORY</div><b>Story</b><span>面向一个目标的完整证据目录，按月份归档：<br>docs/plan/YYYYMM/story_YYYYMMDD_HHMM_{desc}/</span></div>
+    <div class="flow-card"><div class="n">02 · PLAN</div><b>Plan</b><span>先写意图、边界、验收门禁再施工；<br>版本只增不改，新版全量取代旧版并声明 Supersession。</span></div>
+    <div class="flow-card"><div class="n">03 · REVIEW</div><b>Review</b><span>独立审核 / 边界审计：是否超范围？是否动了只读资产？<br>把人从“凭感觉验收”变成逐条核对。</span></div>
+    <div class="flow-card"><div class="n">04 · AUDIT</div><b>Audit</b><span>施工自审 + 实测数字 + 哈希比对；<br>验收门禁 PASS / FAIL / PENDING 明账。</span></div>
+  </div>
+  <div class="duo">
+    <div class="duo-card">
+      <div class="pill pill-blue">异构模型审核</div>
+      <b style="display:block;margin-top:8px">OpenCode + DeepSeek V4.1 Flash</b>
+      <p>负责执行 / 代码施工 / 文档生成</p>
+      <b style="display:block;margin-top:9px">Claude Code + GLM 5.3 Flash</b>
+      <p>负责独立审核 / 盲标对照 / 边界审计</p>
+      <p style="margin-top:7px">不同家族模型互相捉虫，减少“顺从性偏见”。</p>
+    </div>
+    <div class="duo-card">
+      <div class="pill pill-purple">安装入口</div>
+      <p style="margin-top:8px"><b>OpenCode</b>：<span class="link">https://opencode.ai/zh</span></p>
+      <p>把下面两个链接喂给 AI，帮你把 OpenCode 的 GO 订阅配置到 Codex 或 Claude Code：</p>
+      <p class="link">https://opencode.ai/zh/docs/console/harnesses/claude-code/</p>
+      <p class="link">https://opencode.ai/zh/docs/console/harnesses/codex/</p>
+      <p style="margin-top:6px">延伸参考：<span class="tag">00-skills/development-workflow.html</span>（学生版开发流程图，已整合两份历史文档）</p>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>5 / 12</span></div>
+</section>
+
+<!-- Slide 6 · CDCA 2 Demo assets -->
+<section class="slide">
+  <div class="eyebrow">03 · AI 开发宪章 CDCA · 可复用资产</div>
+  <h2>把“聊天”变成可迁移的流水线：1 万篇文献 → 30 篇精读</h2>
+  <div class="sub">不是把 1 万篇整包丢给大模型：确定性规则先筛掉 5 953 条（59.1%）→ 4 125 候选池；AI 只做边界双盲校准（40 条金标准 + 24 条边界复测），人只拍板 30 篇</div>
+  <div class="stat-strip">
+    <div class="stat"><b>10 078</b>条记录（11 个 .ciw，真实重复 0）</div>
+    <div class="stat"><b>4 125</b>候选池（确定性规则漏斗）</div>
+    <div class="stat"><b>30</b>Top30 精读清单（配额 10/4/5/4/4/3）</div>
+    <div class="stat"><b>14 PASS / 1 历史 FAIL</b>50_check 门禁实测（Q6 保留失败记录）</div>
+  </div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card">
+      <h3>工程化抓手</h3>
+      <ul>
+        <li class="blue"><b>配置即代码</b>：<span class="tag">rules/terms.json</span> 写清 field / boundary / patterns 三要素，改规则即 diff</li>
+        <li class="purple"><b>淘汰留证</b>：每个 stage 可分层抽查，误杀反例回到规则升级（engine / solvent / direct methanol…）</li>
+        <li class="teal"><b>双盲门禁</b>：GLM vs DeepSeek 独立标注；v2 κ=0.469 失败 → 修订边界判据 → v3 κ=1.000</li>
+        <li class="amber"><b>可复算</b>：固定排序 + 定点导出，双跑 sha256 = <span class="tag">367ded85…</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>今天演示的目录（编号 00–04）</h3>
+      <div class="code">00-skills/                       简化 Skill ×2
+01-story01-1万篇文献筛选出top30/  输入·Plan/Review/Audit·输出
+02-story02-相关科研文献的…/       lit_explorer.html 交互探索
+03-logseq-demo/                  Logseq 双链演示数据集
+04-slides/                       本分享 HTML → PDF</div>
+      <div class="footer-note">每个目录自带 README 与 SHA256 清单；全部可离线运行。</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>6 / 12</span></div>
+</section>
+
+<!-- Slide 7 · PKMS 1 -->
+<section class="slide">
+  <div class="eyebrow">04 · 个人知识管理系统 PKMS</div>
+  <h2>理念先行：点 → 线 → 网 → 涌现</h2>
+  <div class="sub">从实践出发，模仿借鉴他人经验，再按自己的实际情况调整改进，形成自己的知识管理体系</div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>我的工具组合</h3>
+      <ul>
+        <li class="blue"><b>Logseq</b>：列表式双链笔记，块引用与块内嵌；每天自动生成日记主轴；手工维护，不主动过度整理</li>
+        <li class="purple"><b>Obsidian Web Clipper</b>：电脑与手机把网页/对话保存为 Markdown；配合 Obsidian 本体也可作个人知识库主管理软件<br><span class="small">https://obsidian.md/clipper</span></li>
+        <li class="teal"><b>印象笔记（微信企业号）</b>：微信文章转发保存，支持附件</li>
+        <li class="amber"><b>坚果云</b>：个人文件云端备份</li>
+      </ul>
+      <div class="card-soft" style="margin-top:10px;font-size:12.5px"><b>使用习惯</b>：平常不主动逐条维护；等自己有新主题时，按主题整理、挖掘历史记录，再用当下脑中的关键词增加标记，让旧记录重新连起来。</div>
+    </div>
+    <div class="card">
+      <h3>真正塑形我方法论的书 <span class="small" style="font-weight:400">（按权重分层，而非泛泛罗列）</span></h3>
+      <div class="book-tiers">
+        <div class="book-tier dao">
+          <div class="tier-label">道</div>
+          <div><div class="tier-title">《奇特的一生》<span class="tier-note">反复听很多遍</span></div><div class="tier-desc">不是学机械记账，而是建立长周期时间感与自我诚实</div></div>
+        </div>
+        <div class="book-tier jian">
+          <div class="tier-label">践</div>
+          <div><div class="tier-title">《智识的生产技术》<span class="tier-note">精读两三遍并亲手实践</span></div><div class="tier-desc">方法论落地的那本小册子，影响了我日常积累与整理的手感</div></div>
+        </div>
+        <div class="book-tier shu">
+          <div class="tier-label">术</div>
+          <div><div class="tier-title">《卡片笔记写作法》《打造第二大脑》《笔记的方法》<span class="tier-note">各翻一遍，取所需</span></div><div class="tier-desc">偏具体工具与操作参考，不迷信套模板，只抽合用的零件</div></div>
+        </div>
+      </div>
+      <div style="margin-top:10px" class="card-soft">
+        <div class="small" style="margin-bottom:4px"><b>Logseq Demo 图谱结构</b></div>
+        <div class="logseq-tree"><span class="k">journals/</span> 每日日记主轴（2026_12_19.md）
+<span class="k">pages/</span>    双链主题页（文献筛选流水线 / CDCA / PKMS …）
+<span class="k">assets/</span>   附件（催化剂分类.png / stats.json / top30.md …）
+<span class="k">whiteboards/</span> 白板（literature-pipeline.edn）</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>7 / 12</span></div>
+</section>
+
+<!-- Slide 8 · PKMS 2 Logseq operations -->
+<section class="slide">
+  <div class="eyebrow">04 · Logseq 最常用操作演示</div>
+  <h2>双链、块引用、块内嵌与查询：让知识从“文件”变成“网络”</h2>
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <div class="ops">
+        <div class="op"><b>①</b><div><b>日记主轴</b><br><code>journals/2026_12_19.md</code> → 按日期自然记录</div></div>
+        <div class="op"><b>②</b><div><b>双链接</b><br><code>[[文献筛选流水线]]</code> 跳转 + 反链</div></div>
+        <div class="op"><b>③</b><div><b>块的引用</b><br><code>((uuid))</code> 单点维护，处处同步</div></div>
+        <div class="op"><b>④</b><div><b>块的内嵌</b><br><code>{{embed ((uuid))}}</code> 原地展开</div></div>
+        <div class="op"><b>⑤</b><div><b>真实附件</b><br><code>../assets/催化剂分类.png</code> 等 4 件</div></div>
+        <div class="op"><b>⑥</b><div><b>白板</b><br><code>whiteboards/literature-pipeline.edn</code></div></div>
+      </div>
+      <div class="card-soft" style="margin-top:10px;font-size:12.5px"><b>演示页</b>：打开 <code>03-logseq-demo/graph</code> → 日记页 → 按 ①–⑥ 顺序点一遍。图谱内容全部衍生自本次真实文献项目的数据与附件。</div>
+    </div>
+    <div class="card">
+      <h3>高级索引语法：查询块示例</h3>
+      <div class="code">#+BEGIN_QUERY
+{:title "以 ai4mat 开头的页面"
+ :query [:find (pull ?p [*])
+         :where
+         [?p :block/name ?name]
+         [(clojure.string/starts-with? ?name "ai4mat")]]}
+#+END_QUERY</div>
+      <div class="small" style="margin-top:10px">把查询写成可复用模板：不知道记录在哪，也能按页面名 / 标签 / 属性重新挖掘出来；这正是“点 → 线 → 网 → 涌现”的操作化。</div>
+      <div class="card-soft" style="margin-top:12px;font-size:12.5px"><b>“涌现”不是玄学</b>：当双链与块引用足够密，历史笔记之间会自动出现新的连接路径；每一次查旧主题，都可能把沉淀变成新的线索。</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>8 / 12</span></div>
+</section>
+
+<!-- Slide 9 · Demo 1 -->
+<section class="slide dense">
+  <div class="eyebrow">DEMO 01 · Story01</div>
+  <h2>从 10 078 篇文献筛出 Top30：一条可复算的科研流水线</h2>
+  <div class="demo-steps">
+    <div class="demo-step"><div class="dn">1</div><b>01-input</b><span>学生原始需求 + 11 个 ciw（gzip 全量，解压后 sha256 与原桶一致）</span></div>
+    <div class="demo-step"><div class="dn">2</div><b>02-plan-review</b><span>Plan v1–v3 + 两轮审核 + 边界审计 + 双盲记录：决策可回溯</span></div>
+    <div class="demo-step"><div class="dn">3</div><b>03-output</b><span>SOP 教案 + 可执行脚本 + top30.xlsx / md / parquet / stats.json</span></div>
+    <div class="demo-step"><div class="dn">4</div><b>复盘教案</b><span><code>02_人机协作指挥复盘.md</code>：定契约 → 抓反例 → 设门禁</span></div>
+    <div class="demo-step"><div class="dn">5</div><b>门禁</b><span><code>50_check.py</code> Q1–Q10 + 回归；14 PASS / 1 历史 FAIL / 0 PENDING</span></div>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3>现场打开顺序</h3>
+      <div class="code">01-story01-1万篇文献筛选出top30/
+├── 01-input/科研需求/文献整理问题.md
+├── 02-plan-review/plan/plan_..._v3.md
+└── 03-output/lit_triage_sop/
+    ├── README.md                  # SOP 教案（7 步 + 坑表）
+    ├── 02_人机协作指挥复盘.md      # 人机协作教案
+    └── out/top30.md / top30.xlsx  # 最终下载清单</div>
+    </div>
+    <div class="card">
+      <h3>实测漏斗（stats.json）</h3>
+      <ul>
+        <li class="blue">10 078 条 → 不含 methanol 1 804 → 非热催化 1 223 → 硬排除 345</li>
+        <li class="purple">→ 无体系词 2 205 → 无合成意图 376 → <b>候选池 4 125</b></li>
+        <li class="teal">候选池：unlabeled 1 634 · 摘要跨路径 417 · 过程分析边界 41</li>
+        <li class="amber">Top30：Cu/ZnO 10 · Cu/其他 4 · In₂O₃ 5 · Pd 4 · 双金属 4 · ZnO 3（综述 4，标签 30/30）</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>9 / 12</span></div>
+</section>
+
+<!-- Slide 10 · Demo 2 -->
+<section class="slide">
+  <div class="eyebrow">DEMO 02 · Story02</div>
+  <h2>文献全景交互探索器：把“被过滤的边角料”变成发现开关</h2>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card">
+      <h3>它解决什么问题</h3>
+      <ul>
+        <li class="blue"><b>4 125 篇候选池全量内嵌</b>：不只盯着 Top30，能在全池里发现老经典与新兴边缘潜力股</li>
+        <li class="purple"><b>四个探索开关</b>：仅看 Top30 精读锚点 / 聚焦 unlabeled 盲区 / 跨路径对比（摘要提及电/光/等离子体）/ 仅看综述（Review）</li>
+        <li class="teal"><b>双视图联动</b>：年份 × 催化剂体系演进趋势 + 得分空间散点图（WOS UT 哈希确定性微扰防重叠）</li>
+        <li class="amber"><b>可审计透明</b>：详情抽屉逐项展示得分拆解；支持待读清单与 CSV / Markdown 导出</li>
+      </ul>
+      <div class="card-soft" style="margin-top:8px;font-size:12px"><b>离线兜底</b>：本地 <code>assets/echarts.min.js</code> 加载（不内嵌、不引 CDN）；缺失时原生 Canvas 自动兜底，不白屏。HTML 本体 2.58 MB（≤3.0 MB），冷启动 ~0.1 s。</div>
+    </div>
+    <div class="card">
+      <h3>现场打开</h3>
+      <div class="code">02-story02-相关科研文献的数据挖掘可视化探索/
+└── 03-output/
+    ├── scripts/60_build_explorer.py
+    ├── out/lit_explorer.html        ← 双击即开
+    └── out/assets/echarts.min.js    # 本地库</div>
+      <div class="stat-strip" style="margin-top:10px">
+        <div class="stat"><b>4 125 / 30</b>候选池 / Top30 锚点</div>
+        <div class="stat"><b>2.58 MB</b>HTML 体积</div>
+        <div class="stat"><b>≤ 500 ms</b>冷启动实测 ~102 ms</div>
+      </div>
+      <div class="footer-note">演示动作：搜索 “In₂O₃” → 打开「跨路径对比（摘要提及电/光/等离子体）」→ 点击散点开详情抽屉 → 收藏 → 导出待读清单 Markdown。</div>
+    </div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>10 / 12</span></div>
+</section>
+
+<!-- Slide 11 · Closing / operation route -->
+<section class="slide">
+  <div class="eyebrow">Wrap-up · 现场路线 & 收尾</div>
+  <h2>把一次成功的人机协作，固化为一套可复用资产</h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card"><div class="pill pill-blue">01 · 架构</div><h3 style="margin-top:8px">先搭骨架，再填领域</h3><p class="small">采集 → 清洗 → 可视化 → 建模 → 应用；每个阶段问一句：未来的自己能不能接手？</p></div>
+    <div class="card"><div class="pill pill-purple">02 · 流程</div><h3 style="margin-top:8px">无文本不交互</h3><p class="small">Story / Plan / Review / Audit；配置即代码、反例驱动、双盲门禁、双跑哈希；AI 负责批量执行，人负责定义边界与拍板。</p></div>
+    <div class="card"><div class="pill pill-teal">03 · 沉淀</div><h3 style="margin-top:8px">点 → 线 → 网 → 涌现</h3><p class="small">Logseq 把文献、方法与项目串成网；今天处理的附件与数字，都能成为明天的知识节点。</p></div>
+  </div>
+  <div class="card-soft" style="margin-top:18px">
+    <h3 style="margin-bottom:8px">现场演示路线（10–15 分钟走完）</h3>
+    <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">
+      <span class="pill pill-blue">① 打开 00-skills</span><span style="color:#94a3b8">→</span>
+      <span class="pill pill-purple">② 看 Story01 漏斗与 Top30</span><span style="color:#94a3b8">→</span>
+      <span class="pill pill-teal">③ 双击 lit_explorer.html 交互</span><span style="color:#94a3b8">→</span>
+      <span class="pill pill-amber">④ 打开 Logseq 图谱演示双链</span><span style="color:#94a3b8">→</span>
+      <span class="pill pill-rose">⑤ 回到本 PDF 收尾</span>
+    </div>
+  </div>
+  <div style="margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end">
+    <div><div style="font-size:24px;font-weight:750">谢谢聆听 · Q &amp; A</div><div class="small" style="margin-top:4px">把复杂的流程变简单，把简单的流程变可复现。</div></div>
+    <div class="small" style="text-align:right">吕明智 · lmingzhi@gmail.com<br>AI 赋能材料课程 · Lesson 7 · 2026.12</div>
+  </div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>11 / 12</span></div>
+</section>
+
+<!-- Slide 12 · Appendix A · Workspace -->
+<section class="slide dense">
+  <div class="eyebrow">Appendix A · Workspace</div>
+  <h2 style="font-size:27px">附录 A · 我的工作空间：如何让“做过什么、想过什么”永不断链</h2>
+  <div class="sub">以单个私有 GitHub 主仓库（workspace）作唯一控制面，用 .gitignore 解耦独立子仓库</div>
+  <div class="grid2" style="margin-top:12px;grid-template-columns:1.12fr 1fr">
+    <div class="card" style="padding:13px 15px">
+      <h3>目录拓扑（真实结构：workspace 主仓库）</h3>
+      <div class="logseq-tree" style="white-space:pre;font-size:11.2px;line-height:1.62;padding:11px 13px">workspace/                        ← GitHub 私有主仓库（唯一控制面：想法 + 证据 + 复盘）
+├── .gitignore                    ← 排除子仓库目录（如 ai4s/、software/），避免 Git 嵌套纠缠
+├── docs/
+│   ├── plan/YYYYMM/story_YYYYMMDD_HHMM_{desc}/
+│   │   └── plan / review / audit / addendum / evidence
+│   ├── sop/                      ← 沉淀后的稳定操作手册
+│   └── audit_traps/              ← 踩坑回溯账本 README.md + audit_traps_YYYYMM.md
+├── ai4s/         [.gitignore]    ← 独立仓库：演示文档与教学资料（各自独立 Git）
+├── software/     [.gitignore]    ← 独立代码子仓库（各自独立 Git / 远端）
+└── projects/ 或 data/ [.gitignore] ← 独立课题 / 本地数据目录（大文件不入库）</div>
+    </div>
+    <div class="card" style="padding:13px 15px">
+      <h3>为什么这样组织（三点 + 两条底线）</h3>
+      <ul style="font-size:12.8px">
+        <li class="blue"><b>唯一控制面，AI 上下文不断链</b>：所有需求、Plan、Review、Audit 收束在 <code>workspace/docs/</code>；从根目录启动即可掌握全量历史，避开 <code>git submodule</code> 嵌套纠缠。</li>
+        <li class="purple"><b>控制面与执行面分离</b>：主仓库只留轻量文本资产（好搜索、好 diff、好回放）；重代码与独立项目各自成仓、各自提交与远端。</li>
+        <li class="teal"><b>audit_traps 是复利资产</b>：<code>docs/plan/</code> 记“打算怎么干”，<code>docs/audit_traps/</code> 记“实际在哪儿摔过跤、怎么回滚”，防止人和 AI 重复踩同一颗雷。</li>
+      </ul>
+      <div class="card-soft" style="margin-top:8px;font-size:11.8px;line-height:1.55">
+        <b>两条底线（照抄前先记住）</b><br>
+        • <b>跨仓可回溯</b>：子仓库被 .gitignore 忽略后，必须在对应 Story / Audit 内显式记录子仓库 commit SHA（或关键输出文件 SHA256）。<br>
+        • <b>隐私与换机</b>：workspace 设为 GitHub 私有仓库；原始敏感数据、大文件与密钥不入库；另留仓库清单便于换机重建。
+      </div>
+    </div>
+  </div>
+  <div class="footer-note">延伸参考：<span class="tag">00-skills/development-workflow.html</span>（学生版开发流程图，已整合 CDC v6 与 8/25 分享两份历史文档；原文另附，不在 00–04 离线包内）</div>
+  <div class="page-foot"><span>AI 赋能材料课程 · Lesson 7</span><span>12 / 12</span></div>
+</section>
+
+<div id="layout-audit" class="audit">layout=pending</div>
+<script>
+(function(){
+  "use strict";
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var bad = [];
+  slides.forEach(function(s, i){
+    var overflowY = s.scrollHeight > s.clientHeight + 1;
+    var overflowX = s.scrollWidth > s.clientWidth + 1;
+    if (overflowY || overflowX) bad.push((i+1) + ":" + (overflowY ? "Y" : "") + (overflowX ? "X" : ""));
+  });
+  var cfg = document.documentElement;
+  document.getElementById("layout-audit").textContent =
+    "slides=" + slides.length + ";overflow=" + (bad.length ? bad.join(",") : "none");
+})();
+</script>
+</body>
+</html>

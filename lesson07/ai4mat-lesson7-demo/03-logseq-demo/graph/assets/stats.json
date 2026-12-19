@@ -1,0 +1,107 @@
+{
+ "terms_version": "v0.2",
+ "n_blocks": 10078,
+ "n_records": 10078,
+ "stages": {
+  "included": 4125,
+  "excluded:topic2": 2205,
+  "excluded:no_methanol": 1804,
+  "excluded:mode:electro": 553,
+  "excluded:mode:photo": 512,
+  "excluded:intent": 376,
+  "excluded:mode:plasma": 113,
+  "excluded:hard:combustion": 102,
+  "excluded:hard:reforming": 90,
+  "excluded:hard:mto": 51,
+  "excluded:mode:bio": 45,
+  "excluded:hard:biodiesel": 44,
+  "excluded:hard:fuel_cell": 43,
+  "excluded:hard:oxidation": 8,
+  "excluded:hard:separation": 6,
+  "excluded:hard:solvent": 1
+ },
+ "stage_subs": {
+  "excluded:topic2": 2205,
+  "excluded:no_methanol": 1804,
+  "excluded:mode:electro": 553,
+  "excluded:mode:photo": 512,
+  "excluded:intent": 376,
+  "excluded:mode:plasma": 113,
+  "excluded:hard:combustion": 102,
+  "excluded:hard:reforming": 90,
+  "excluded:hard:mto": 51,
+  "excluded:mode:bio": 45,
+  "excluded:hard:biodiesel": 44,
+  "excluded:hard:fuel_cell": 43,
+  "excluded:hard:oxidation": 8,
+  "excluded:hard:separation": 6,
+  "excluded:hard:solvent": 1
+ },
+ "sum_stages": 10078,
+ "pool": 4125,
+ "pool_labeled_ratio": 0.6039,
+ "pool_unlabeled_1634": 1634,
+ "mode_in_abstract_all": 2476,
+ "mode_in_abstract_pool_4125": 417,
+ "mode_borderline_excluded": 41,
+ "mode_borderline_examples": [
+  "solar pv based power-to-methanol via direct co2 hydrogenation and h2o electrolysis: techno-economic and environmental assessment",
+  "unveiling environmental impacts of methanol production via electrocatalysis against conventional and thermochemical routes by life cycle assessment",
+  "techno-economic analysis of plasma-assisted co2 hydrogenation to a green methanol chemical system",
+  "life cycle environmental performance of methanol production through photocatalytic dry methane reforming",
+  "life cycle assessment of electrochemical ph-swing direct air capture"
+ ],
+ "mode_in_abstract_by_mode_pool": {
+  "electro": 332,
+  "photo": 47,
+  "plasma": 27,
+  "bio": 11
+ },
+ "quota_mix": {
+  "CuZn": 10,
+  "In2O3": 5,
+  "Pd": 4,
+  "CuOther": 4,
+  "Bimetallic": 4,
+  "ZnO": 3
+ },
+ "pure_score_mix": {
+  "CuZn": 12,
+  "In2O3": 8,
+  "CuOther": 3,
+  "Bimetallic": 3,
+  "Pd": 2,
+  "ZnO": 2
+ },
+ "review_in_top30": 4,
+ "top30_label_coverage": "30/30",
+ "gold": {
+  "v2_main": {
+   "n": 40,
+   "agreement": 0.925,
+   "kappa": 0.469,
+   "prevalence": 0.925,
+   "pabak": 0.85,
+   "ac1": 0.9193,
+   "category_counts": {
+    "exclude": 1,
+    "include": 36,
+    "uncertain": 3
+   },
+   "note": "干净主证据（40 条）；κ<0.6 已触发判据修订"
+  },
+  "v3_boundary": {
+   "n": 24,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "prevalence": 0.5417,
+   "pabak": 1.0,
+   "ac1": 1.0,
+   "category_counts": {
+    "exclude": 11,
+    "include": 13
+   },
+   "note": "判据 p2 修订后边界加密复测（24 条）；知情者一致上限值，n 小 CI 宽"
+  }
+ }
+}

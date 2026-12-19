@@ -1,0 +1,218 @@
+== 解析守恒 ==
+文件头 FN/VR 行 22 · 记录块 10078 · 唯一 UT 10078 · 真实重复 0
+
+== 冻结口径 v0.2 漏斗（stage 全覆盖，运行时断言）==
+  included                4125
+  topic2                  2205
+  no_methanol             1804
+  mode:electro             553
+  mode:photo               512
+  intent                   376
+  mode:plasma              113
+  hard:combustion          102
+  hard:reforming            90
+  hard:mto                  51
+  mode:bio                  45
+  hard:biodiesel            44
+  hard:fuel_cell            43
+  hard:oxidation             8
+  hard:separation            6
+  hard:solvent               1
+  SUM                    10078  (== 10078? True)
+
+== 与 reverify 字面口径的差异归因 ==
+  mode 差: `electro` 子串匹配 electron/electrolyte/electrostatic → 本规格只认 electrochem*/electrocatal*/electroreduction/electrolysis/co2rr
+  hard 差: v2 把 `direct methanol fuel` 缩成 `direct methanol`（误杀 4 条）；`engine` 子串吃 engineer*（153 题 / 132 甲醇相关）→ 本规格加 \b
+  intent 差: reverify 词表漏 `methanol selectivity|methanol yield`；字段域 title(1550/73) vs title+abstract(本规格)
+  topic2 差: `water-gas` vs `water[- ]gas`；`hydrogenation to methanol` 计入
+
+== 实锤受害者回归（R13/R14）==
+  DM: hard_hit=- | a preliminary attempt of direct methanol synthesis from biomass pyrolysis syngas o
+  DM: hard_hit=- | improving biomethanol synthesis via the addition of extra hydrogen to biohydrogen 
+  DM: hard_hit=- | indirect methanol synthesis from co2 through high-efficient dimethyl carbonate hyd
+  DM: hard_hit=- | additively manufactured zirconia-supported indium oxide catalysts and their perfor
+  ENG: hard_hit=- | methanol synthesis chemistry and process engineering aspects- a review with conseq
+  ENG: hard_hit=- | engineering oxygen-vacancy functionality in mof-derived cuo-zno catalysts for low-
+  ENG: hard_hit=- | impact of la engineered stable phase mixed precursors on physico-chemical features
+  ENG: hard_hit=- | engineering a highly active ptmo bimetallic catalyst for low-temperature reverse w
+  ENG: hard_hit=- | engineering of active edge sites in 1t′-mos2 promotes methanol selectivity in co h
+  ENG: hard_hit=- | heterogeneous catalytic interface engineering of oxygen vacancies on cu-zn sites f
+  ENG: hard_hit=- | interfacial engineering of cu/znx2o4 (x = ga, cr, al) spinel-supported catalysts f
+  ENG: hard_hit=- | engineering cu plus /cezrox interfaces to promote co2 hydrogenation to methanol
+  ENG: hard_hit=- | engineering ni-co bimetallic interfaces for ambient plasma-catalytic co2 hydrogena
+  ENG: hard_hit=- | interfacial engineering of pd/zro2 catalysts by atomic layer depositing zno for pa
+  ENG: hard_hit=- | influence of fermi-level engineering in multi-interface cuo/cu2o||rgo||h-wo3||rgo|
+  ENG: hard_hit=- | cascaded de novo biosynthesis of lacto-proteins from co2 by engineered pichia past
+  ENG: hard_hit=- | review of renewable methanol-coal co-firing: production, fundamental characteristi
+  ENG: hard_hit=- | fabricating nano-multi-interface al2o3-in/in2o3 by a dual-functional interfacial e
+  ENG: hard_hit=- | discovery and engineering of a formate dehydrogenase with enhanced bicarbonate red
+  ENG: hard_hit=- | engineering second sphere interactions in a host-guest multicomponent catalyst sys
+  ENG: hard_hit=- | efficient production of itaconic acid from the single-carbon substrate methanol wi
+  ENG: hard_hit=- | engineering yeast for high-level production of β-farnesene from sole methanol
+  ENG: hard_hit=- | systems analysis of ethanol production in the genetically engineered cyanobacteriu
+  ENG: hard_hit=- | a novel engineered strain of methylorubrum extorquens for methylotrophic productio
+  ENG: hard_hit=- | formatotrophic komagataella phaffii expressing recombinant xylanase via metabolic 
+  ENG: hard_hit=- | hydrophobic microenvironment engineering regulates surface chemistry in cu-zn cata
+  ENG: hard_hit=- | synergistic interface engineering in cu-zn-ce catalysts for efficient co2 hydrogen
+  ENG: hard_hit=- | solid solution engineering via zr doping in the pd/zrinox catalyst switches reacti
+  ENG: hard_hit=- | engineering lattice dislocations of tio2 support of pdzn-zno dual-site catalysts t
+  ENG: hard_hit=- | switching the product selectivity from methane to methanol in co2 hydrogenation vi
+  ENG: hard_hit=- | electronic metal-support interaction engineering in mxene-derived cu-zno/nb2c@nb2o
+  ENG: hard_hit=- | defect engineering of tio2 protected cu2o photocathode via electron beam annealing
+  ENG: hard_hit=- | engineering metal-mof interfaces for selective co2 hydrogenation to methanol
+  ENG: hard_hit=- | defect-engineered mos2 to anchor fe clusters for co2 hydrogenation to methanol
+  ENG: hard_hit=- | tuning pd-in2o3 interaction and co2 hydrogenation activity for methanol synthesis 
+  ENG: hard_hit=- | chelation driven interface engineering of cu-zn/zro2 catalysts for low barrier co2
+  ENG: hard_hit=- | engineering la-induced cu0-znox and cu0-la2(co3)3 dual sites for efficient co2-to-
+  ENG: hard_hit=- | engineering cu-zno in hydroxyl-rich zeolite for high-performance co2-to-methanol c
+  ENG: hard_hit=- | phase-engineered 1t/2h mos2 heterophase junctions boost low-temperature pathway-se
+  ENG: hard_hit=- | enhancing co2-to-methanol conversion via interfacial engineering in cuznceox/cu-fo
+  ENG: hard_hit=- | engineering active cu species at hydrotalcite-derived cu-zno interfacial sites for
+  ENG: hard_hit=- | engineering active sites at hydrotalcite-derived cu-zno interafaces for promoting 
+  ENG: hard_hit=- | tailored alcohol distribution by non-dissociated co adsorption strength on enginee
+  ENG: hard_hit=- | engineering oxygen-vacancy in in2o3 via nonmetal doping switches co2 hydrogenation
+  ENG: hard_hit=- | anion engineering of surface frustrated lewis pairs for light-assisted co2 hydroge
+  ENG: hard_hit=- | engineering hydrogen spillover via zn doping in cu-znceo z solid solutions for eff
+  ENG: hard_hit=- | dual-site synergy via interfacial engineering for enhanced co2 electroreduction to
+  ENG: hard_hit=- | interfacial site density engineering of zno/cu cube inverse catalysts for co2 hydr
+  ENG: hard_hit=- | engineering a pd-mxene hydrogen-supply interface on gaznzrox for methanol synthesi
+  ENG: hard_hit=- | design of highly efficient and carbon-resistant catalysts for biogas reforming usi
+  ENG: hard_hit=- | engineering evaluation of direct methane to methanol conversion
+  ENG: hard_hit=- | selective methanol or formate production during continuous co2 fermentation by the
+  ENG: hard_hit=- | surface engineering of indium oxide by nickel oxide clusters for driving methanol 
+  ENG: hard_hit=- | support size engineering boosts oxide-support interaction over in2o3/ m-zro2 for c
+  ENG: hard_hit=- | engineering the crystal facets of pt/in2o3 catalysts for high-efficiency methanol 
+  ENG: hard_hit=- | engineering dual interfacial metal/oxide structures over the co/in2o3-zro2 catalys
+  ENG: hard_hit=- | high-performance al-doped cu/zno catalysts for co2 hydrogenation to methanol: mil-
+  ENG: hard_hit=- | interfacial engineering electron-rich cus--ov-zn oxygen vacancy via mn-cu alloy in
+  ENG: hard_hit=- | atomic-scale engineering of indium oxide promotion by palladium for methanol produ
+  ENG: hard_hit=- | fuel from the synthesis gas - the role of process engineering
+  ENG: hard_hit=- | mof-derived cuo/zno catalysts based on layer-stacked substrate-confined growth: in
+  ENG: hard_hit=- | engineering interfacial oxygen vacancies of zn-cr sites for co2 activation and hyd
+  ENG: hard_hit=- | the process engineering of syngas conversions
+  ENG: hard_hit=- | engineering ti-zr mixed oxide supports to enhance co2 hydrogenation to methanol ov
+  ENG: hard_hit=- | zn-o-si interface engineering strategy: achieving precise control of h2/co ratio v
+  ENG: hard_hit=- | interface-engineered cu-co3o4 catalysts for efficient plasma-catalytic co2 hydroge
+  ENG: hard_hit=- | process engineering strategy for improved methanol production in methylosinus tric
+  ENG: hard_hit=- | emerging strategies in engineering cu-zno interfacial sites for co2-to-methanol: m
+  ENG: hard_hit=- | tuning the selectivity of co 2 hydrogenation to alcohols by crystal structure engi
+  ENG: hard_hit=- | nanoreactor engineering can unlock new possibilities for co2 tandem catalytic conv
+  ENG: hard_hit=- | engineering cu-mxene to optimise hydrogen transport channel for accelerating metha
+  ENG: hard_hit=- | advancements in photothermal catalytic co2 hydrogenation to methanol via oxygen de
+  ENG: hard_hit=- | wettability engineering of solar methanol synthesis
+  ENG: hard_hit=- | engineering nanoscale h supply chain to accelerate methanol synthesis on znzrox
+  ENG: hard_hit=- | s-scheme heterojunction and defect site engineering on cuxin5s8-cu2-yse for highly
+  ENG: hard_hit=- | an overview of the conversion technologies of co2 into active co molecule: reactor
+  ENG: hard_hit=- | engineering peripheral metal-oxide catalysis: interparticle spacing in cu/zro2 cat
+  ENG: hard_hit=- | technology for processing natural energy resources based on the concept of optimal
+  ENG: hard_hit=- | facet engineering-tailored directional electron transfer from tio2 to cu nanoparti
+  ENG: hard_hit=- | length dual interface engineering of sandwich core-shelled zno@cuo@zno heterostruc
+  ENG: hard_hit=- | oxygen vacancy-boosted thermocatalytic co2 2 hydrogenation: engineering strategies
+  ENG: hard_hit=- | engineering cuznoal2o3 catalyst for enhancing co2 hydrogenation to methanol
+  ENG: hard_hit=- | engineering the cu/mo2ctx (mxene) interface to drive co2 hydrogenation to methanol
+  ENG: hard_hit=- | valence-tailored inverse zno/cu catalysts with facet-engineered cu2o for enhanced 
+  ENG: hard_hit=- | engineering pyridinic-n-co sites for enhanced co2 hydrogenation to methanol
+  ENG: hard_hit=- | strong oxide-support interaction (sosi): engineering interfacial microenvironments
+  ENG: hard_hit=- | oxygen vacancy engineering in mof-derived aucu/zno bimetallic catalysts for methan
+  ENG: hard_hit=- | peg-mediated cu-znox interface engineering of cuznal catalysts for highly efficien
+  ENG: hard_hit=- | incorporation of engineered cu0/cu+ interfaces in metal-organic frameworks for boo
+  ENG: hard_hit=- | hydrogenation of co2to propane andn-butane by engineering metal oxide interfacial 
+  ENG: hard_hit=- | fast h2 activation enabled by structural engineering of zrznox /cu inverse catalys
+  ENG: hard_hit=- | ligand denticity engineering modulates geometric structure and interfacial electro
+  ENG: hard_hit=- | controlling metal-support interactions to engineer highly active and stable cataly
+  ENG: hard_hit=- | leveraging surface-engineered hollow architectures in high-performance copper plas
+  ENG: hard_hit=- | process systems engineering and catalysis: a collaborative approach for the develo
+  ENG: hard_hit=- | oxygen vacancy engineering of tio2 nanotubes to form direct z-scheme heterojunctio
+  ENG: hard_hit=- | engineered chemical utilization of co2 to methanol via direct and indirect hydroge
+  ENG: hard_hit=- | engineering electron-deficient cuδ+-zno sites via cu-zr interaction for efficient 
+  ENG: hard_hit=- | defect-phase engineered niti-tio2 enabling near-unity selective photocatalytic co2
+  ENG: hard_hit=- | site-specific asymmetric coordination engineering in defective metal-organic frame
+  ENG: hard_hit=- | engineering microstructured cu-zn precursors to develop highly dispersed cuo-zno c
+  ENG: hard_hit=- | metal substrate engineering to modulate co2 hydrogenation to methanol on inverse z
+  ENG: hard_hit=- | engineering metal-based layered double hydroxide catalysts for the valorization of
+  ENG: hard_hit=- | framework al location engineering in mfi zeolites for tandem catalytic conversion 
+  ENG: hard_hit=- | zno engineering governs structure-performance relations in inverse zr0.2cu catalys
+  ENG: hard_hit=- | engineering oxygen vacancies with atomically dispersed wox: a strategy for superio
+  ENG: hard_hit=- | interfacial engineering of a zno/nio heterostructure anode on nickel foam for sele
+  ENG: hard_hit=- | band-bending-engineered s-scheme mxene-sc2cf2/2d-pbi2 heterojunctions for concurre
+  ENG: hard_hit=- | engineered high aspect ratio vertical nanotubes as a model system for the investig
+  ENG: hard_hit=- | microenvironment engineering for electroreduction of co2 to methanol in strong aci
+  ENG: hard_hit=- | efficient and stable co2 electroreduction to methanol in acidic media via microenv
+  ENG: hard_hit=- | uvc-mutagenesis in acetogens: resistance to methanol, ethanol, acetone, or n-butan
+  ENG: hard_hit=- | accelerating water removal through porosity-engineered pdvb for enhanced co2 hydro
+  ENG: hard_hit=- | engineering tandem catalysis for direct co2-enabled n-methylaniline synthesis with
+  ENG: hard_hit=- | non-destructive hydrophobic engineering of inverse catalysts for methanol synthesi
+  ENG: hard_hit=- | boosted photocatalytic co2 reduction through interface engineering by constructing
+  ENG: hard_hit=- | heteroatom doping engineering in cu/zno/al2o3 for efficient co2 hydrogenation to m
+  ENG: hard_hit=- | atomic-scale interface engineering in bi/bi2o3 heterojunctions for selective co2 p
+  ENG: hard_hit=- | accelerating electron-transfer and tuning product selectivity through surficial va
+  ENG: hard_hit=- | core-shell engineered g-c3n4 @ nanbo3 for enhancing photocatalytic reduction of co
+  ENG: hard_hit=- | systematic comparison of natural and engineering methods of capturing co2 from the
+  ENG: hard_hit=- | copper-embedded aminothiazole-engineered nanocatalyst for electrochemical reductio
+  ENG: hard_hit=- | frontier orbital engineering enables predictive control of co reduction selectivit
+  ENG: hard_hit=- | palladium single atoms: engineering asymmetric active sites for selective photothe
+  ENG: hard_hit=- | bandgap engineered g-c3n4 and its graphene composites for stable photoreduction of
+  ENG: hard_hit=- | interfacial engineering of zif-67@ti3c2tx mxene hybrids for selective electrochemi
+  ENG: hard_hit=- | surface-engineered znzro x solid solution by kinetics-controlled precipitation for
+  ENG: hard_hit=- | surface selenation engineering on metal cocatalysts for highly efficient photoredu
+  ENG: hard_hit=- | interface-engineered inverse zno/cu for low-temperature co2 hydrogenation to metha
+  ENG: hard_hit=- | promoting hydrophilic cupric oxide electrochemical carbon dioxide reduction to met
+  ENG: hard_hit=- | evolutionary engineering of saccharomyces cerevisiae: crafting a synthetic methylo
+  ENG: hard_hit=- | boosting co2 activation and reduction by engineering the electronic structure of g
+  ENG: hard_hit=- | boosting the co2 reduction activity of cu double-atom catalysts through coordinati
+  ENG: hard_hit=- | molecular-level engineering of organic-modified cu(100) for tailored selectivity i
+  ENG: hard_hit=- | carbon saturation engineering of intermetallic inni carbides for enhanced co2 hydr
+  ENG: hard_hit=- | micro-structure engineering in pd-inox catalysts and mechanism studies for co2 hyd
+
+== 催化剂 8+1 用例回归（R15）==
+  OK  Cu-based             want Cu-based             | Cu/ZnO/Al2O3 catalysts for methanol synthesis
+  OK  ZnO-based            want ZnO-based            | ZnO/ZrO2 solid solution catalysts
+  OK  Pd-based             want Pd-based             | Pd/Ga2O3 catalysts for methanol synthesis
+  OK  Bimetallic           want Bimetallic           | Ni-Ga intermetallic catalysts
+  OK  In2O3-based          want In2O3-based          | In2O3 catalysts for CO2 hydrogenation
+  OK  Cu-based             want Cu-based             | Cu/ZnO catalysts
+  OK  ZnO-based            want ZnO-based            | ZnO nanoparticles for methanol synthesis
+  OK  Cu-based             want Cu-based             | CeO2-supported copper catalysts
+  OK  unlabeled            want unlabeled            | a review of reactor design
+
+== 字段域敏感性（作用字段为何这样选，实测依据）==
+  mode 仅摘要命中：0 条 → 题名判定在本数据集是**无损**的（可放心只查题名）
+  topic2 若只看题名：淘汰 3983 条 vs 题名+摘要 2205 条 → 题名过严，会永久丢约 1.8k 条
+  intent 若只看题名：淘汰 1944 条 vs 题名+摘要 376 条 → 同上
+
+== 池 & Top30 ==
+  pool 4125 · unlabeled 1635 (39.6%)
+  纯排序 Top30 标签覆盖 30/30 · 类目分布 {'CuZn': 19, 'CuOther': 0, 'In2O3': 5, 'Pd': 1, 'Bimetallic': 4, 'ZnO': 1, 'OtherOxide': 0, 'none': 0}
+  配额 Top30 标签覆盖 30/30 · 类目分布 {'CuZn': 10, 'CuOther': 4, 'In2O3': 5, 'Pd': 4, 'Bimetallic': 4, 'ZnO': 3, 'OtherOxide': 0, 'none': 0} · 综述 3
+   1  92.0 2026 In2O3-based        industrial methanol synthesis via co2 hydrogenation: recent ad
+   2  87.0 2026 Cu-based           fe-modulated cu-zno-ceo2 catalysts for methanol synthesis from
+   3  86.0 2017 Pd-based           a promising low pressure methanol synthesis route from co2 hyd
+   4  81.0 2026 Cu-based           breaking the activity-selectivity trade-off in low-temperature
+   5  81.0 2023 Cu-based           copper-doped zno-zro2 solid solution catalysts for promoting m
+   6  81.0 2021 Cu-based           inverse zno/cu catalysts for methanol synthesis from co2 hydro
+   7  80.0 2022 In2O3-based        engineering the crystal facets of pt/in2o3 catalysts for high-
+   8  79.0 2025 Cu-based           metal-organic framework-derived cu nws@zro2 as a highly select
+   9  79.0 2024 ZnO-based          enhanced methanol synthesis via co2 hydrogenation over zno/zro
+  10  79.0 2024 Cu-based           active sites of cu/zno-based catalysts for co2 hydrogenation t
+  11  79.0 2020 Bimetallic         a review on pd based catalysts for co2 hydrogenation to methan
+  12  78.0 2026 In2O3-based        recent advances in ternary in2o3-based catalysts for co2 hydro
+  13  78.0 2016 In2O3-based        indium oxide as a superior catalyst for methanol synthesis by 
+  14  77.0 2027 Cu-based           mechanistic insights into the effect of mg addition on industr
+  15  77.0 2026 Cu-based           route-dependent cu-zn/γ-al2o3 catalysts for efficient co2 hydr
+  16  77.0 2026 Cu-based           synergistic effects of oxygen vacancies and metal-support inte
+  17  77.0 2025 Bimetallic         activity of bimetallic pdin/ceo2 catalysts tuned by thermal re
+  18  77.0 2025 Bimetallic         cu-co/in2o3 bimetallic catalysts for improved methanol synthes
+  19  77.0 2025 Cu-based           investigation of ternary cuznm (m = cr, ce, zr, al) catalysts 
+  20  77.0 2018 Bimetallic         development of highly selective pdzn/ceo2 and ca-doped pdzn/ce
+  21  76.0 2024 In2O3-based        tuning the co2 hydrogenation path by moderately phosphating th
+  22  75.0 2024 Cu-based           effect of ni content on cu-mn/zro2 catalysts for methanol synt
+  23  75.0 2020 Cu-based           effect of the nature of copper species on methanol synthesis f
+  24  75.0 2006 Cu-based           methanol synthesis from co2 hydrogenation over cu based cataly
+  25  74.0 2022 Pd-based           boosting co2 hydrogenation efficiency for methanol synthesis o
+  26  72.0 2025 Pd-based           reaction pathways of methanol formation in co2 hydrogenation o
+  27  72.0 2014 Pd-based           shape effect of pd-promoted ga2o3 nanocatalysts for methanol s
+  28  71.0 2026 Cu-based           la-promoted conversion of reaction intermediates over h3btc-mo
+  29  71.0 2026 ZnO-based          the role of zn-hf site proximity and oxygen vacancies for meth
+  30  71.0 2017 ZnO-based          a highly selective and stable zno-zro2 solid solution catalyst
+
+  summary → /tmp/probe_v02_summary.json
