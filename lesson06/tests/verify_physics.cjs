@@ -29,6 +29,29 @@ assert(Math.abs(init.y - 0) < 1e-12);
 const E0 = P.specificOrbitalEnergy(init.x, init.y, init.vx, init.vy);
 assert(Math.abs(E0 - ref.runs[0].samples[0].energy_J_kg) < 1e-6);
 
+// Verify 6.1 boundOrbitStateAtTime velocity matches dr/dt direction & magnitude for BOTH perihelion (ex>0) and aphelion (ex<0) starts!
+for (const [rScale, vScale] of [[1.0, 1.0], [1.0, 0.70], [1.30, 0.80], [0.85, 1.15]]) {
+  const r0 = init.r0 * rScale;
+  const v0 = init.v0 * vScale;
+  const orb = P.analyzeInitialOrbit(r0, v0);
+  assert(orb.bound, `Expected bound orbit for rScale=${rScale}, vScale=${vScale}`);
+  const s0 = P.boundOrbitStateAtTime(r0, v0, 0);
+  assert(Math.abs(s0.x - r0) / r0 < 1e-12 && Math.abs(s0.y) < 1e-3, 't=0 must start at (+r0, 0)');
+  assert(Math.abs(s0.vx) < 1e-6 && Math.abs(s0.vy - v0) / v0 < 1e-12, `t=0 velocity must be (0, +v0), got (${s0.vx}, ${s0.vy})`);
+  const Tsec = orb.periodDays * P.DAY_S;
+  const dtSmall = 10.0; // seconds
+  for (const frac of [0.05, 0.25, 0.5, 0.75, 0.92]) {
+    const t = frac * Tsec;
+    const s = P.boundOrbitStateAtTime(r0, v0, t);
+    const sNext = P.boundOrbitStateAtTime(r0, v0, t + dtSmall);
+    const numVx = (sNext.x - s.x) / dtSmall;
+    const numVy = (sNext.y - s.y) / dtSmall;
+    const dot = numVx * s.vx + numVy * s.vy;
+    const cosAngle = dot / (Math.hypot(numVx, numVy) * s.v);
+    assert(cosAngle > 0.99999, `Velocity direction disagreed with motion (cos=${cosAngle}) at rScale=${rScale}, vScale=${vScale}, frac=${frac}`);
+  }
+}
+
 // 2. Exact cross-check of Euler and Verlet against all 4 runs in orbit_reference.json
 for (const run of ref.runs) {
   const sim = P.simulateMercury(run.method, run.step_days, run.orbits);

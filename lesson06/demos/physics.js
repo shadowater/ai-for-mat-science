@@ -101,17 +101,42 @@
     const ex = (v0 * v0 * r0) / mu - 1;
     const e = Math.abs(ex);
     const periodDays = keplerPeriodDays(a, mu);
-    // Curve parameterized by eccentric anomaly E around focus at origin
-    const sign = ex >= 0 ? 1 : -1; // +1 means start is perihelion (+x), -1 means start is aphelion (+x)
+    // Curve parameterized by eccentric anomaly E around focus at origin (rotated 180 deg when ex < 0)
+    const sign = ex >= 0 ? 1 : -1; // +1: start is perihelion (+x); -1: start is aphelion (+x)
     const b = a * Math.sqrt(Math.max(0, 1 - e * e));
     const curve = [];
     for (let i = 0; i <= 240; i++) {
       const E = (2 * Math.PI * i) / 240;
       const x = sign * a * (Math.cos(E) - e);
-      const y = b * Math.sin(E);
+      const y = sign * b * Math.sin(E);
       curve.push({ x, y });
     }
-    return { bound: true, eps, vEscape, vCircular, type: e < 1e-3 ? 'circle' : 'ellipse', a, e, ex, periodDays, curve };
+    return { bound: true, eps, vEscape, vCircular, type: e < 1e-3 ? 'circle' : 'ellipse', a, e, ex, sign, periodDays, curve };
+  }
+
+  // Exact bound Keplerian state at time tSeconds for apsidal initial state (r0, 0), (0, v0 > 0)
+  function boundOrbitStateAtTime(r0, v0, tSeconds, mu = MERCURY.mu, mass = MERCURY.m) {
+    const orbit = analyzeInitialOrbit(r0, v0, mu);
+    if (!orbit.bound) return null;
+    const { a, e, sign } = orbit;
+    const n = Math.sqrt(mu / (a * a * a));
+    const M = n * tSeconds + (sign < 0 ? Math.PI : 0);
+    const E = solveKeplerE(M, e);
+    const cosE = Math.cos(E);
+    const sinE = Math.sin(E);
+    const bFactor = Math.sqrt(Math.max(0, 1 - e * e));
+    const x = sign * a * (cosE - e);
+    const y = sign * a * bFactor * sinE;
+    const r = a * (1 - e * cosE);
+    const coeff = (n * a * a) / r;
+    const vx = -sign * coeff * sinE;
+    const vy = sign * coeff * bFactor * cosE;
+    const v = Math.hypot(vx, vy);
+    const fMag = (mu * mass) / (r * r);
+    return {
+      t: tSeconds, x, y, vx, vy, r, v,
+      fx: -fMag * (x / r), fy: -fMag * (y / r), fMag,
+    };
   }
 
   function gravityAccel(x, y, mu = MERCURY.mu) {
@@ -828,6 +853,7 @@
     keplerStateAtTime,
     keplerOrbitCurve,
     analyzeInitialOrbit,
+    boundOrbitStateAtTime,
     stepMercuryEuler,
     stepMercuryVerlet,
     simulateMercury,

@@ -220,28 +220,7 @@ window.Lesson06OrbitWorkbenches = (function () {
         state = P.keplerStateAtTime(tDays * P.DAY_S);
       } else if (orbit.bound) {
         tDays = frac * orbit.periodDays;
-        // Solve Kepler on the modified ellipse starting at (+r0, 0)
-        const n = Math.sqrt(P.MERCURY.mu / Math.pow(orbit.a, 3));
-        const sign = orbit.ex >= 0 ? 1 : -1;
-        const M = n * tDays * P.DAY_S + (sign < 0 ? Math.PI : 0);
-        const E = P.solveKeplerE(M, orbit.e);
-        const x = sign * orbit.a * (Math.cos(E) - orbit.e);
-        const y = orbit.a * Math.sqrt(Math.max(0, 1 - orbit.e * orbit.e)) * Math.sin(E);
-        const r = Math.hypot(x, y);
-        // Tangent velocity direction (counterclockwise)
-        const speed = Math.sqrt(Math.max(0, 2 * (orbit.eps + P.MERCURY.mu / r)));
-        const dx = -sign * orbit.a * Math.sin(E);
-        const dy = orbit.a * Math.sqrt(Math.max(0, 1 - orbit.e * orbit.e)) * Math.cos(E);
-        const dLen = Math.hypot(dx, dy) || 1;
-        // Ensure counterclockwise orientation (x*vy - y*vx > 0)
-        const ccw = (x * dy - y * dx) >= 0 ? 1 : -1;
-        const vx = ccw * (dx / dLen) * speed;
-        const vy = ccw * (dy / dLen) * speed;
-        const fMag = (P.MERCURY.mu * P.MERCURY.m) / (r * r);
-        state = {
-          x, y, vx, vy, r, v: speed,
-          fx: -fMag * (x / r), fy: -fMag * (y / r), fMag,
-        };
+        state = P.boundOrbitStateAtTime(r0, v0, tDays * P.DAY_S, P.MERCURY.mu, P.MERCURY.m);
       } else {
         // Unbound escape preview via short Verlet propagation
         let s = { x: r0, y: 0, vx: 0, vy: v0, t: 0 };
