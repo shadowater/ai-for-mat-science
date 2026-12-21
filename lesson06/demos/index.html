@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>物理建模与分子动力学工作台 · 第六课</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-lesson="home">
+  <header>
+    <div class="header-title">
+      <span class="eyebrow">LESSON 06</span>
+      <h1 id="page-title">物理建模与分子动力学工作台</h1>
+    </div>
+    <nav class="lesson-nav" id="lesson-nav" aria-label="章节切换"></nav>
+  </header>
+
+  <main>
+    <section id="lesson-home" class="panel lesson-home" aria-label="选择课程节次">
+      <h2 id="home-heading">按课程章节打开对应交互工作台</h2>
+      <p id="home-subtitle" class="muted"></p>
+      <div class="lesson-cards" id="lesson-cards"></div>
+    </section>
+
+    <div id="workbench-root" class="hidden"></div>
+  </main>
+
+  <script src="physics.js"></script>
+  <script src="charts.js"></script>
+  <script src="orbit_workbenches.js"></script>
+  <script src="md_workbenches.js"></script>
+  <script src="case_workbenches.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

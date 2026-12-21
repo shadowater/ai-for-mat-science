@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "id": "mix_1_300K_42",
+      "frames": 101,
+      "atoms": 216,
+      "sha256": "passed",
+      "pdb_dcd_numpy_json": "passed",
+      "rdf_recomputed": "passed",
+      "summary": {
+        "initial_unlike_fraction": 0.4660493827160494,
+        "final_unlike_fraction": 0.49516129032258066,
+        "late_mean_unlike_fraction": 0.49151974372966867,
+        "late_mean_temperature_K": 300.8623715017398
+      }
+    },
+    {
+      "id": "mix_0.2_300K_42",
+      "frames": 101,
+      "atoms": 216,
+      "sha256": "passed",
+      "pdb_dcd_numpy_json": "passed",
+      "rdf_recomputed": "passed",
+      "summary": {
+        "initial_unlike_fraction": 0.4660493827160494,
+        "final_unlike_fraction": 0.18989405052974734,
+        "late_mean_unlike_fraction": 0.19381414258624557,
+        "late_mean_temperature_K": 305.8408014996587
+      }
+    }
+  ],
+  "same_initial_state": "passed",
+  "hand_counted_pairs": "passed",
+  "periodic_minimum_image": "passed",
+  "uniform_reference_max_abs_error": 0.013446372043062982,
+  "scope": "Implementation and file interoperability checks; not validation of a material force field."
+}

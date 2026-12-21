@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "runner": "tests/verify_browser.cjs",
+  "workbenches": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12",
+    "6.13",
+    "6.14"
+  ],
+  "check_groups": 17,
+  "reader": {
+    "chapters_per_language": 14,
+    "math_renders": 308,
+    "math_errors": 0,
+    "loaded_images": 8,
+    "http_403_fallback": true,
+    "file_offline_fallback": true,
+    "blocks_zh": 78,
+    "blocks_en": 78,
+    "orphan_lead_in_pages": 0,
+    "mode": "complete Markdown ##/### subsection per page",
+    "split_suffixes": 0
+  },
+  "md_budget": {
+    "default_duration_ps": 50,
+    "default_frames": 101,
+    "million_particle_example_every_step_TB": 12.000012
+  },
+  "resources": {
+    "official_and_community_links": 14,
+    "instructor_qq_groups": 7
+  },
+  "mobile_width_px": 390,
+  "horizontal_overflow": false,
+  "page_errors": 0,
+  "unexpected_console_errors": 0,
+  "unexpected_http_errors": 0,
+  "regressions": {
+    "formula_and_explanation_grouped": true,
+    "canvas_label_clipping_fixed": true,
+    "learning_path_four_steps_no_canvas": true
+  },
+  "screenshots": [
+    "../tests/screenshots/reader-6.1-subsection.png",
+    "../tests/screenshots/reader-6.1-390px.png",
+    "../tests/screenshots/demo-6.8-desktop.png",
+    "../tests/screenshots/demo-6.8-390px.png",
+    "../tests/screenshots/demo-6.13-properties.png",
+    "../tests/screenshots/demo-6.14-pathway.png"
+  ],
+  "property_guide": {
+    "items": 14,
+    "categories": 5,
+    "tools": 2,
+    "sole_source_json": true,
+    "error_and_retry": "passed"
+  },
+  "learning_channels": 4
+}

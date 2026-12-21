@@ -1,0 +1,13 @@
+{
+  "executed_code_cells": 8,
+  "error_outputs": 0,
+  "svg_outputs": 4,
+  "versions": {
+    "nglview": "3.1.4",
+    "openmm": "8.6.1",
+    "mdtraj": "1.11.2",
+    "jupyterlab": "4.7.0"
+  },
+  "frontend_widget_render": "passed: live JupyterLab canvas and explicit frame slider 0 to 100; image changes",
+  "frontend_report": "notebook_browser.json"
+}

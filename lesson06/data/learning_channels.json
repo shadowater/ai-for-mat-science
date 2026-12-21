@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "channels": [
+    {
+      "name": "3Blue1Brown",
+      "category": "math",
+      "url": "https://space.bilibili.com/88461692/dynamic",
+      "source": "instructor recommendation"
+    },
+    {
+      "name": "Solara570",
+      "category": "math",
+      "url": "https://space.bilibili.com/3557916/dynamic",
+      "source": "instructor recommendation"
+    },
+    {
+      "name": "Veritasium真理元素",
+      "category": "science",
+      "url": "https://space.bilibili.com/94742590/dynamic",
+      "source": "instructor recommendation"
+    },
+    {
+      "name": "SteveMould",
+      "category": "science",
+      "url": "https://space.bilibili.com/1767985786/dynamic",
+      "source": "instructor recommendation"
+    }
+  ],
+  "note_zh": "教师个人推荐，用于建立直觉；不代替原始论文和软件文档，不布置指定观看任务。",
+  "note_en": "Personal instructor recommendations for intuition; not substitutes for original papers/software documentation or assigned viewing."
+}

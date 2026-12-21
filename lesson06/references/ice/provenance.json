@@ -1,0 +1,58 @@
+{
+  "source_author": "陈昌鸿",
+  "source_title": "基于分子动力学的小分子氨基酸抗冻机理研究",
+  "institution": "天津大学",
+  "date_as_attributed": "2023-05",
+  "provenance": "Attribution inherited from supplied course drafts; original full thesis/Word and raw trajectories are not present.",
+  "license": "No redistribution license supplied; original author retains rights. Not relicensed as course-created work.",
+  "files": [
+    {
+      "file": "fig3-2.png",
+      "sha256": "cc64aa17084274b48b4db271899b74725f5c6cba9095bcff12127cda4b526209",
+      "inherited_from": "openmm/references/fig3-2.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig3-6.png",
+      "sha256": "c007b109d5243dcd23b0cfce6c63b3f3b2519c70bd611fe0cffce55479564686",
+      "inherited_from": "openmm/references/fig3-6.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig3-7.png",
+      "sha256": "f433755cedb172702abc3b8d910c809df3baf9ba0f709a43376af1f64b27ec5d",
+      "inherited_from": "openmm/references/fig3-7.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig3-9.png",
+      "sha256": "bd424bb413f9ac451890eb6daab1769b53153fac10f1ff1bf547ac7df8260b68",
+      "inherited_from": "openmm/references/fig3-9.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig4-1.png",
+      "sha256": "905eae55250408faa4e8acc0190aebb897fc29a2be48c397b308f52afcda7104",
+      "inherited_from": "openmm/references/fig4-1.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig4-4.jpeg",
+      "sha256": "31891a09c4d90088f19eff6a5314e4aeb1a9f3398f475a17236f07372094bfe2",
+      "inherited_from": "mechanics/references/fig4-4.jpeg",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig4-5.png",
+      "sha256": "51a44cd43889b6b3448025a82221663a06aff01e9b0db902d75857228fb900e9",
+      "inherited_from": "openmm/references/fig4-5.png",
+      "changes": "none; copied byte-for-byte"
+    },
+    {
+      "file": "fig4-6.png",
+      "sha256": "e669625b3abdb0b01ecb20d2031280fce3c2e29c90ef4cf87725ca5b0161aafa",
+      "inherited_from": "openmm/references/fig4-6.png",
+      "changes": "none; copied byte-for-byte"
+    }
+  ]
+}

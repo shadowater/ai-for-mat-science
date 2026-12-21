@@ -1,0 +1,11 @@
+# Optional: rerun the 6.9 MD experiment and 6.10 analysis. Browser materials need none of these.
+openmm>=8.2,<9
+numpy>=1.26,<3
+mdtraj>=1.10,<2
+nglview==3.1.4
+# NGLView 3.1.4 imports pkg_resources, removed from newer setuptools.
+setuptools>=70,<81
+jupyterlab>=4,<5
+ipywidgets>=8,<9
+matplotlib>=3.8,<4
+nbclient>=0.10,<1

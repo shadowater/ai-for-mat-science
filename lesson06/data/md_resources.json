@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-21",
+  "resources": [
+    {
+      "id": "resource-1",
+      "name": "OpenMM",
+      "category": "software",
+      "url": "https://openmm.org/",
+      "description_zh": "Python 中建立、运行与读取模拟",
+      "description_en": "Build, run and inspect simulations from Python",
+      "featured": false
+    },
+    {
+      "id": "resource-2",
+      "name": "GROMACS",
+      "category": "software",
+      "url": "https://www.gromacs.org/",
+      "description_zh": "分子体系的模拟与轨迹分析",
+      "description_en": "Molecular simulation and trajectory analysis",
+      "featured": false
+    },
+    {
+      "id": "resource-3",
+      "name": "LAMMPS",
+      "category": "software",
+      "url": "https://www.lammps.org/",
+      "description_zh": "材料与多种粒子模型",
+      "description_en": "Materials and diverse particle models",
+      "featured": false
+    },
+    {
+      "id": "resource-4",
+      "name": "AMBER / AmberTools",
+      "category": "software",
+      "url": "https://ambermd.org/",
+      "description_zh": "生物分子模拟、参数与建模工具",
+      "description_en": "Biomolecular simulations, parameters and preparation tools",
+      "featured": false
+    },
+    {
+      "id": "resource-5",
+      "name": "CHARMM",
+      "category": "software",
+      "url": "https://academiccharmm.org/",
+      "description_zh": "分子模拟程序与相关力场生态",
+      "description_en": "Molecular simulation and its associated force-field ecosystem",
+      "featured": false
+    },
+    {
+      "id": "resource-6",
+      "name": "Open Force Field",
+      "category": "forcefield",
+      "url": "https://openforcefield.org/",
+      "description_zh": "查看力场版本、参数化与验证范围",
+      "description_en": "Inspect force-field versions, parameterization and validation scope",
+      "featured": false
+    },
+    {
+      "id": "resource-7",
+      "name": "NIST Interatomic Potentials Repository",
+      "category": "forcefield",
+      "url": "https://www.ctcms.nist.gov/potentials/",
+      "description_zh": "查金属等原子间势及适用元素",
+      "description_en": "Find interatomic potentials and their supported elements",
+      "featured": false
+    },
+    {
+      "id": "resource-8",
+      "name": "OpenKIM",
+      "category": "forcefield",
+      "url": "https://openkim.org/",
+      "description_zh": "势模型、测试与材料性质记录",
+      "description_en": "Potential models, tests and property records",
+      "featured": false
+    },
+    {
+      "id": "resource-9",
+      "name": "计算化学公社",
+      "category": "community",
+      "url": "http://bbs.keinsci.com/",
+      "description_zh": "本课重点推荐的中文计算化学交流社区；先搜索再提问",
+      "description_en": "Recommended Chinese computational-chemistry community; search before posting",
+      "featured": true
+    },
+    {
+      "id": "resource-10",
+      "name": "OpenMM Discussions",
+      "category": "community",
+      "url": "https://github.com/openmm/openmm/discussions",
+      "description_zh": "OpenMM 使用与实现问题",
+      "description_en": "OpenMM usage and implementation questions",
+      "featured": false
+    },
+    {
+      "id": "resource-11",
+      "name": "GROMACS Forum",
+      "category": "community",
+      "url": "https://forums.gromacs.org/",
+      "description_zh": "GROMACS 社区讨论",
+      "description_en": "GROMACS community discussions",
+      "featured": false
+    },
+    {
+      "id": "resource-12",
+      "name": "Materials Science Community / LAMMPS",
+      "category": "community",
+      "url": "https://matsci.org/c/lammps/",
+      "description_zh": "LAMMPS 与材料模拟讨论",
+      "description_en": "LAMMPS and materials-simulation discussions",
+      "featured": false
+    },
+    {
+      "id": "resource-13",
+      "name": "NGLView",
+      "category": "visualization",
+      "url": "https://github.com/nglviewer/nglview",
+      "description_zh": "Jupyter 内的交互轨迹查看",
+      "description_en": "Interactive trajectory viewing inside Jupyter",
+      "featured": false
+    },
+    {
+      "id": "resource-14",
+      "name": "MDTraj",
+      "category": "analysis",
+      "url": "https://www.mdtraj.org/",
+      "description_zh": "读取轨迹、选择原子与结构分析",
+      "description_en": "Read trajectories, select atoms and analyse structure",
+      "featured": false
+    }
+  ],
+  "qq_groups": [
+    {
+      "name": "量子化学公众号交流群",
+      "number": "470745084",
+      "description_zh": "DFT、第一性原理讨论为主；教师评价：群主很友好。",
+      "description_en": "Mostly DFT and first-principles calculations; the instructor describes the host as friendly.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "思想家公社3号群",
+      "number": "764390338",
+      "description_zh": "MD / DFT 均有。",
+      "description_en": "Both MD and DFT.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "GMX/AMB模拟之道",
+      "number": "132266540",
+      "description_zh": "MD 为主。",
+      "description_en": "Mostly molecular dynamics.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "GPUMD学习交流群",
+      "number": "887975816",
+      "description_zh": "MD、机器学习力场为主。",
+      "description_en": "Mostly MD and machine-learning potentials.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "DeePMD用户群",
+      "number": "719201051",
+      "description_zh": "MD、机器学习力场为主。",
+      "description_en": "Mostly MD and machine-learning potentials.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "ABACUS用户群",
+      "number": "759914681",
+      "description_zh": "DFT、第一性原理讨论为主。",
+      "description_en": "Mostly DFT and first-principles calculations.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    },
+    {
+      "name": "计算模拟之道交流群",
+      "number": "483079244",
+      "description_zh": "MD 为主。",
+      "description_en": "Mostly molecular dynamics.",
+      "source": "instructor recommendation",
+      "verified_join_status": false
+    }
+  ],
+  "qq_status_zh": "教师提供的推荐清单；群号已按原信息录入，未验证当前入群状态。",
+  "qq_status_en": "Instructor recommendations, transcribed as supplied; current admission status has not been verified."
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "mix_0.2_300K_42",
+  "cross": 0.2,
+  "temperature_K": 300,
+  "seed": 42,
+  "particle_count": 216,
+  "composition": {
+    "AAA": 108,
+    "BBB": 108
+  },
+  "box_nm": 2.16,
+  "mass_Da": 30,
+  "epsilon_same_kJ_mol": 3,
+  "epsilon_cross_kJ_mol": 0.6000000000000001,
+  "sigma_nm": 0.34,
+  "cutoff_nm": 0.85,
+  "switch_nm": 0.75,
+  "integrator": "LangevinMiddleIntegrator",
+  "friction_per_ps": 2,
+  "dt_fs": 5,
+  "steps": 10000,
+  "interval_steps": 100,
+  "frame_count": 101,
+  "duration_ps": 50.0,
+  "ensemble": "NVT",
+  "degrees_of_freedom": 648,
+  "remove_com": false,
+  "barostat": null,
+  "initial_state": "mixed regular grid; no minimization or hidden equilibration",
+  "software": {
+    "python": "3.14.4",
+    "openmm": "8.6.1",
+    "numpy": "2.5.5"
+  },
+  "platform": "CPU",
+  "threads": 2,
+  "numerical_reproducibility": "Seed fixed; exact coordinates may vary by platform/version/thread scheduling.",
+  "sha256": {
+    "system.pdb": "dafe6640349dc4d13c72f3b209340bc65f11662325f2d288b9a963e9b83f751d",
+    "traj.dcd": "c5100fb04b9f2b5229c81be32debfbd8d76df3eb57157341c21e5a3f01cf1a1e",
+    "state.csv": "595f6dd4e8717ef22cff7eea7413928beabb788951344140cca7dd2c72a1456e",
+    "positions.npy": "00e7c65fb5863dbaaf17cfa744671401f9e72ef776c647493764b0000d98a98c",
+    "labels.npy": "604a66dbc637ff366b9c0b5ce9d8c4dca4bd6552f2a51d82898226d31ec52ca9",
+    "trajectory.json": "2a41c771df6816bbf44c33cc0dab65c72e5e9ef37c8151da4423dab3b4882a0f"
+  }
+}

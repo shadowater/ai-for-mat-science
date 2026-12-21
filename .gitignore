@@ -48,3 +48,8 @@ catboost_info/
 # 第五课：安装包与第三方插件（本地保留，不提交）
 /lesson05/miktex&perl/
 /lesson05/zotero/*.xpi
+
+# Lesson 06: local MD reruns and notebook/environment caches; curated data/ stays tracked
+/lesson06/outputs/
+/lesson06/.venv/
+/lesson06/**/.ipynb_checkpoints/

@@ -1,0 +1,23 @@
+{
+  "bilingual_chapters": 14,
+  "matching_display_equations": true,
+  "matching_source_links": true,
+  "matching_section_counts": true,
+  "local_links": "passed",
+  "chapters": [
+    "6.10_rdf_analysis.md",
+    "6.11_md_resources.md",
+    "6.12_ice_growth.md",
+    "6.13_properties.md",
+    "6.14_learning_with_agents.md",
+    "6.1_mercury_model.md",
+    "6.2_euler.md",
+    "6.3_verlet.md",
+    "6.4_two_body.md",
+    "6.5_force_field.md",
+    "6.6_ensembles.md",
+    "6.7_minimization.md",
+    "6.8_running_md.md",
+    "6.9_lj_demixing.md"
+  ]
+}

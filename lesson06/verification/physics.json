@@ -1,0 +1,21 @@
+{
+  "passed": 14,
+  "checks": [
+    "Kepler period agrees with rounded observation within 0.01 d",
+    "Initial orbit energy equals -mu/(2a)",
+    "Kepler orbit returns to perihelion",
+    "Euler step halving reduces energy drift",
+    "Verlet step halving reduces error approximately quadratically",
+    "Verlet first return approaches Kepler period",
+    "Verlet substantially outperforms Euler energy drift",
+    "LJ force is negative energy derivative",
+    "LJ minimum is 2^(1/6) sigma",
+    "Backtracking minimization never increases energy",
+    "Minimization reaches analytic pair equilibrium",
+    "1 mm³ water contains 3.35e19 molecules",
+    "Toy serial cost is about 1e16 years",
+    "1 ms at 0.5 to 2 fs takes 5e11 to 2e12 steps"
+  ],
+  "period_days": 87.96906366518645,
+  "toy_cost_years": 1.0601673623962392e+16
+}

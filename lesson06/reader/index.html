@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第六课 · 物理建模与分子动力学 · 聚焦阅读器</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header>
+    <button id="toggle" aria-controls="sidebar" aria-expanded="true">☰ 目录</button>
+    <strong id="unit-title">第六课 · 物理建模与分子动力学</strong>
+    <div class="controls">
+      <button id="lang-toggle" class="lang-btn" type="button" aria-label="切换中英文">EN</button>
+      <button id="smaller" type="button" aria-label="缩小字号">A−</button>
+      <button id="larger" type="button" aria-label="放大字号">A＋</button>
+      <button id="full" type="button">全屏</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside id="sidebar">
+      <p class="eyebrow" id="toc-eyebrow">课程目录</p>
+      <nav id="toc" aria-label="章节目录"></nav>
+      <small id="sidebar-hint">逐段阅读，聚焦当前物理概念。方向键 ← / → 翻段。</small>
+    </aside>
+    <main id="main">
+      <div class="reading">
+        <div class="section-bar">
+          <span id="chapter"></span>
+          <a id="source" target="_blank" rel="noopener">原讲义 ↗</a>
+        </div>
+        <div id="loadNotice" role="status" hidden></div>
+        <div id="status" role="status">正在读取讲义…</div>
+        <article id="content" tabindex="-1"></article>
+        <div id="demos"></div>
+        <footer>
+          <button id="prev" type="button">← 上一段</button>
+          <span id="position"></span>
+          <button id="next" type="button">下一段 →</button>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <script src="vendor/lute.min.js"></script>
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script src="content.js?v=2"></script>
+  <script src="load_content.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

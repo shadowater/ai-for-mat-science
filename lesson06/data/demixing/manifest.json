@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "mix_1_300K_42",
+      "cross": 1,
+      "temperature_K": 300,
+      "seed": 42,
+      "box_nm": 2.16,
+      "particle_count": 216,
+      "frame_count": 101,
+      "duration_ps": 50.0,
+      "label": "Same interaction / 相同相互作用",
+      "trajectory": "mix_1_300K_42/trajectory.json",
+      "analysis": "mix_1_300K_42/analysis.json",
+      "pdb": "mix_1_300K_42/system.pdb",
+      "dcd": "mix_1_300K_42/traj.dcd",
+      "state_csv": "mix_1_300K_42/state.csv",
+      "metadata": "mix_1_300K_42/metadata.json"
+    },
+    {
+      "id": "mix_0.2_300K_42",
+      "cross": 0.2,
+      "temperature_K": 300,
+      "seed": 42,
+      "box_nm": 2.16,
+      "particle_count": 216,
+      "frame_count": 101,
+      "duration_ps": 50.0,
+      "label": "Weak unlike interaction / 较弱异类作用",
+      "trajectory": "mix_0.2_300K_42/trajectory.json",
+      "analysis": "mix_0.2_300K_42/analysis.json",
+      "pdb": "mix_0.2_300K_42/system.pdb",
+      "dcd": "mix_0.2_300K_42/traj.dcd",
+      "state_csv": "mix_0.2_300K_42/state.csv",
+      "metadata": "mix_0.2_300K_42/metadata.json"
+    }
+  ]
+}

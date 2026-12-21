@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "runner": "tests/verify_notebook_browser.cjs",
+  "live_jupyter_widget": true,
+  "canvas_count": 1,
+  "frame_control_max": 100,
+  "selected_frame": 100,
+  "particle_image_changed": true,
+  "page_errors": [],
+  "screenshot": "nglview_frame100.png"
+}

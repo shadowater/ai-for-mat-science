@@ -1,0 +1,128 @@
+{
+  "6.1": {
+    "zh": ["6.1 建立模型：水星绕太阳运动", "6.1_mercury_model.md"],
+    "en": ["6.1 Build a model: Mercury around the Sun", "en/6.1_mercury_model.md"],
+    "demo": {
+      "lesson": "6.1",
+      "zh": "打开 6.1 水星模型与引力工作台",
+      "en": "Open 6.1 Mercury & Gravity Workbench"
+    }
+  },
+  "6.2": {
+    "zh": ["6.2 数值求解：用欧拉法推进时间", "6.2_euler.md"],
+    "en": ["6.2 Advance time: explicit Euler integration", "en/6.2_euler.md"],
+    "demo": {
+      "lesson": "6.2",
+      "zh": "打开 6.2 显式欧拉法工作台",
+      "en": "Open 6.2 Explicit Euler Workbench"
+    }
+  },
+  "6.3": {
+    "zh": ["6.3 近似能量守恒：Velocity Verlet 方法", "6.3_verlet.md"],
+    "en": ["6.3 Improve energy behaviour: velocity Verlet", "en/6.3_verlet.md"],
+    "demo": {
+      "lesson": "6.3",
+      "zh": "打开 6.3 Velocity Verlet 工作台",
+      "en": "Open 6.3 Velocity Verlet Workbench"
+    }
+  },
+  "6.4": {
+    "zh": ["6.4 两体运动：让两个天体都动起来", "6.4_two_body.md"],
+    "en": ["6.4 Let both bodies move", "en/6.4_two_body.md"],
+    "demo": {
+      "lesson": "6.4",
+      "zh": "打开 6.4 两体与三体工作台",
+      "en": "Open 6.4 Two-Body & Three-Body Workbench"
+    }
+  },
+  "6.5": {
+    "zh": ["6.5 从天体到原子：势能、力与力场", "6.5_force_field.md"],
+    "en": ["6.5 From planets to atoms: potentials and force fields", "en/6.5_force_field.md"],
+    "demo": {
+      "lesson": "6.5",
+      "zh": "打开 6.5 分子力场工作台",
+      "en": "Open 6.5 Force Field Workbench"
+    }
+  },
+  "6.6": {
+    "zh": ["6.6 小盒子里的体系：边界、控温、控压与系综", "6.6_ensembles.md"],
+    "en": ["6.6 A small box: boundaries, temperature, pressure and ensembles", "en/6.6_ensembles.md"],
+    "demo": {
+      "lesson": "6.6",
+      "zh": "打开 6.6 边界条件与系综工作台",
+      "en": "Open 6.6 PBC & Ensembles Workbench"
+    }
+  },
+  "6.7": {
+    "zh": ["6.7 建模与能量最小化", "6.7_minimization.md"],
+    "en": ["6.7 Build an initial structure and minimize energy", "en/6.7_minimization.md"],
+    "demo": {
+      "lesson": "6.7",
+      "zh": "打开 6.7 能量最小化工作台",
+      "en": "Open 6.7 Energy Minimization Workbench"
+    }
+  },
+  "6.8": {
+    "zh": ["6.8 运行模拟：时间与输出怎样安排", "6.8_running_md.md"],
+    "en": ["6.8 Run a simulation and choose what to save", "en/6.8_running_md.md"],
+    "demo": {
+      "lesson": "6.8",
+      "zh": "打开 6.8 运行模拟预算工作台",
+      "en": "Open 6.8 Running MD Budget Workbench"
+    }
+  },
+  "6.9": {
+    "zh": ["6.9 实际运行两类 LJ 粒子，并观看轨迹", "6.9_lj_demixing.md"],
+    "en": ["6.9 Run two types of LJ particles and view the trajectory", "en/6.9_lj_demixing.md"],
+    "demo": {
+      "lesson": "6.9",
+      "zh": "打开 6.9 真实二元 LJ 轨迹回放",
+      "en": "Open 6.9 Binary LJ Trajectory Player"
+    }
+  },
+  "6.10": {
+    "zh": ["6.10 从轨迹得到结构和稳定性指标", "6.10_rdf_analysis.md"],
+    "en": ["6.10 Turn trajectories into structural and stability measurements", "en/6.10_rdf_analysis.md"],
+    "demo": {
+      "lesson": "6.10",
+      "zh": "打开 6.10 RDF 与稳定性分析工作台",
+      "en": "Open 6.10 RDF & Stability Analysis Workbench"
+    }
+  },
+  "6.11": {
+    "zh": ["6.11 常用软件、力场和交流社区", "6.11_md_resources.md"],
+    "en": ["6.11 Choose software, force fields and communities", "en/6.11_md_resources.md"],
+    "demo": {
+      "lesson": "6.11",
+      "zh": "打开 6.11 MD 资源索引页",
+      "en": "Open 6.11 MD Resources Directory"
+    }
+  },
+  "6.12": {
+    "zh": ["6.12 读一个小分子抑制冰生长的案例", "6.12_ice_growth.md"],
+    "en": ["6.12 Read a small-molecule ice-growth study", "en/6.12_ice_growth.md"],
+    "demo": {
+      "lesson": "6.12",
+      "zh": "打开 6.12 抑冰案例原图浏览",
+      "en": "Open 6.12 Ice Growth Figure Viewer"
+    }
+  },
+  "6.13": {
+    "zh": ["6.13 常见性质计算：从轨迹到问题的答案", "6.13_properties.md"],
+    "en": ["6.13 Common properties: from a trajectory to an answer", "en/6.13_properties.md"],
+    "demo": {
+      "lesson": "6.13",
+      "zh": "打开 6.13 常见性质速查页",
+      "en": "Open 6.13 Property Quick-Reference"
+    }
+  },
+  "6.14": {
+    "zh": ["6.14 在 Agent 时代学习新技术：先宏观，再深入细节", "6.14_learning_with_agents.md"],
+    "en": ["6.14 Learning a new technique with an Agent: overview first, details next", "en/6.14_learning_with_agents.md"],
+    "demo": {
+      "lesson": "6.14",
+      "zh": "打开 6.14 四步学习路径与频道",
+      "en": "Open 6.14 Learning Path & Channels"
+    }
+  }
+}

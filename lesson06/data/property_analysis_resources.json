@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "properties": [
+    {
+      "id": "rdf",
+      "name": "RDF",
+      "category": "structure",
+      "question_zh": "邻居通常相距多远？",
+      "question_en": "How are neighbour distances distributed?",
+      "inputs_zh": "坐标、类型、盒子、时间窗口",
+      "inputs_en": "Coordinates, types, box and time window",
+      "caution_zh": "检查自对排除、壳层和归一化；峰不是化学键。",
+      "caution_en": "Check self-pair exclusion, shells and normalization; a peak is not a chemical bond.",
+      "availability_zh": "随课数据可计算，6.10已有结果。",
+      "availability_en": "Available from the bundled data; results are in 6.10.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/rdf.html"
+        }
+      ]
+    },
+    {
+      "id": "coordination",
+      "name": "配位数 / Coordination number",
+      "category": "structure",
+      "question_zh": "每个粒子有几个指定近邻？",
+      "question_en": "How many selected neighbours surround a particle?",
+      "inputs_zh": "粒子选择、距离阈值、周期盒",
+      "inputs_en": "Particle selection, distance cutoff and periodic box",
+      "caution_zh": "阈值改变会改变计数；与RDF积分比较时密度约定须一致。",
+      "caution_en": "Counts depend on the cutoff; RDF integration must use a matching density convention.",
+      "availability_zh": "随课数据可计算。",
+      "availability_en": "Can be calculated from the bundled data.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/rdf.html"
+        }
+      ]
+    },
+    {
+      "id": "msd",
+      "name": "MSD / 均方位移",
+      "category": "motion",
+      "question_zh": "相同粒子经过一段时间移动了多远？",
+      "question_en": "How far do the same particles move over a lag time?",
+      "inputs_zh": "连续坐标或可靠image计数、身份和时间轴",
+      "inputs_en": "Continuous positions or reliable image counters, identities and times",
+      "caution_zh": "不能直接相减wrapped坐标；仅正常扩散区间可用MSD≈2dDτ拟合。",
+      "caution_en": "Do not subtract wrapped positions directly; use MSD≈2dDτ only in a justified normal-diffusion regime.",
+      "availability_zh": "随课文件未验证解缠采样条件，不提供扩散系数。",
+      "availability_en": "Unwrapping conditions are not verified for bundled frames; no diffusion coefficient is supplied.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/msd.html"
+        }
+      ]
+    },
+    {
+      "id": "rmsd",
+      "name": "RMSD / 均方根偏差",
+      "category": "shape",
+      "question_zh": "结构相对参考改变多少？",
+      "question_en": "How much does a structure differ from a reference?",
+      "inputs_zh": "分子、参考构型、原子对应关系和对齐方案",
+      "inputs_en": "Molecule, reference, atom correspondence and alignment",
+      "caution_zh": "研究内部形状时去除整体平移转动；不能把对齐后的运动当平移扩散。",
+      "caution_en": "Remove rigid motion for internal-shape comparisons; aligned motion is not translational diffusion.",
+      "availability_zh": "需要合适的分子体系；LJ盒不是单个分子。",
+      "availability_en": "Requires an appropriate molecular system; the LJ box is not one molecule.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/rms.html"
+        }
+      ]
+    },
+    {
+      "id": "rmsf",
+      "name": "RMSF / 均方根涨落",
+      "category": "shape",
+      "question_zh": "哪些原子或区域波动更大？",
+      "question_en": "Which atoms or regions fluctuate more?",
+      "inputs_zh": "选定原子、平均构型、采样窗口和一致对齐",
+      "inputs_en": "Selected atoms, mean structure, window and consistent alignment",
+      "caution_zh": "对齐方式与窗口影响结果。",
+      "caution_en": "Alignment and sampling window affect the result.",
+      "availability_zh": "需定义合适的分子参考框架。",
+      "availability_en": "Requires an appropriate molecular reference frame.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/rms.html"
+        }
+      ]
+    },
+    {
+      "id": "rg",
+      "name": "回转半径 / Radius of gyration",
+      "category": "shape",
+      "question_zh": "分子的质量分布有多展开？",
+      "question_en": "How extended is the molecular mass distribution?",
+      "inputs_zh": "分子定义、质量、完整分子构型",
+      "inputs_en": "Molecule definition, masses and a whole molecular configuration",
+      "caution_zh": "需处理跨周期边界的分子；不要把整个LJ盒当聚合物。",
+      "caution_en": "Reconstruct molecules across boundaries; do not treat the LJ box as a polymer.",
+      "availability_zh": "适合另选分子或聚合物轨迹。",
+      "availability_en": "Use an appropriate molecular or polymer trajectory.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://userguide.mdanalysis.org/stable/examples/analysis/custom_trajectory_analysis.html"
+        }
+      ]
+    },
+    {
+      "id": "density",
+      "name": "密度剖面 / Density profile",
+      "category": "structure",
+      "question_zh": "不同组分分布在哪些空间区域？",
+      "question_en": "Where are different components located?",
+      "inputs_zh": "坐标、盒子、空间分箱；质量密度另需质量",
+      "inputs_en": "Coordinates, box, spatial bins; masses for mass density",
+      "caution_zh": "核对盒子是否变化、界面是否漂移，以及工具支持的盒子形状。",
+      "caution_en": "Check box changes, interface drift and supported box geometry.",
+      "availability_zh": "随课数据可做A/B空间分布。",
+      "availability_en": "Bundled data supports A/B spatial profiles.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/lineardensity.html"
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "name": "团簇 / Clusters",
+      "category": "structure",
+      "question_zh": "哪些粒子形成连通组？",
+      "question_en": "Which particles form connected groups?",
+      "inputs_zh": "邻居规则、类型选择和周期连接",
+      "inputs_en": "Neighbour rule, type selection and periodic connectivity",
+      "caution_zh": "阈值改变可能合并团簇，并不自动表示相变。",
+      "caution_en": "Changing a cutoff can merge clusters without a phase transition.",
+      "availability_zh": "随课数据可计算，须先定义连通规则。",
+      "availability_en": "Can use the bundled data after defining connectivity.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://freud.readthedocs.io/en/latest/modules/cluster.html"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "name": "局部序参量 / Local order",
+      "category": "structure",
+      "question_zh": "邻居方向排列是否有序？",
+      "question_en": "Are neighbour directions ordered?",
+      "inputs_zh": "邻居列表、方向和序参量定义",
+      "inputs_en": "Neighbours, directions and order-parameter definition",
+      "caution_zh": "q_l不是化学键级，也没有通用冰/晶体阈值。",
+      "caution_en": "q_l is not chemical bond order; ice/crystal thresholds are not universal.",
+      "availability_zh": "可描述LJ局部排列，不能直接套水的冰分类。",
+      "availability_en": "Can describe LJ local order; water/ice criteria cannot be transferred blindly.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://freud.readthedocs.io/en/latest/modules/order.html"
+        }
+      ]
+    },
+    {
+      "id": "hbond",
+      "name": "氢键 / Hydrogen bonds",
+      "category": "contacts",
+      "question_zh": "指定氢键出现多频繁、持续多久？",
+      "question_en": "How often do specified hydrogen bonds form and persist?",
+      "inputs_zh": "真实供体-H-受体身份、连接或选择、几何判据",
+      "inputs_en": "Real donor-H-acceptor identities, connectivity/selections and geometry",
+      "caution_zh": "数量与寿命不是同一指标；定义连续或间歇寿命。",
+      "caution_en": "Counts and lifetimes differ; define continuous or intermittent lifetimes.",
+      "availability_zh": "本课通用LJ模型不支持物理氢键分析。",
+      "availability_en": "The generic LJ model does not support physical hydrogen-bond analysis.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis/hydrogenbonds.html"
+        }
+      ]
+    },
+    {
+      "id": "structure_factor",
+      "name": "静态结构因子 / S(k)",
+      "category": "structure",
+      "question_zh": "哪些空间尺度的结构更明显？",
+      "question_en": "Which spatial scales show stronger organization?",
+      "inputs_zh": "坐标、盒子、波矢范围与归一化",
+      "inputs_en": "Coordinates, box, wavevector range and normalization",
+      "caution_zh": "实验散射对照还需相应散射权重，不能直接当实验XRD。",
+      "caution_en": "Experimental scattering comparisons need appropriate weights; this is not automatically an experimental XRD pattern.",
+      "availability_zh": "LJ数据可扩展计算数密度结构因子。",
+      "availability_en": "The LJ data can support a number-density structure factor.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://freud.readthedocs.io/en/latest/modules/diffraction.html"
+        }
+      ]
+    },
+    {
+      "id": "vacf",
+      "name": "速度自相关 / VACF",
+      "category": "motion",
+      "question_zh": "运动方向的记忆衰减多快？",
+      "question_en": "How quickly is directional motion memory lost?",
+      "inputs_zh": "足够密集的速度样本和时间间隔",
+      "inputs_en": "Sufficiently resolved velocity samples and time intervals",
+      "caution_zh": "坐标DCD不含速度；稀疏坐标差分不能随意替代速度。",
+      "caution_en": "A coordinate-only DCD lacks velocities; sparse finite differences are not a reliable substitute.",
+      "availability_zh": "本课未保存速度轨迹，需新增输出。",
+      "availability_en": "No velocity trajectory was saved; additional output is required.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.lammps.org/compute_vacf.html"
+        }
+      ]
+    },
+    {
+      "id": "residence",
+      "name": "接触与停留时间 / Residence",
+      "category": "contacts",
+      "question_zh": "在某区域或表面附近停留多久？",
+      "question_en": "How long does a particle remain near a region or surface?",
+      "inputs_zh": "区域或距离规则、帧时间与进入/离开判据",
+      "inputs_en": "Region/distance rule, frame times and entry/exit criteria",
+      "caution_zh": "未结束事件要处理右删失；间隔过稀会漏掉短事件。",
+      "caution_en": "Handle right-censored events and short events missed by sparse sampling.",
+      "availability_zh": "可定义LJ接触；不将其叫真实吸附自由能。",
+      "availability_en": "LJ contacts can be defined; they do not give a real adsorption free energy.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://www.mdanalysis.org/waterdynamics/"
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "name": "温度、能量、体积 / Run logs",
+      "category": "stability",
+      "question_zh": "运行行为是否符合模拟设置？",
+      "question_en": "Is the run consistent with its settings?",
+      "inputs_zh": "状态日志、单位、自由度、热浴压浴信息",
+      "inputs_en": "Logs, units, degrees of freedom and coupling settings",
+      "caution_zh": "NVT下总机械能可涨落，接近目标温度不等于已平衡。",
+      "caution_en": "NVT mechanical energy can fluctuate; target temperature alone does not prove equilibration.",
+      "availability_zh": "随课state.csv已有温度和能量；盒子体积固定。",
+      "availability_en": "Bundled state.csv contains temperature/energy; box volume is fixed.",
+      "docs": [
+        {
+          "label": "Official documentation / 官方文档",
+          "url": "https://docs.openmm.org/latest/userguide/application/02_running_sims.html"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "MDAnalysis",
+      "url": "https://docs.mdanalysis.org/stable/documentation_pages/analysis_modules.html",
+      "description_zh": "读取分子轨迹、选择原子，组织RDF、MSD、构型与氢键等分析。",
+      "description_en": "Read molecular trajectories, select atoms and organize RDF, MSD, structural and hydrogen-bond analyses."
+    },
+    {
+      "name": "freud",
+      "url": "https://freud.readthedocs.io/en/latest/",
+      "description_zh": "辅助邻居、密度、团簇、序参量与结构因子分析；盒子与坐标单位须一致。",
+      "description_en": "Analyze neighbours, density, clusters, order and structure factors; keep box and coordinate units consistent."
+    }
+  ]
+}
