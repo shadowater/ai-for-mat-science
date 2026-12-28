@@ -2,7 +2,7 @@
 
 **① 只需浏览器，10 秒看效果**
 - 交互探索：双击 [`02-story02-相关科研文献的数据挖掘可视化探索/03-output/out/lit_explorer.html`](02-story02-相关科研文献的数据挖掘可视化探索/03-output/out/lit_explorer.html)（保持同目录 `out/assets/echarts.min.js`）
-- 分享 PPT：打开 [`04-slides/lesson7-ai4mat-demo.pdf`](04-slides/lesson7-ai4mat-demo.pdf)（或同名 `.html`）
+- 分享 PPT：打开 [`04-slides/lesson7-ai4mat-demo.pdf`](04-slides/lesson7-ai4mat-demo.pdf)
 
 **② 想体验笔记网（Logseq）**
 - Logseq 打开 [`03-logseq-demo/graph/`](03-logseq-demo/README.md) → 日记页 `2026-12-19` → 按 ①–⑥ 操作索引点一遍

@@ -12,12 +12,12 @@
 | 01 | [`01-story01-1万篇文献筛选出top30/`](01-story01-1万篇文献筛选出top30/) | Story01 证据包：`01-input`（科研需求 + 数据样例 `sample_10_annotated.txt`；全量 11 个 ciw.gz 已迁移到 05-demo 的 `01-input`）/ `02-plan-review`（Plan、Review、Audit）/ `03-output`（可执行 SOP 包 + Top30 + 复盘教案） | Slide 9 |
 | 02 | [`02-story02-相关科研文献的数据挖掘可视化探索/`](02-story02-相关科研文献的数据挖掘可视化探索/) | 文献全景交互探索器：`60_build_explorer.py` → `out/lit_explorer.html`（4 125 条候选池，本地 `assets/echarts.min.js`，缺失时原生 Canvas 兜底） | Slide 10 |
 | 03 | [`03-logseq-demo/`](03-logseq-demo/) | Logseq 演示图谱（以本项目当前数据集为衍生：journals / pages / assets 真实附件 / whiteboards + 查询块/块引用/块内嵌） | Slide 7–8 |
-| 04 | [`04-slides/`](04-slides/) | 分享 PPT：`lesson7-ai4mat-demo.html` / `lesson7-ai4mat-demo.pdf`（12 页 16:9，含附录 A 工作空间组织） | 全篇 + 附录 |
+| 04 | [`04-slides/`](04-slides/) | 分享 PPT：`lesson7-ai4mat-demo.pdf`（17 页 16:9，v10 最终教学稿，含 PKMS 分节页与 Git 101 附录页）+ `git-101-简明教程.md`（Git 四步补充讲义） | 全篇 + 附录 |
 | 05 | [`05-demo-0到1最小启动包/`](05-demo-0到1最小启动包/) | Demo 0→1 初始化启动包：`01-input/`（科研需求 + 11 个 ciw.gz 全量 + sample_10 样例与标注）/ `Skills/` + `AGENTS.md` / `CLAUDE.md`（内联 CDCA）+ `PROMPT_plan_v1.md` + 小尾巴 Prompt；按包内 README 启动即可 | Demo 01 |
 
 ## 2 分钟快速开始
 
-1. **看 PPT**：打开 `04-slides/lesson7-ai4mat-demo.pdf`（或双击同目录 `lesson7-ai4mat-demo.html`）。
+1. **看 PPT**：打开 `04-slides/lesson7-ai4mat-demo.pdf`。
 2. **看交互探索器**：双击 `02-story02-相关科研文献的数据挖掘可视化探索/03-output/out/lit_explorer.html`（保持 `out/assets/echarts.min.js` 在同目录；缺失时页面自动切原生 Canvas 兜底）。
 3. **看文献筛选成果**：`01-story01-1万篇文献筛选出top30/03-output/lit_triage_sop/out/top30.md` 与 `top30.xlsx`；教案 `README.md`；人机协作复盘 `02_人机协作指挥复盘.md`。
 4. **看流程与审计**：`01-story01-1万篇文献筛选出top30/02-plan-review/` 下的 Plan / Review / Audit。
@@ -38,7 +38,7 @@
 
 - 原始 11 个 ciw 只读原件位于课程需求目录；本包存 `05-demo-0到1最小启动包/01-input/原始数据集/savedrecs1-11.ciw.gz`（解压后 sha256 与原桶一致，清单见该目录 `SHA256SUMS.txt`）；Story01 的 `01-input/原始数据集/` 仅保留样例 `sample_10_annotated.txt`，说明见 `01-story01-1万篇文献筛选出top30/README.md`。
 - `01-story01` 的既有脚本/规则/数据未修改；`02-story02` 仅只读消费 `01-story01` 产物。
-- `04-slides/` 仅提供最终教学稿 HTML + PDF 各一份；历史版本与个人口述稿不随课程包分发。
+- `04-slides/` 仅提供最终教学稿 PDF 一份 + `git-101-简明教程.md` 补充讲义；历史版本与个人口述稿不随课程包分发。
 - 本工作不包含任何在线 API/密钥依赖；PPT 中提到的外部链接仅作为文字说明。
 
 ## 发布说明
