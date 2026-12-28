@@ -1,0 +1,331 @@
+# ============================================================
+# CIW 10 条样例 · 第 1 条记录逐字段中文标注（课堂展示用）
+# 说明：中文标签是为教学添加的，不属于原始 .ciw 内容；
+#       第 2–10 条保持原始 CIW 格式；原始格式：每行「两个字母标签 + 空格 + 内容」，
+#       续行缩进表示同一字段多值；ER = 记录结束。
+# ============================================================
+
+==================== 第 1 条记录（逐字段中文标注） ====================
+数据来源/文件名      FN Clarivate Analytics Web of Science
+导出格式版本      VR 1.0
+文献类型      PT C
+作者简称      AU Gao, WG
+                 Wang, H
+                 Liu, WY
+                 Zhang, FJ
+作者全名      AF Gao, Wengui
+                 Wang, Hua
+                 Liu, Wenyan
+                 Zhang, Fengjie
+编者      BE Liu, XH
+             Zhang, KF
+             Li, MZ
+文献标题      TI Modified CuO/ZnO/Al2O3 Catalysts for Methanol Synthesis from CO and CO2 Co-hydrogenation
+来源出版物/会议录      SO MATERIAL DESIGN, PROCESSING AND APPLICATIONS, PARTS 1-4
+丛书/会议系列名      SE Advanced Materials Research
+会议名称      CT 4th International Conference on Manufacturing Science and Engineering (ICMSE 2013)
+会议日期      CY MAR 30-31, 2013
+会议地点      CL Dalian, PEOPLES R CHINA
+会议赞助/主办机构      SP NE Univ; Harbin Inst Technol; Jilin Univ
+摘要      AB A series of CuO-ZnO-Al2O3 catalysts modified by different promoter were prepared by co-precipitation or incipient wet impregnation and characterized by X-ray diffraction(XRD), N-2 physisorption, hydrogen temperature-programmed reduction (H-2-TPR) and carbon dioxide temperature-programmed desorption (CO2-TPD). The modified catalysts were tested for methanol synthesis from CO/CO2 co-hydrogenation in a fixed bed reactor with feed containing CO, CO2 and H-2(CO:CO2:H-2=1.0:1.08:6.24, volume radio). It is revealed that the catalysts modified by Zr, Mg, Ca has higher activity of methanol synthesis by CO and CO2 co-hydrogenation. Especially, the addition of Zr enhances the conversion of total carbon and the selectivity of methanol, which is due to the improved surface area, much more active sites, and the synergistically interaction between CuO and ZnO caused by the addition of Zr promoter.
+ResearcherID      RI Liu, Wenyan/GQG-9380-2022; Wang, Hua/JCD-6392-2023
+ORCID iD      OI Wang, Hua/0000-0002-8465-0996
+参考文献数量      NR 0
+被引次数      TC 0
+ISSN      SN 1022-6680
+出版日期      PD 2013
+出版年份      PY 2013
+卷号      VL 690-693
+起始页码      BP 1529
+结束页码      EP +
+DOI      DI 10.4028/www.scientific.net/AMR.690-693.1529
+收录索引      WE Conference Proceedings Citation Index - Science (CPCI-S)
+日期      DA 2026-11-24
+WoS 唯一入藏号      UT WOS:000322498600315
+ISBN      BN 978-3-03785-692-5
+记录结束      ER
+
+==================== 其他记录中出现的字段 ====================
+文章编号（无页码期刊的 AR）      AR 118844
+早期访问日期      EA JAN 2026
+电子版 ISSN      EI 1873-3875
+早期访问年份      EY 2026
+会议主办/承办单位      HO Univ Oslo
+期号      IS 3
+
+==================== 第 2–10 条记录（保持原始格式） ====================
+PT J
+AU Huang, C
+   Liu, SX
+   Song, W
+   Wang, YE
+   Weng, YJ
+   Xie, HJ
+   Zhu, C
+   Fang, KG
+   Zhang, YL
+AF Huang, Chao
+   Liu, Songxin
+   Song, Wei
+   Wang, Yange
+   Weng, Yujing
+   Xie, Haijiao
+   Zhu, Can
+   Fang, Kegong
+   Zhang, Yulong
+TI Synergistic CuZnAlZr Catalyst Enabling Efficient Coconversion of CO/CO2 to Methanol
+SO ACS CATALYSIS
+AB Direct methanol synthesis from CO2-rich syngas provides an effective route to eliminate the need for CO2 separation units in industrial applications. However, achieving efficient CO/CO2 coconversion remains a considerable challenge due to the distinct activation behaviors of the respective C-O bonds. Herein, a series of CuZnAlZr catalysts were prepared by tailoring Cu-0 particle size and Cu-ZnO interaction applied for CO/CO2 cohydrogenation to methanol from CO2-rich syngas. The optimal catalyst achieved 100% methanol selectivity with a stable methanol space-time yield of 558 g/(kg(cat)<middle dot>h) at CO and CO2 conversion of 70% and 20%, respectively. (H-2/CO/CO2)-TPD results revealed that the synergy between moderate Cu-0 particle size and strong Cu-ZnO interaction created an "H-rich/C-lean" microenvironment, which promoted the CO/CO2 cohydrogenation to methanol. In situ DRIFTS and atmosphere switching experiments indicated that the H-2/CO/CO2 mixture promoted the formation of methoxy species and confirmed that CO2 served as the primary carbon source. Furthermore, DFT calculation and CO-TPSR-WGS-MS characterization confirmed that the strong Cu-ZnO interaction promoted the water-gas shift activity, which in turn led to higher CO conversion. This work provides insights for efficient catalyst design and is a promising candidate for industrial application.
+RI Zhu, Can/C-9667-2016
+OI Zhang, Yulong/0000-0003-1459-2054
+NR 0
+TC 0
+SN 2155-5435
+PD FEB 6 2026
+PY 2026
+VL 16
+IS 3
+BP 2458
+EP 2474
+DI 10.1021/acscatal.5c07614
+EA JAN 2026
+EY 2026
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:001669021900001
+ER
+
+PT J
+AU Hoang, TTN
+   Tsai, DH
+AF Hoang, Thanh Truc Nguyen
+   Tsai, De-Hao
+TI Low-temperature methanol synthesis via (CO2 + CO) combined hydrogenation using Cu-ZnO/Al2O3 hybrid nanoparticle cluster
+SO APPLIED CATALYSIS A-GENERAL
+AB Conversion of CO2 into valuable fuel or chemical feedstock is important to sustainable technological development. Hydrogenation of CO2 to methanol, preferably under a relatively low temperature and moderate pressure, is attractive. In this study, a combined (CO2 + CO) hydrogenation process is proposed as an alternative two-stage route for methanol production. Cu-based hybrid catalysts supported on alumina nanoparticle clusters were developed for promoting methanol production. The results show an increase of asymptotic to 3.2 times in methanol space-time yield (STYMeOH) at 220 ?C by incorporating CO to the CO2 hydrogenation process, and the maximum STYMeOH, 6.1 mmolg(cat)(-1) h-1, was achievable under a low-temperature (220 ?C), moderate high-pressure operation (30 bar). The work demonstrates a rational design of hybrid nanostructured material to achieve superior catalytic performance in the combined (CO2 + CO) hydrogenation. The mechanistic understanding gives insights into the interfacial catalysis by Cu-ZnO hybrid nanostructured materials for methanol production.
+RI /AAP-6032-2020
+NR 0
+TC 0
+SN 0926-860X
+EI 1873-3875
+PD SEP 5 2022
+PY 2022
+VL 645
+AR 118844
+DI 10.1016/j.apcata.2022.118844
+EA AUG 2022
+EY 2022
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000863062400004
+ER
+
+PT J
+AU Yang, C
+   Ma, ZY
+   Zhao, N
+   Wei, W
+   Hu, TD
+   Sun, YH
+AF Yang, Cheng
+   Ma, Zhongyi
+   Zhao, Ning
+   Wei, Wei
+   Hu, Tiandou
+   Sun, Yuhan
+TI Methanol synthesis from CO2-rich syngas over a ZrO2 doped CuZnO catalyst
+SO CATALYSIS TODAY
+CT 8th International Conference on Carbon Dioxide Utilization
+CY JUN 20-23, 2005
+CL Univ Oslo, Oslo, NORWAY
+HO Univ Oslo
+AB ZrO2-doped CuZnO catalyst prepared by successive-precipitation method was investigated by ICP-AES, BET, TEM, XRD, EXAFS, H-2-TPR and CO/CO2 hydrogenation. The active phase of copper in CuZnO catalyst prepared by co-precipitation method was well-crystallized. The presence of ZrO2 led to a high copper dispersion, which was distinctive from CuZnO. Though the activity for carbon monoxide hydrogenation was little lower than that of CuZnO catalyst, ZrO2-doped CuZnO catalyst showed much higher activity and selectivity towards methanol synthesis from carbon dioxide hydrogenation. Moreover, ZrO2-doped-CuZnO catalyst showed high performance for methanol synthesis from CO2-rich syngas. (c) 2006 Elsevier B.V. All rights reserved.
+RI sun, yuhan/KSL-8353-2024; Wei, Wei/QOA-9005-2026
+OI Wei, Wei/0000-0003-0043-1583
+NR 0
+TC 0
+SN 0920-5861
+EI 1873-4308
+PD JUN 30 2006
+PY 2006
+VL 115
+IS 1-4
+BP 222
+EP 227
+DI 10.1016/j.cattod.2006.02.077
+WE Science Citation Index Expanded (SCI-EXPANDED); Conference Proceedings Citation Index - Science (CPCI-S)
+DA 2026-11-24
+UT WOS:000238416100029
+ER
+
+PT J
+AU Dong, MR
+   Huang, ZH
+   Xiong, JC
+   Liu, HC
+   Liang, YC
+   Lu, JD
+AF Dong, Meirong
+   Huang, Zehua
+   Xiong, Junchang
+   Liu, Hongchuan
+   Liang, Youcai
+   Lu, Jidong
+TI Dynamic evolution of CO2 hydrogenation to methanol over Cu catalysts based on ReaxFF MD simulations
+SO INTERNATIONAL JOURNAL OF HYDROGEN ENERGY
+AB It is essential to identify key intermediates for elucidating the reaction mechanism by studying the dynamic evolution of the reaction process. In the synthesis of methanol by CO2 hydrogenation, the formation of byproducts CO and H2O affects the selective generation of methanol. In this work, reactive force field molecular dynamics (ReaxFF MD) simulations were proposed to simulate the CO2 hydrogenation reaction on Cu surface. The CO2/H2, CO2/CO/H2 and CO2/H2O/H2 systems were analyzed sequentially in order to explore the dynamic properties of the key intermediate product generation and to elucidate the detailed reaction pathways and their kinetic effects. The results showed that in the CO2/H2 system, there are three different pathways for the methanol production, while two main pathways were found for CO hydrogenation. The synergistic effect between CO2 and CO hydrogenation was demonstrated in the CO2/CO co-hydrogenation to methanol, and the introduction of CO further improved the methanol selectivity. However, in the CO/H2 system, excessive CO adsorption leads to severe C deposition, catalyst deactivation, and reduced methanol yield. Conversely, the incorporation of H2O into the CO2/H2 system was shown to inhibit the C deposition on the Cu catalyst, maintain the catalytic activity, and enhance the methanol selectivity by introducing the methoxy hydrolysis pathway (CH3O + H2O-* CH3OH + HO). It is worth noting that the simulations revealed previously unrecognized CH pathways (CO2-* CH-* CH-* CHO-* CH2O-* CH3O-* CH3OH) and methoxy hydrolysis pathways. The proposed route to synthesize methanol over Cu catalysts not only provides novel insights into methanol synthesis, but also provides the necessary theoretical support for understanding the reaction mechanism of CO2 hydrogenation to methanol.
+RI Xiong, Jun/NSU-4739-2025
+NR 0
+TC 0
+SN 0360-3199
+EI 1879-3487
+PD JUN 10 2025
+PY 2025
+VL 136
+BP 102
+EP 114
+DI 10.1016/j.ijhydene.2025.05.049
+EA MAY 2025
+EY 2025
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:001492935900003
+ER
+
+PT J
+AU Gogate, MR
+AF Gogate, Makarand R.
+TI Methanol synthesis revisited: reaction mechanisms in CO/CO2 hydrogenation over Cu/ZnO and DFT analysis
+SO PETROLEUM SCIENCE AND TECHNOLOGY
+AB One of the very long-standing controversies in CO/CO2 hydrogenation chemistry has been the following: What is the principal source of C in the methanol product, CO or CO2? In other words, do CO hydrogenation and CO2 hydrogenation proceed independently, in parallel, over the industrial Cu/ZnO/Al2O3 catalyst? Using state of the art experimental data and our analysis of prior studies and experimental techniques including isotopic labeling studies, including radioactive tracers, FTIR, XPS, and E-TEM, we discuss the experimental findings of the prior art and analyze the experimental and theoretical first-principles calculational data, to come up with a rational and cogent explanation for all controversial areas in methanol synthesis chemistry.
+OI Gogate, Makarand/0000-0001-6147-8161
+NR 0
+TC 0
+SN 1091-6466
+EI 1532-2459
+PD 2019
+PY 2019
+VL 37
+IS 5
+BP 603
+EP 610
+DI 10.1080/10916466.2018.1558248
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000459910500016
+ER
+
+PT J
+AU Peinado, C
+   Liuzzi, D
+   Sanchís, A
+   Pascual, L
+   Peña, MA
+   Boon, J
+   Rojas, S
+AF Peinado, Cristina
+   Liuzzi, Dalia
+   Sanchis, Alberto
+   Pascual, Laura
+   Pena, Miguel A.
+   Boon, Jurriaan
+   Rojas, Sergio
+TI In Situ Conditioning of CO2-Rich Syngas during the Synthesis of Methanol
+SO CATALYSTS
+AB The synthesis of methanol from biomass-derived syngas can be challenging because of the high CO2 content in the bio-syngas, resulting in lower kinetics and higher catalyst deactivation. This work explores the in situ pre-treatment of a CO2-rich syngas with a CO2/CO ratio equal to 1.9 through the reverse-water gas shift reaction with the aim of adjusting this ratio to a more favorable one for the synthesis of methanol with Cu-based catalysts. Both reactions take place in two catalytic beds placed in the same reactor, thus intensifying the methanol process. The water produced during syngas conditioning is removed by means of a sorbent zeolite to prevent the methanol catalyst deactivation and to shift the equilibrium towards the methanol formation. The combination of the CO2 shifting and the water sorption strategies lead to higher productivities of the catalytic bed and, under certain reaction conditions, to higher methanol productions.
+RI Peinado, Cristina/ABG-1929-2021; Peña, Miguel Antonio/B-8802-2008; Pascual, Laura/R-3162-2018; Rojas, Sergio/B-9193-2008; Liuzzi, Dalia/ABA-3992-2021; Boon, Jurriaan/RBA-4714-2026
+OI Peinado, Cristina/0000-0001-5072-3846; Boon, Jurriaan/0000-0002-1487-1531; Peña, Miguel Antonio/0000-0003-1916-9140; Pascual, Laura/0000-0002-2573-9317; Rojas, Sergio/0000-0002-1789-2848; Liuzzi, Dalia/0000-0002-2754-3510; Sanchis Garcia, Alberto/0000-0001-6152-0091
+NR 0
+TC 0
+EI 2073-4344
+PD MAY 2021
+PY 2021
+VL 11
+IS 5
+AR 534
+DI 10.3390/catal11050534
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000653674900001
+ER
+
+PT J
+AU Santiago-Rodríguez, Y
+   Barreto-Rodríguez, E
+   Curet-Arana, MC
+AF Santiago-Rodriguez, Yohaselly
+   Barreto-Rodriguez, Erick
+   Curet-Arana, Maria C.
+TI Quantum mechanical study of CO2 and CO hydrogenation on Cu(111) surfaces doped with Ga, Mg, and Ti
+SO JOURNAL OF MOLECULAR CATALYSIS A-CHEMICAL
+AB OFT methods were used to analyze metal (M)-doped Cu(111) surfaces to identify surface alloys that could catalyze the hydrogenation of CO2. The adsorption of relevant species for CO2/CO hydrogenation were studied on Cu(111) surfaces doped with Ga, Mg, and Ti. Preferred adsorption sites, geometries, and binding energies for relevant intermediates were determined. A systematic study of the thermochemistry of plausible surface reactions for CO2/CO hydrogenation on Ga/Cu(111), Mg/Cu(111), and Ti/Cu(111) was performed to postulate reaction mechanisms for the synthesis of formic acid, formaldehyde, and methanol. Our results suggest that Ga/Cu(111) and Mg/Cu(111) surfaces might be promising catalysts for the synthesis of methanol from CO2 hydrogenation. CO2 is activated by chemisorption on Mg/Cu(111) and Ti/Cu(111), but the latter surface has a strong interaction with O, which inhibits the last reaction steps and the desorption of the products. Our results demonstrate that the thermochemistry of CO2 hydrogenation for the synthesis of the different products varies drastically depending on the dopant on Cu(111). Furthermore, our results suggest that the formation energies of HCOO, CH2O, CH3O, and HCO are good descriptors for catalyst screening. (C) 2016 Elsevier B.V. All rights reserved.
+NR 0
+TC 0
+SN 1381-1169
+EI 1873-314X
+PD NOV 2016
+PY 2016
+VL 423
+BP 319
+EP 332
+DI 10.1016/j.molcata.2016.07.005
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000383827600037
+ER
+
+PT J
+AU Wang, SS
+   Jian, MZ
+   Su, HY
+   Li, WX
+AF Wang, Sha-sha
+   Jian, Min-zhen
+   Su, Hai-yan
+   Li, Wei-xue
+TI First-Principles Microkinetic Study of Methanol Synthesis on Cu(221) and ZnCu(221) Surfaces
+SO CHINESE JOURNAL OF CHEMICAL PHYSICS
+AB First-principle based microkinetic simulations are performed to investigate methanol synthesis from CO and CO2 on Cu(221) and CuZn(221) surfaces. It is found that regardless of surface structure, the carbon consumption rate follows the order: CO hydrogenation > CO/CO2 hydrogenation > CO2 hydrogenation. The superior CO hydrogenation activity mainly arises from the lower barriers of elementary reactions than CO2 hydrogenation. Compared to Cu(221), the introduction of Zn greatly lowers the activity of methanol synthesis, in particularly for CO hydrogenation. For a mixed CO/CO2 hydrogenation, CO acts as the carbon source on Cu(221) while both CO and CO2 contribute to carbon conversion on CuZn(221). The degree of rate control studies show that the key steps that determine the reaction activity of CO/CO2 hydrogenation are HCO and HCOO hydrogenation on Cu(221), instead of HCOOH hydrogenation on CuZn(221). The present work highlights the effect of the Zn doping and feed gas composition on methanol synthesis.
+RI Li, Wei-Xue/HIZ-7158-2022
+OI Li, Wei-Xue/0000-0002-5043-3088
+NR 0
+TC 0
+SN 1674-0068
+EI 1003-7713
+PD JUN 2018
+PY 2018
+VL 31
+IS 3
+BP 284
+EP 290
+DI 10.1063/1674-0068/31/cjcp1803038
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000439232400006
+ER
+
+PT J
+AU Giuliano, A
+   Freda, C
+   Catizzone, E
+AF Giuliano, Aristide
+   Freda, Cesare
+   Catizzone, Enrico
+TI Techno-Economic Assessment of Bio-Syngas Production for Methanol Synthesis: A Focus on the Water-Gas Shift and Carbon Capture Sections
+SO BIOENGINEERING-BASEL
+AB The biomass-to-methanol process may play an important role in introducing renewables in the industry chain for chemical and fuel production. Gasification is a thermochemical process to produce syngas from biomass, but additional steps are requested to obtain a syngas composition suitable for methanol synthesis. The aim of this work is to perform a computer-aided process simulation to produce methanol starting from a syngas produced by oxygen-steam biomass gasification, whose details are reported in the literature. Syngas from biomass gasification was compressed to 80 bar, which may be considered an optimal pressure for methanol synthesis. The simulation was mainly focused on the water-gas shift/carbon capture sections requested to obtain a syngas with a (H-2 - CO2)/(CO + CO2) molar ratio of about 2, which is optimal for methanol synthesis. Both capital and operating costs were calculated as a function of the CO conversion in the water-gas shift (WGS) step and CO2 absorption level in the carbon capture (CC) unit (by Selexol(R) process). The obtained results show the optimal CO conversion is 40% with CO2 capture from the syngas equal to 95%. The effect of the WGS conversion level on methanol production cost was also assessed. For the optimal case, a methanol production cost equal to 0.540 euro/kg was calculated.
+RI Catizzone, Enrico/F-1424-2018; Giuliano, Aristide/AAF-7853-2020; Freda, cesare/AAD-5265-2020
+OI Catizzone, Enrico/0000-0002-3962-9493; Giuliano, Aristide/0000-0002-1962-0862; Freda, cesare/0000-0002-8048-1937
+NR 0
+TC 0
+EI 2306-5354
+PD SEP 2020
+PY 2020
+VL 7
+IS 3
+AR 70
+DI 10.3390/bioengineering7030070
+WE Science Citation Index Expanded (SCI-EXPANDED)
+DA 2026-11-24
+UT WOS:000581996900001
+ER

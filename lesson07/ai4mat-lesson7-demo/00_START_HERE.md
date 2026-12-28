@@ -8,6 +8,7 @@
 - Logseq 打开 [`03-logseq-demo/graph/`](03-logseq-demo/README.md) → 日记页 `2026-12-19` → 按 ①–⑥ 操作索引点一遍
 
 **③ 想了解开发流程 & 照搬 AI 协作**
+- 想从 0→1 跑一遍：按 [`05-demo-0到1最小启动包/`](05-demo-0到1最小启动包/README.md) 步骤启动 AI（内联 CDC 的 `AGENTS.md` / `CLAUDE.md` + `Skills/` + `01-input/` + `PROMPT_plan_v1.md`）
 - 先看 [`00-skills/development-workflow.html`](00-skills/development-workflow.html)（学生版开发流程图）
 - 再读 [`00-skills/README.md`](00-skills/README.md) 与 [`01-story01-1万篇文献筛选出top30/03-output/lit_triage_sop/README.md`](01-story01-1万篇文献筛选出top30/03-output/lit_triage_sop/README.md)
 

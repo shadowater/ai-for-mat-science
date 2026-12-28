@@ -1,30 +1,20 @@
-# 原始数据集（Web of Science 导出 ciw，gzip 全量保存）
+# 原始数据集（Story01 仅保留数据样例）
 
-- 来源：Web of Science 核心合集 Plain Text 导出，共 11 个文件，10 078 条记录（`savedrecs1–10` 各 1 000 条，`savedrecs11` 78 条）。
-- 本目录保存 **11 个全量 `.ciw.gz`**（无损 gzip 压缩；解压后与原始 `.ciw` 的 sha256 完全一致）。
-- 哈希清单见 [`SHA256SUMS.txt`](SHA256SUMS.txt)：同时登记解压后原件与 `.gz` 压缩件的 sha256。
-- 原件在施工/重建全程只读，本目录仅做压缩副本，不修改任何记录。
+> **2026-12-28 调整说明**：Story01 原本存放的 **11 个全量 `.ciw.gz`（10 078 条）已 `git mv` 到 Demo 启动包**：
+> [`../../../05-demo-0到1最小启动包/01-input/原始数据集/`](../../../05-demo-0到1最小启动包/01-input/原始数据集/)。
+> 原因：这批原始数据本身就是 Demo 01 的输入数据，集中放到初始化启动包后，按 05-demo README 即可从 0→1 开跑；Story01 只保留一个样例用于查看原始数据格式与证据核对。
 
-## 核对
+## 本目录保留的内容
 
-```bash
-# 校验 .gz 文件本身（对照 SHA256SUMS.txt 中 "# gzip archive sha256" 一节）
-shasum -a 256 savedrecs*.ciw.gz
-```
+| 文件 | 内容 |
+| :--- | :--- |
+| `sample_10_annotated.txt` | 10 条 CIW 样例，第 1 条逐字段中文标注（中文标签为教学添加，不属于原始 CIW），其余记录保持原始格式 |
 
-## 原样解压（重跑 Story01 全链前）
+## 全量数据去哪了
 
-历史脚本 `20_load_to_duckdb.py` / `50_check.py` 默认从 `lit_triage_sop/../`（即 `03-output/`）读取
-`savedrecs*.ciw`。需要重跑时，把 gz 解压到 `03-output/` 并核对原件哈希：
-
-```bash
-cd ../../../03-output
-for f in ../01-input/原始数据集/savedrecs*.ciw.gz; do
-  gzip -dc "$f" > "$(basename "${f%.gz}")"
-done
-shasum -a 256 savedrecs*.ciw   # 对照 SHA256SUMS.txt 中 "# Original uncompressed .ciw sha256"
-# 跑完脚本后可删除解压出的临时 .ciw，保持演示包只存压缩件
-```
-
-本次重建已按上述流程验证：解压后 11 个哈希与历史 `01_原始数据说明.md` 全部一致，重建产物
-`out/scored_for_hash.csv` sha256 = `367ded855ccbacce81280a8c337c6bbc5aaadec9023da33dbb5d2cae7143cc1c`。
+- 全量 **11 个 `.ciw.gz`**（`savedrecs1–10` 各 1 000 条，`savedrecs11` 78 条，共 10 078 条）与
+  `SHA256SUMS.txt` 位于：`05-demo-0到1最小启动包/01-input/原始数据集/`。
+- 解压后的哈希与课程原始导出件一致；哈希清单见该目录的 `SHA256SUMS.txt`。
+- 需要重跑 Story01 全链时，从 `05-demo-0到1最小启动包/01-input/原始数据集/` 解压 `.ciw.gz`，
+  按 `03-output/lit_triage_sop/README.md` 步骤执行；`03-output/` 保留的是历史复算产物，未做改动。
+- 更多背景见 Story 根目录 [`../../README.md`](../../README.md)。
